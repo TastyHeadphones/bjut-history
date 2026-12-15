@@ -25,7 +25,7 @@ public partial class Walk : MonoBehaviour
     enum ScreenMode { Title, Walk, Map, Leaf, End, Guide, Board, Lift }
     ScreenMode page, previous;
     const int Count=8;
-    const float TitlePitch=-14.6f;
+    const float TitlePitch=-14.6f,ModernPitch=-20.2f,ModernYaw=-22.3f;
     Archive book;
     Camera eye;
     Lightbox film;
@@ -163,10 +163,10 @@ public partial class Walk : MonoBehaviour
     void Title() {
         page=ScreenMode.Title;
         audioGuide.Tune(false,false);audioGuide.Stop();
-        if(modern)MoveTo(Present.At(691,1395)+Vector3.up*.16f,-27,-15);
+        if(modern)MoveTo(Present.At(679,1397)+Vector3.up*.16f,ModernYaw,ModernPitch);
         else if(year)MoveTo(V(120,.19f,-3),333,TitlePitch);
         else MoveTo(V(-51.2f,.17f,1.7f),156,TitlePitch);
-        eye.fieldOfView=53;
+        eye.fieldOfView=modern?56:53;
     }
     void MoveTo(Vector3 p,float heading,float tilt) {
         body.enabled=false;
@@ -263,7 +263,9 @@ public partial class Walk : MonoBehaviour
         bool confirm=Input.GetKeyDown(KeyCode.E)||Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.Space);
         bool back=Input.GetKeyDown(KeyCode.Escape);
         if(page==ScreenMode.Title){
-            yaw=(modern?-27:year?333:156)+Sin(t*.082f)*2.1f;pitch=TitlePitch+Sin(t*.16f)*.45f;Look();
+            yaw=(modern?ModernYaw:year?333:156)+Sin(t*.082f)*2.1f;
+            pitch=(modern?ModernPitch:TitlePitch)+Sin(t*.16f)*.45f;
+            Look();
             if(Input.GetKeyDown(KeyCode.T))SelectEra((Era+1)%3,true);
             else if(confirm)Begin();
             else if(Input.GetKeyDown(KeyCode.G))HelpSheet();

@@ -4,7 +4,25 @@ Shader "Pingleyuan/Afterimage" {
  Cull Off ZWrite Off ZTest Always
  CGINCLUDE
  #include "UnityCG.cginc"
- sampler2D _MainTex, _Bloom, _Mist;
+ sampler2D _MainTex, _Bloom, _Mist, _Rays;
+ float3 _SunView;
+ float _Dusk;
+ half4 scatter(v2f_img i):SV_Target {
+   float2 towards=_SunView.xy-i.uv;
+   float2 uv=i.uv;
+   float d=length(towards);
+   float air=0;
+   float jitter=frac(dot(floor(_ScreenParams.xy*uv),float2(.75487,.56984)));
+   // Integrate the bright gaps between trees on the small bloom buffer.
+   for(int j=0;j<20;j++){
+     float t=(j+jitter)*.031;
+     float2 q=uv+towards*t;
+     float value=tex2D(_MainTex,q).g;
+     air+=smoothstep(.31,.93,value)*(1-t)*saturate(min(q.x,1-q.x)*24)*saturate(min(q.y,1-q.y)*24);
+   }
+   air*=exp(-d*2.63)*.032;
+   return half4(air,air,air,1);
+ }
  float4 _MainTex_TexelSize;
  float _Pulse, _Inside, _Modern, _Rewind;
  half3 sampleCross(float2 uv, float span) {
@@ -37,6 +55,11 @@ Shader "Pingleyuan/Afterimage" {
    c*=1.04-r*(.65+.19*_Inside);
    float f=frac(52.982*frac(dot(i.uv*_ScreenParams.xy+floor(_Time.y*18),float2(.06711056,.00583715))));
    c+=(f-.5)*(.038+_Inside*.018);
+   float autumn=_Modern*(1-_Inside);
+   float beams=tex2D(_Rays,i.uv).r;
+   c+=autumn*(beams*half3(1.06,.647,.273)*(1-l)+halo*half3(.326,.131,.083)*(1-l));
+   c+=autumn*(half3(-.023,.008,.017)*(1-l)+half3(.033,-.014,-.03)*l);
+   c=lerp(c,c*half3(.927,.827,.963)+half3(.034,.006,.046),autumn*_Dusk*_Dusk*(1-l));
    float memory=_Inside*_Modern;
    c+=memory*halo*half3(.213,.16,.109)*(1-saturate(l));
    c*=1-memory*.078*r;
@@ -63,6 +86,12 @@ Shader "Pingleyuan/Afterimage" {
    CGPROGRAM
    #pragma vertex vert_img
    #pragma fragment develop
+   ENDCG
+ }
+ Pass {
+   CGPROGRAM
+   #pragma vertex vert_img
+   #pragma fragment scatter
    ENDCG
  }
  }

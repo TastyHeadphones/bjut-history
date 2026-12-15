@@ -3,9 +3,9 @@ using static UnityEngine.Mathf;
 using static Model;
 
 public sealed partial class Present {
-    static void Lantern(Model m,float x,float y,float z,float r) {
+    static void Lantern(Model m,float x,float y,float z,float r,float hook=3.34f) {
         Vector3 P(float up)=>V(x,y+up*r,z);
-        m.Box(x,(y+3.34f)/2,z,.021f,3.34f-y,.026f,Ink);
+        m.Box(x,(y+hook)/2,z,.021f,hook-y,.026f,Ink);
         for(int j=-3;j<3;j++) {
             float a=j*.248f;
             m.Tube(P(a),P(a+.248f),r*Cos(a*1.29f),r*Cos((a+.248f)*1.29f),j%2==0?0xff4b19:0xd83216,Lit,14,false);

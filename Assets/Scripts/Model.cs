@@ -13,7 +13,7 @@ public sealed class Model
     public const int Dirt=1, Wood=2, Brick=3, Tile=4, Lit=5, Grass=6, Leaf=7, Water=8,
                      Check=9, Chalk=10, Glass=11, Enamel=12, Veil=13, ShadePass=14,
                      Mote=15, PaperLeaf=16, Transom=17, Gravel=18, Masonry=19,
-                     Banner=20, Linen=21, Reed=22, AutumnLeaf=23, Pigeon=24, Pool=25, Kite=26, Ribbon=27, Lantern=28, Crown=31;
+                     Banner=20, Linen=21, Reed=22, AutumnLeaf=23, Pigeon=24, Pool=25, Kite=26, Ribbon=27, Lantern=28, Crown=31, Asphalt=32, Granite=33, Tactile=34, Bark=35, Cladding=36, Lamplight=37;
     readonly List<Vector3> verts = new(), normals = new(), hull = new();
     readonly List<Color32> colors = new();
     readonly List<Vector2> data = new();
@@ -69,6 +69,13 @@ public sealed class Model
             Corner(0,0);Corner(0,1);Corner(1,1);Corner(1,0);
         }
         Random.state=random;
+    }
+    public void Spill(float x,float z,float strength) {
+        Indices(panes,verts.Count);
+        void Corner(float u,float v) {
+            Point(V(x+(u-.5f)*12,.088f,z+(v-.5f)*12),Vector3.up,new Color(u,v,0,1),Lamplight,strength);
+        }
+        Corner(0,0);Corner(0,1);Corner(1,1);Corner(1,0);
     }
     public void Glow(Vector3 p,float radius) {
         Indices(panes,verts.Count);

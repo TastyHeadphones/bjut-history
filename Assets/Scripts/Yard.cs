@@ -6,7 +6,7 @@ public static class Yard
 {
     public static readonly Vector3 Horns=V(-14.6f,7.61f,10.5f);
     const int Iron=0x393a34, Cedar=0x7b5030, Red=0xd03924, Milk=0xf9dfa7;
-    public static void Bicycle(Model m,float x,float z,float angle,bool shared=false) {
+    public static MeshRenderer Bicycle(Model m,float x,float z,float angle,bool shared=false) {
         var b=m.Child("Bicycle",V(x,0,z),angle);
         for(int k=-1;k<=1;k+=2) {
             var center=V(.57f*k,.382f,0);
@@ -39,7 +39,7 @@ public static class Yard
         b.Tube(V(.586f,.855f,0),V(.599f,.855f,0),.073f,.072f,Milk,Enamel,10);
         b.Tube(V(.334f,1.156f,-.184f),V(.334f,1.228f,-.184f),.047f,.037f,0xdcc490,Enamel,10);
         b.Barrier(0,.5f,0,1.7f,1,.34f);
-        b.Finish();
+        return b.Finish().GetComponent<MeshRenderer>();
     }
     static void Wire(Model m,Vector3 a,Vector3 b,float dip) {
         Vector3 Point(float t)=>Vector3.Lerp(a,b,t)+Vector3.down*(4*t*(1-t)*dip);

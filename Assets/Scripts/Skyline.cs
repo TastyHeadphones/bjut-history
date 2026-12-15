@@ -5,7 +5,7 @@ using static Model;
 public sealed partial class Present
 {
     static int Wall(Lot lot)=>lot.kind switch{
-        "tower"=>0xad5c51,"lab"=>0xd2d4cb,"class"=>lot.y<550?0xd4af89:0xbf533e,
+        "tower"=>0xab4936,"lab"=>lot.x>1500?0xa6513d:0xd2d4cb,"class"=>lot.y<550?0xd4af89:0xbf533e,
         "theatre" or "library"=>0xe1e2dc,"humanities" or "studio"=>0xb24431,
         "dorm"=>lot.n==6?0xdfc6ac:0xc88462,"business"=>0xc5a49a,"dining"=>0xb5523d,
         "shop"=>0x97abb0, "court" or "swim"=>0x93b8c6,_=>0xc0ac9c
@@ -19,6 +19,7 @@ public sealed partial class Present
         if(!lot.annex) {
             var exterior=m.Child("Upper facade",Vector3.zero);
             exterior.Box(0,(h+top)*.5f,0,w,top-h,d,wall,fins?Mirror:Facade);
+            Elevation(exterior,lot);
             lot.skin=exterior.Finish();
         }
         m.Box(0,top+.15f,0,w+.58f,.36f,d+.58f,Concrete);
@@ -49,9 +50,9 @@ public sealed partial class Present
         }
         m.Box(0,3.48f,-z-1.12f,Min(12,w),.24f,2.86f,Steel);
         m.Box(0,3.36f,-z-2.47f,Min(12,w),.055f,.11f,Ice,Lit);
-        m.Box(0,3.93f,-z-.34f,Min(w,10),.81f,.43f,lot.kind=="dorm"?Jade:Steel);
-        m.Sign(lot.name,0,3.94f,-z-.573f,.537f,White);
+        m.Box(0,3.93f,-z-.34f,Min(w,10),.81f,.43f,lot.kind=="dorm"?Jade:0x243a44);
         if(!lot.annex)m.Sign(lot.name,0,2.58f,z-.27f,.55f,Jade);
+        Entrance(m,lot,opening);
         if(lot.annex)return;
         if(fins||red||studio||lot.kind=="tower"||lot.kind=="theatre"||lot.kind=="hotel") {
             float half=x*(red?.72f:fins?.84f:studio?.49f:.47f);
@@ -68,9 +69,10 @@ public sealed partial class Present
             }
             m.Box(0,top-.22f,-z-1.04f,w+.65f,.93f,3.4f,wall);
             if(lot.kind=="tower") {
+                CrownRoof(m,x,z,top);
                 m.Box(0,top+1.8f,1,w*.62f,2.88f,d*.72f,Steel);
                 for(int i=-10;i<=10;i++)m.Beam(V(i*1.49f,top,-z),V(i*1.49f,top+2.71f,-z+3),.14f,Steel);
-                m.Sign("北京工业大学",0,top-2.42f,-z-1.46f,2.81f,0xff5a35);
+                m.Sign("北京工业大学",0,top-2.42f,-z-1.47f,2.51f,0xff4e2c);
             }else if(fins) {
                 m.Box(0,top-1.81f,-z-.6f,w,2.65f,1.73f,White);
                 m.Sign("逸 夫 图 书 馆",0,top-1.7f,-z-1.56f,1.47f,Steel);
@@ -106,6 +108,25 @@ public sealed partial class Present
             m.Beam(Rim(a,1.02f,4),Rim(b,1.02f,4),.23f,Steel);
             if(!gate)m.Beam(Rim(a,1.008f,.5f),Rim(b,1.008f,.5f),.83f,Stone);
             var roof=Rim(a,1.096f,14.75f);
+            var tip=Rim(a,1.126f,14.59f);
+            var next=Rim(b,1.126f,14.59f);
+            m.Quad(tip,next,Rim(b,1.096f,14.75f),roof,0x839399);
+            m.Beam(tip,next,.23f,Steel);
+            m.Beam(tip-Vector3.up*.14f,next-Vector3.up*.14f,.077f,Amber,Lit);
+            m.Beam(Rim(a,1.064f,12.93f),tip,.16f,White);
+            m.Beam(Rim(a,1.064f,12.93f),next,.103f,White);
+            m.Beam(Rim(a,1.064f,12.93f),Rim(b,1.064f,12.93f),.19f,Steel);
+            if(!gate) {
+                m.Beam(Rim(a,1.021f,4.3f),Rim(a,1.067f,13.7f),.18f,Steel);
+                if(i%2==0){
+                    m.Beam(Rim(a,1.041f,4.36f),Rim(a,1.077f,12.91f),.099f,0x79d6ff,Lit);
+                    m.Glow(Rim(a,1.085f,12.58f),1.5f);
+                }
+                for(int j=0;j<4;j++) {
+                    float high=6.15f+j*1.95f,scale=1.014f+high*.0037f;
+                    m.Beam(Rim(a,scale,high),Rim(b,scale,high),.117f,Steel);
+                }
+            }
             m.Beam(roof,Rim(b,1.096f,14.75f),.22f,Ice,Lit);
             m.Quad(roof,Rim(b,1.096f,14.75f),Rim(b,.48f,18),Rim(a,.48f,18),0xb8c2cc);
             m.Triangle(Rim(a,.48f,18),Rim(b,.48f,18),V(0,18.7f,0),0xbee5e0,Lit);
@@ -114,6 +135,16 @@ public sealed partial class Present
                 m.Beam(Rim(a,1,14),Rim(a,.43f,16.2f),.16f,0xffeeac,Lit);
             }
         }
+        for(int k=-1;k<=1;k+=2) {
+            m.Box(k*8.69f,1.86f,-z-1.27f,.45f,3.73f,.65f,Steel);
+            m.Box(k*8.69f,1.86f,-z-1.62f,.103f,3.73f,.069f,Ice,Lit);
+            m.Box(k*11.31f,2.52f,-z+.28f,2.8f,5.06f,.321f,Screen);
+            m.Sign(k>0?"东":"西",k*11.31f,3.57f,-z+.092f,.81f,White);
+            m.Sign("2008",k*11.31f,2.4f,-z+.092f,.47f,Amber);
+        }
+        m.Box(0,5.39f,-z-1.08f,19.5f,.34f,4.61f,White);
+        for(int i=-6;i<=6;i++)
+            m.Box(i*1.46f,5.17f,-z-2.75f,.093f,.102f,1.04f,Amber,Lit);
         m.Box(0,4.38f,-z-.83f,18,1.67f,2.4f,Steel);
         m.Sign("北 京 工 业 大 学 奥 林 匹 克 体 育 馆",0,4.42f,-z-2.1f,.86f,White);
         m.Box(0,.05f,0,56,.084f,38,0xb99874,Wood);

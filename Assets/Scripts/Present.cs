@@ -43,6 +43,13 @@ using static Model;
     public static readonly Vector3[] Boards={At(686,1261),At(717,934),At(808,640),At(565,382),
         At(766,237),At(1375,926),At(1502,1086),At(1217,1389)};
     readonly List<GameObject> rooms=new();
+    // Detail is switched on the same cadence as indoor streaming. Keep
+    // colliders live and use a few canopy silhouettes beyond walking range.
+    readonly List<(Bounds bounds,Renderer detail,Renderer distant,float radius)> scenery=new();
+    void Detail(Renderer near,float range,Renderer far=null) {
+        if(!near)return;
+        scenery.Add((near.bounds,near,far,range*range));
+    }
     public GameObject root {get;private set;}
     public Lot RoomAt(Vector3 p,float margin=0) {
         foreach(var lot in sections)if(p.y<lot.Roof+.3f&&lot.Edge(p)>0)return lot;
@@ -51,6 +58,11 @@ using static Model;
     }
     public void Cull(Vector3 p) {
         Stream(p);
+        foreach(var patch in scenery) {
+            bool near=patch.bounds.SqrDistance(p)<patch.radius;
+            if(patch.detail.enabled!=near)patch.detail.enabled=near;
+            if(patch.distant && patch.distant.enabled==near)patch.distant.enabled=!near;
+        }
         for(int i=0;i<places.Length;i++) {
             bool open=places[i].Edge(p)>-24;
             if(open!=rooms[i].activeSelf)rooms[i].SetActive(open);
@@ -58,12 +70,9 @@ using static Model;
     }
     public bool Paved(Vector3 p) {
         p.y=0;
-        foreach(var road in roads) {
-            var u=road.End-road.Start;
-            var r=p-road.Start;
-            if((r-u*Clamp01(Vector3.Dot(u,r)/u.sqrMagnitude)).magnitude<road.w*Unit*.5f+.8f)return true;
-        }
-        return p.x> -178&&p.x< -105&&p.z< -166 || (p-Lake).magnitude<18;
+        foreach(var road in roads)if(LaneEdge(road,p)<1.38f)return true;
+        foreach(var path in walks)if(path.Contains(new Vector2(p.x,p.z)))return true;
+        return (p-Lake).magnitude<18;
     }
     public void Build(Model parent) {
         var old=Random.state;Random.InitState(202410);
@@ -85,31 +94,21 @@ using static Model;
             }
         }
         void Plaza(float x,float y,float w,float d,int dye) {
-            var p=At(x,y);m.Box(p.x,.01f,p.z,w*Unit,.014f,d*Unit,dye,Tile);
+            var p=At(x,y);
+            walks.Add(new Rect(p.x-w*Unit/2,p.z-d*Unit/2,w*Unit,d*Unit));
+            m.Box(p.x,.01f,p.z,w*Unit,.014f,d*Unit,dye,Granite);
         }
-        Plaza(673,1302,183,204,Patio);
+        Plaza(673,1333,183,266,Patio);
         Plaza(674,999,190,104,Concrete);
         Plaza(676,712,139,61,Concrete);
         Plaza(754,451,128,100,Patio);
         Plaza(1375,941,123,56,Patio);
         Plaza(751,240,117,28,Concrete);
-        Plaza(1208,1368,288,107,Concrete);
+        Plaza(1208,1390,288,151,Concrete);
         Plaza(521,455,268,98,Concrete);
-        int idx=0;
-        foreach(var road in roads) {
-            var axis=road.End-road.Start;
-            var u=Vector3.Cross(Vector3.up,axis.normalized);
-            float w=road.w*Unit,level=.023f+.00008f*idx++;
-            var p=(road.Start+road.End)/2;
-            m.Cuboid(p+Vector3.up*level,u*w,V(0,.013f,0),axis+axis.normalized*(w*.46f),w>6?0x646c76:0xa79f91,Pool);
-            if(w<6)continue;
-            for(int k=-1;k<=1;k+=2) {
-                m.Cuboid(p+u*(w*.5f+.05f)*k+Vector3.up*.049f,u*.28f,V(0,.099f,0),axis,Stone);
-                m.Cuboid(p+u*(w*.5f-.25f)*k+Vector3.up*.04f,u*.095f,V(0,.003f,0),axis,White);
-            }
-            for(float d=1;d<axis.magnitude-2;d+=5.4f)
-                m.Cuboid(road.Start+Vector3.up*.039f+axis.normalized*d,u*.104f,V(0,.004f,0),axis.normalized*2.2f,0xe5be77);
-        }
+        Plaza(979,87,133,54,Patio);
+        Plaza(734,635,25,7,Concrete);
+        Streets(site);
         interior=site;
         places=new Lot[lots.Length+aux.Length];
         lots.CopyTo(places,0);aux.CopyTo(places,lots.Length);
@@ -130,6 +129,7 @@ using static Model;
                 float h=wing.Roof;
                 outside.Box(0,h/2,0,wing.Width-.08f,h,wing.Depth-.08f,Wall(lot),Facade);
                 outside.Box(0,h,0,wing.Width+.17f,.25f,wing.Depth+.17f,Stone);
+                Elevation(outside,wing);
                 wing.skin=outside.Finish();
                 // Perimeter walls keep the court closed while the wing is unloaded.
                 for(int k=-1;k<=1;k+=2) {
@@ -141,7 +141,10 @@ using static Model;
         }
         m.root.layer=Garden.WaterLayer; // Omit the underside of the terrain in the reflection.
         m.Finish(false);
-        Landscape(site);Sports(site);FurnishGrounds(site);
+        Doorsteps(site);
+        Landscape(site);Sports(site);FurnishGrounds(site);Boundary(site);
+        foreach(var label in root.GetComponentsInChildren<TextMesh>())
+            Detail(label.GetComponent<Renderer>(),label.characterSize>.18f?170:69);
         Random.state=old;
     }
 }

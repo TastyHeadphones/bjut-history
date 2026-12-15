@@ -72,6 +72,12 @@ The first ten prints depict the game’s interpretation of each stop. The plans 
 
 **What the photographs show.** The [admissions photographs][R] guided the red sides of the Science Building, the library fins, the curved glass of the gymnasium and the reflections at Moon Lake. [BJUT’s history][A] records the 2005 art school merger and the 2008 Olympic events. The [university’s account of its trees][T] places early ginkgos on the east–west avenue. The spacing, golden canopy and falling leaves are artistic choices.
 
+**What to look for outside.** The [campus planting guide][T] names the ginkgo as the university tree and the crabapple as its flower. It locates crabapples on both sides of the Student Service Center, north of Teaching Building 3 and south of the Materials Building. Those are the three groups marked 海棠 in the walk. The guide describes spring flowers. The game shows an imagined autumn, with red fruit and leaves turning amber.
+
+The [plan][Q] supplies the main road alignments. The camera follows a fictional walk after rain. Cycle lanes, tactile strips, crossings, approach paths, planting beds and the extent of the gate forecourts are design choices. The [photo gallery][R] informed the silhouettes of the Science Building, Yifu Library, Humanities Building and Olympic Gymnasium. The game adds cladding details, upper balconies, laundry, entrance awnings, signs and lit rooms. Building numbers correspond to the game directory. The outer skyline is scenery.
+
+The time of day advances with the cranes even though the clocks still read 16:10. The swallow kites, strings of lanterns, pavilion and floating lights at Moon Lake belong to that story. They do not document a campus event.
+
 **Inside the doors.** [The library][S] describes the expanded Yifu Library reopening in September 2019 with over 3,600 seats. A [December 2023 report][U] describes examinations in Teaching Buildings 1 and 2 and a ground-floor meal at the Student Service Center. These accounts informed the uses of the rooms. The simulation contains 318 levels in the main blocks, 248 across the attached wings and 17 single-storey annex interiors. The total of 583 counts a wing on each floor separately. These are playable spaces in the model. Actual floor counts, staircases, gallery heights and service connections are unverified unless specified below.
 
 | Space | Documented detail | Interpretation |
@@ -117,7 +123,7 @@ The 52 stairwells connect 246 pairs of adjacent levels. The floor guide can take
 | Q | [北京工业大学平乐园校区总平面图][Q] | BJUT. Building labels and the relative locations of grounds, roads and facilities. |
 | R | [校园影像][R] | BJUT undergraduate admissions. Architectural and landscape photographs. |
 | S | [图书馆资源][S] | BJUT Library. Expansion, reopening and study places. |
-| T | [校花校树][T] | BJUT. Campus trees and the east–west avenue. |
+| T | [校花校树][T] | BJUT. The university tree, the east–west avenue and the three main crabapple planting areas. |
 | U | [今天，图书馆空了][U] | The Beijing News, 23 December 2023, hosted by BJUT. Classrooms and lunch on an exam day. |
 | V | [校园地图][V] | BJUT graduate admissions, 28 February 2024. Dated link to the campus plan. |
 | W | [本部校区逸夫图书馆布局][W] | BJUT Library. Four published floor diagrams with room and collection labels. |

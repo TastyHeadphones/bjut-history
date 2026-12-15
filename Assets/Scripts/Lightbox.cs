@@ -9,6 +9,7 @@ public sealed class Lightbox : MonoBehaviour
     RenderTexture canal;
     Light sun;
     float lastDusk=-1;
+    bool lastEra;
     Vector3 lastEye;
     Quaternion lastTurn;
     float lastFov, lastAspect, reflectedAt;
@@ -103,10 +104,12 @@ public sealed class Lightbox : MonoBehaviour
     void OnPreCull() {
         var p=transform.position;
         float dusk=Shader.GetGlobalFloat("_Dusk");
-        bool changed=dusk!=lastDusk;
+        bool changed=dusk!=lastDusk || lastEra!=campus.modern;
         if(changed) {
             lastDusk=dusk;
+            lastEra=campus.modern;
             var direction=V(-.76f,.536f-.176f*dusk,.53f+.094f*dusk).normalized;
+            if(lastEra)direction=V(-.79f,.508f-.30f*dusk,.533f+.065f*dusk).normalized;
             sun.transform.rotation=Quaternion.LookRotation(-direction);
             Shader.SetGlobalVector("_Sol",direction);
         }
@@ -159,7 +162,17 @@ public sealed class Lightbox : MonoBehaviour
         lens.SetTexture("_Bloom",b);
         lens.SetTexture("_Mist",d);
         lens.SetFloat("_Pulse",pulse);
+        var point=eye.WorldToViewportPoint(transform.position-sun.transform.forward*30);
+        bool throughLeaves=lastEra && indoors<1 && point.z>11;
+        RenderTexture rays=null;
+        if(throughLeaves) {
+            rays=Buffer(4);
+            lens.SetVector("_SunView",point);
+            Graphics.Blit(b,rays,lens,3);
+        }
+        lens.SetTexture("_Rays",throughLeaves?(Texture)rays:Texture2D.blackTexture);
         Graphics.Blit(src,dst,lens,2);
+        if(rays)RenderTexture.ReleaseTemporary(rays);
         RenderTexture.ReleaseTemporary(a);RenderTexture.ReleaseTemporary(b);
         RenderTexture.ReleaseTemporary(c);RenderTexture.ReleaseTemporary(d);
     }

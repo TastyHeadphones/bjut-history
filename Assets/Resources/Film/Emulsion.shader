@@ -63,15 +63,15 @@ Shader "Pingleyuan/Emulsion" {
     half3 base=i.tint.rgb;
     float k=i.mat.x;
     float occlusion=i.mat.y;
-    if(k>30.5){
+    if(k>30.5 && k<31.5){
       float r=length(i.crown);
       float2 sampleLeaf=(uv+.23*p.zy);
       float3 leaf=tex2D(_NoiseTex,sampleLeaf*.091).rgb;
       float detailLeaf=tex2D(_NoiseTex,sampleLeaf*.245).g;
-      float boundary=.322+.49*leaf.b+.38*(leaf.g-.5)+.23*(detailLeaf-.5);
+      float boundary=.39+.47*leaf.b+.62*(leaf.g-.5)+.45*(detailLeaf-.5);
       clip(boundary-r);
       clip(.53*leaf.g+.47*detailLeaf-.285-.225*r);
-      base*=.79+.26*leaf.g+.31*leaf.b;
+      base*=.52+.39*leaf.g+.51*leaf.b+.21*detailLeaf;
       k=6;
     }
     if(k>6.5 && k<7.5) {
@@ -132,27 +132,26 @@ Shader "Pingleyuan/Emulsion" {
       base=lerp(base,half3(.97,.88,.74),.53*step(.964,stripe.x));
     }
     // Window bays, glass towers and lit rooms on the later campus.
+    half3 sun=normalize(_WorldSpaceLightPos0.xyz);
     float glazing=0;
-    float paneGlow=0;
-    if(k>28.5 && abs(n.y)<.65) {
-      float curtain=step(29.5,k);
-      float2 bay=uv/lerp(float2(3.14,3.46),float2(1.51,2.19),curtain);
-      float2 edge=abs(frac(bay)-.5);
-      float2 span=lerp(float2(.32,.329),float2(.475,.473),curtain);
-      float2 aa=1-smoothstep(span-.009,span+.009,edge);
-      glazing=aa.x*aa.y;
-      float2 rim=span+.034;
-      if(all(edge<rim))base*=.48;
-      if(curtain<.5&&abs(frac(bay.x*3)-.5)>.473)glazing*=.23;
-      float light=tex2D(_NoiseTex,(floor(bay)+.5)/256).r;
-      paneGlow=smoothstep(.81-.35*_Dusk,.9-.35*_Dusk,light);
-      if(frac(bay.y)>.44+light*.34)paneGlow*=.53;
+    half3 window=0;
+    if(k>28.5 && k<30.5 && abs(n.y)<.65) {
+      if(k<29.5)joints(base,age,uv,grain,broad,dist,36);
+      window=glassFront(uv,n,ray,p,sun,grain,step(29.5,k),dist,base,glazing);
+    }
+    if((k>31.5 && k<33.5) || k>35.5)joints(base,age,uv,grain,broad,dist,k);
+    if(k>33.5 && k<34.5){
+      float2 ribs=abs(frac(uv*14)-.5);
+      age+=saturate(1-dist*.054)*(.26-.61*smoothstep(.22,.29,length(ribs)));
+    }
+    if(k>34.5 && k<35.5){
+      float bark=tex2D(_NoiseTex,uv*float2(1.77,.081)).b;
+      age+=.89*(bark-.5)+.37*(grain.g-.5);
     }
     if(k>17.5 && k<18.5)gravel(base,age,uv,grain,broad,dist);
     if(k>18.5 && k<19.5)masonry(base,age,uv,grain,broad,dist);
     base=max(.006,base*(1+age));
     half shadow=SHADOW_ATTENUATION(i);
-    half3 sun=normalize(_WorldSpaceLightPos0.xyz);
     float nl=dot(n,sun);
     float sunlit=saturate(nl)*shadow;
     float sky=n.y*.5+.5;
@@ -167,6 +166,9 @@ Shader "Pingleyuan/Emulsion" {
     float clear=lerp(.97,1.14,saturate(2.33*(broad.b-.252)));
     ambient=lerp(ambient,lerp(half3(.42,.281,.289),half3(.468,.671,.76),sky),outdoor);
     diffuse=lerp(diffuse,lerp(half3(1.23,.873,.444),half3(1.48,.604,.251),_Dusk),outdoor);
+    float later=outdoor*_Modern;
+    ambient=lerp(ambient,lerp(half3(.427,.529,.655),half3(.292,.29,.536),_Dusk)*(.76+.38*sky),later);
+    diffuse=lerp(diffuse,lerp(half3(1.262,.92,.50),half3(1.494,.554,.239),_Dusk),later);
     sunlit*=lerp(1,clear,outdoor);
     half3 c=base*(ambient*(1-_Dusk*.21)+sunlit*diffuse)*occlusion;
     if(k>4.5 && k<5.5) c=base*1.22;
@@ -191,14 +193,8 @@ Shader "Pingleyuan/Emulsion" {
     }
     if(k>3.5 && k<4.5)
       c+=half3(1,.74,.49)*pow(saturate(dot(reflect(ray,n),sun)),9)*(.22+.13*grain.b)*shadow;
-    if(glazing>.001) {
-        float3 q=reflect(ray,n);
-        float horizon=saturate(.47+q.y*1.26+.31*(grain.b-.5));
-        half3 skyGlass=lerp(half3(.048,.169,.232),half3(.32,.635,.81),horizon);
-        skyGlass+=half3(.84,.39,.32)*pow(saturate(dot(q,sun)),16);
-        half3 litGlass=lerp(skyGlass,half3(1.12,.725,.336),paneGlow*.81);
-        c=lerp(c,litGlass,glazing);
-    }
+    if(k>31.5 && k<33.5 && n.y>.75)c=rain(uv,ray,sun,shadow,grain,broad,c);
+    c=lerp(c,window,glazing);
     float glow=pow(saturate(dot(ray,sun)),7.0);
     float mist=1-exp(-max(0,dist-4)*(.0068+.002*_Dusk)*(.76+.40*exp(-max(0,p.y)*.19)));
     // Aerial views in the gallery look through a thinner layer of ground fog.
@@ -211,6 +207,8 @@ Shader "Pingleyuan/Emulsion" {
     float haze=smoothstep(8,75,dist)*closeGround*(.101+.242*dust)*outdoor;
     haze*=1-smoothstep(18,52,_WorldSpaceCameraPos.y);
     float3 low=lerp(half3(1.04,.839,.651),half3(1.08,.553,.334),_Dusk);
+    haze*=1+.51*later*smoothstep(.3,.91,_Dusk);
+    low=lerp(low,half3(.996,.60,.653),later*_Dusk*.62);
     c=lerp(c,low,haze);
     fog=lerp(fog,lerp(half3(.923,.797,.697),half3(.977,.496,.429),_Dusk),outdoor*.64);
     fog=lerp(fog,half3(.61,.72,.882)+_Dusk*half3(.24,-.13,-.07),.58*_Modern);
@@ -236,7 +234,7 @@ Shader "Pingleyuan/Emulsion" {
   #include "UnityCG.cginc"
   #include "Breeze.cginc"
   struct v2f { V2F_SHADOW_CASTER; float2 leaf:TEXCOORD1; };
-  v2f vert(appdata_full v) { v2f o; o.leaf=v.texcoord.x>30.5?v.texcoord1.xy:float2(0,0); breeze(v.vertex,mul(unity_ObjectToWorld,v.vertex).xyz,v.texcoord.xy); TRANSFER_SHADOW_CASTER_NORMALOFFSET(o) return o; }
+  v2f vert(appdata_full v) { v2f o; o.leaf=(v.texcoord.x>30.5 && v.texcoord.x<31.5)?v.texcoord1.xy:float2(0,0); breeze(v.vertex,mul(unity_ObjectToWorld,v.vertex).xyz,v.texcoord.xy); TRANSFER_SHADOW_CASTER_NORMALOFFSET(o) return o; }
   float4 frag(v2f i):SV_Target { clip(.334-dot(i.leaf,i.leaf)); SHADOW_CASTER_FRAGMENT(i) }
   ENDCG
  }

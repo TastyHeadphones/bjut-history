@@ -20,6 +20,22 @@ Select **2020s** on the title screen or open the map with **M**. This walk takes
 
 Choose **Buildings** at the bottom of the modern map. Search by name in Chinese, Japanese or English, type a two-digit number, select a footprint or browse with the arrows. **Go to entrance** puts you outside the front door. **Floors** opens the interior guide. **Field notes** returns to the crane route.
 
+### Four ten, after the rain
+
+![The Science Building at dusk, with a red-rimmed clock, lanterns and a flight of swallow kites](Documentation/Views/modern-tower.jpg)
+
+Start in **Rixin Square**. The clock reads 4:10. Look for the swallows trailing ribbons above the roofs. Come back after the eighth crane and the lights in the Science Building have come on, but the hands of the clock still point to 4:10. Press **H** to put the interface away, then drag to look around.
+
+| Outside South Gate | The same square in afternoon light |
+|---|---|
+| ![Stone gate sign and rows of lanterns framing the entrance to campus](Documentation/Views/modern-gate.jpg) | ![The red tower and its glass curtain wall in the afternoon sun](Documentation/Views/modern-afternoon.jpg) |
+| 02 · Yifu Library | 08 · Humanities |
+| ![White fins and tall entrance columns behind the library forecourt](Documentation/Views/modern-library-front.jpg) | ![A red portal and the sky reflected in the glass of the Humanities Building](Documentation/Views/modern-humanities.jpg) |
+| 49 · Student Dorm 05 | 73 · Ginkgo Bookshop |
+| ![Balconies with laundry, air conditioners and a line of bollard lights leading to the dorm](Documentation/Views/modern-dorm.jpg) | ![A view of the book stacks through the lantern-lit doorway under the ginkgos](Documentation/Views/modern-bookshop.jpg) |
+
+To find these façades, open **M → Buildings**, type the number, choose **Go to entrance** and walk back a few steps. The [campus photographs][R] guided the landmark silhouettes. The window lights, balconies, banners and kites are part of the imagined walk. The [reconstruction notes](Documentation/History.md#the-2020s-campus) explain where the photographs leave room for interpretation.
+
 ### Inside the 2020s campus
 
 ![Red lanterns and a flight of paper cranes between the desks of the last classroom](Documentation/Views/interior-last.jpg)
@@ -86,7 +102,15 @@ The [Science Building][R] faces Rixin Square. Head north to [Yifu Library][S], w
 | Yifu Library | Campus radio |
 | ![Reading tables and laptop screens beneath long lines of lights](Documentation/Views/modern-library.jpg) | ![A reminder to silence phones, captioned in Japanese](Documentation/Views/modern-radio.jpg) |
 
-![Bicycles and falling leaves along Ginkgo Avenue](Documentation/Views/modern-ginkgo.jpg)
+![The red cycle lanes and yellow trees of Ginkgo Avenue](Documentation/Views/modern-ginkgo.jpg)
+
+| Between the trees | After the last bell |
+|---|---|
+| ![Shared bikes parked off the tactile strip beside a red cycle lane](Documentation/Views/modern-bikes.jpg) | ![The lanterns cast warm pools of light on the road as the windows light up](Documentation/Views/modern-lanterns.jpg) |
+| A short detour to 14 · Materials Science | The planting guide in the notebook |
+| ![Crabapple trees and a small botanical sign beside the Materials Science entrance](Documentation/Views/modern-crabapple.jpg) | ![Illustrated note on the avenue with links to the university's planting guide and plan](Documentation/Views/modern-trees.jpg) |
+
+Look for **海棠** on the green signs. BJUT lists crabapple as its [university flower][T] and places the trees on both sides of the Student Service Center, north of Teaching Building 3 and south of Materials Science. In this autumn scene, the trees carry red fruit.
 
 The [university tree][T] gives this east–west avenue its name. Listen for a bicycle bell. Press **R** for the next of four new Mandarin broadcasts. The messages, including the call about the notebook, are fictional. They use the same synthetic voice as the earlier programmes with a cleaner chime and less filtering.
 
@@ -100,7 +124,17 @@ The [university tree][T] gives this east–west avenue its name. Listen for a bi
 | Art and Design | The afternoon bulletin |
 | ![Computers facing a projection screen](Documentation/Views/modern-studio.jpg) | ![Two illustrated articles with sources](Documentation/Views/modern-boards.jpg) |
 
-![Evening reflections of the eastern buildings at Moon Lake](Documentation/Views/modern-lake.jpg)
+| The north track | On the pitch |
+|---|---|
+| ![Late afternoon sun over the stands and the red running lanes](Documentation/Views/modern-track.jpg) | ![Floodlights frame the scoreboard, still showing 16:10](Documentation/Views/modern-scoreboard.jpg) |
+
+### Two skies at Moon Lake
+
+![Daylight on the water, with reeds and kites reflected beneath the willows](Documentation/Views/modern-lake-day.jpg)
+
+Go to **07 · The other sky** and follow the curved stone bank. The [university gallery][R] shows the buildings and trees reflected across the water. In the game a second clock hangs on the pavilion, just above a flotilla of paper lanterns. Revisit the same stop at dusk to see both skies turn violet.
+
+![Evening reflections of the eastern buildings and floating lights at Moon Lake](Documentation/Views/modern-lake.jpg)
 
 The last crane hangs outside the [Olympic Gymnasium][A]. Walk through the glass entrance and look up at the clock. After the bell, keep exploring or return to the bridge in 1960.
 
@@ -236,7 +270,7 @@ On touch screens, use landscape orientation. Drag on the left to move and on the
 
 ## A walk in pictures
 
-All 100 screenshots come from the game. The interface and 2020s scenes were captured in Chrome at 1440 × 900. The 35 earlier scenery views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing 1960 and 1961.
+All 114 screenshots come from the game. The interface and 2020s scenes were captured in Chrome at 1440 × 900. The 35 earlier scenery views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing 1960 and 1961.
 
 ### From the fields into school
 
@@ -352,7 +386,9 @@ python3 Tools/release.py
 | [Atlas.cs](Assets/Scripts/Atlas.cs) · [Notebook.cs](Assets/Scripts/Notebook.cs) · [Bulletin.cs](Assets/Scripts/Bulletin.cs) | Interactive maps, spreads, linked articles, guide and last bell |
 | [ink.cjs](Tools/ink.cjs) · [Ink](Assets/Resources/Ink) · [InkImporter.cs](Assets/Editor/InkImporter.cs) | Original print illustrations, brush headings, symbols and Unity texture settings |
 | [Present.json](Assets/Resources/Present.json) · [Present.cs](Assets/Scripts/Present.cs) · [Directory.cs](Assets/Scripts/Directory.cs) | Modern plan, trilingual building search, travel and collision geometry |
-| [Skyline.cs](Assets/Scripts/Skyline.cs) · [Commons.cs](Assets/Scripts/Commons.cs) · [Avenue.cs](Assets/Scripts/Avenue.cs) | Contemporary façades, interiors, trees, sport and Moon Lake |
+| [Skyline.cs](Assets/Scripts/Skyline.cs) · [Elevations.cs](Assets/Scripts/Elevations.cs) · [Commons.cs](Assets/Scripts/Commons.cs) | Landmark façades, roof structures, balconies, entrances and interiors |
+| [Street.cs](Assets/Scripts/Street.cs) · [Avenue.cs](Assets/Scripts/Avenue.cs) | Roads, crossings, approaches, gates, athletics and Moon Lake |
+| [Plantings.cs](Assets/Scripts/Plantings.cs) · [Evening.cs](Assets/Scripts/Evening.cs) | Tree canopies, planting beds, lake pavilion, lantern strings, banners and swallow kites |
 | [Levels.cs](Assets/Scripts/Levels.cs) · [Lift.cs](Assets/Scripts/Lift.cs) | Floor streaming, staircase geometry, arrival positions and the trilingual guide |
 | [Passages.cs](Assets/Scripts/Passages.cs) · [AfterClass.cs](Assets/Scripts/AfterClass.cs) · [StillLife.cs](Assets/Scripts/StillLife.cs) | Window bays, landings, student rooms and fixtures |
 | [Galleries.cs](Assets/Scripts/Galleries.cs) · [Annexes.cs](Assets/Scripts/Annexes.cs) | Library, upper galleries, last classroom, wings and ancillary interiors |

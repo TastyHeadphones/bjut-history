@@ -71,13 +71,13 @@ public sealed partial class Present {
         // Stage the room while approaching the doorway. Keep the outdoor
         // facade visible until the camera actually crosses the threshold.
         if(!inside&&eye.y<3.2f) {
-            float best=12*12;
+            float best=19*19;
             foreach(var b in places) {
                 var approach=eye-b.Origin;
                 float distance=-approach.z-b.Depth*.5f;
                 if(distance<0)continue;
                 float d=distance*distance+approach.x*approach.x;
-                if(d<best){lot=b;best=d;}
+                if(d<best&&(b.annex||d<12*12)){lot=b;best=d;}
             }
         }
         int f=lot==null?-1:lot.Floor(eye.y);

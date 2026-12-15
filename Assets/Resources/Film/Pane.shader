@@ -10,6 +10,7 @@ Shader "Pingleyuan/Pane" {
   v2f vert(appdata_full v){
     v2f o;o.pos=UnityObjectToClipPos(v.vertex);o.p=mul(unity_ObjectToWorld,v.vertex).xyz;
     o.n=UnityObjectToWorldNormal(v.normal);o.tint=v.color;o.mat=v.texcoord.xy;
+    if(v.texcoord.x>36.5)return o;
     if(v.texcoord.x>27.5) {
       float3 centre=UnityWorldToViewPos(o.p);
       centre.xy+=(v.color.rg*2-1)*v.texcoord.y;
@@ -28,6 +29,16 @@ Shader "Pingleyuan/Pane" {
   float _Inside, _Dusk;
   sampler2D _NoiseTex;
   fixed4 frag(v2f i):SV_Target {
+    if(i.mat.x>36.5) {
+      float2 st=i.tint.rg*2-1;
+      float3 eye=normalize(_WorldSpaceCameraPos-i.p);
+      float2 ripples=tex2D(_NoiseTex,i.p.xz*float2(.091,.34)).gb;
+      float2 trail=st+eye.xz*.449+(ripples-.5)*.194;
+      float sheen=exp(-dot(trail,trail)*19)*(.38+.81*ripples.x);
+      float pool=saturate(1-dot(st,st));
+      float a=pool*pool*(.184*pool+.44*sheen)*i.mat.y*smoothstep(.18,.93,_Dusk);
+      return half4(1,.49,.136,a);
+    }
     if(i.mat.x>27.5) {
       float2 uv=i.tint.rg*2-1;
       float falloff=saturate(1-length(uv));
