@@ -18,7 +18,7 @@ public partial class Walk
         EraTabs(x+460,y+30,false);
         float l=x+776;
         Art("Fold",l,y+41,41,28,Vermilion);
-        Text(l+53,y+29,235,52,directory?T("楼宇索引","建物一覧","Buildings")+"   58":T("手记","手帳","Field notes")+"    "+Total+" / 8",22,Ink,true);
+        Text(l+53,y+29,235,52,directory?T("楼宇索引","建物一覧","Buildings")+"   "+campus.now.places.Length:T("手记","手帳","Field notes")+"    "+Total+" / 8",22,Ink,true);
         if(Word(l+291,y+34,102,T("关闭   ×","閉じる  ×","Close  ×"),Ink,18))Close();
         Line(x,y+100,1170,Sea,2);Line(x,y+105,1170,Sea);
         float top=y+123;
@@ -87,7 +87,7 @@ public partial class Walk
             if(Has(selected)&&Button(l,y+645,141,57,T("重读","再読","Reread")))Read(selected,true);
             if(Button(l+156,y+645,238,57,T("前往此处   E","ここへ移動   E","Go here   E"),true))Travel(selected);
         }
-        if(modern&&Button(x+294,y+667,184,49,directory?T("返回手记","手帳へ","Field notes"):T("楼宇索引","建物一覧","Buildings   58"),false,17))SetDirectory(!directory);
+        if(modern&&Button(x+294,y+667,184,49,directory?T("返回手记","手帳へ","Field notes"):T("楼宇索引","建物一覧","Buildings   75"),false,17))SetDirectory(!directory);
         if(Word(x,y+669,132,T("回到标题","タイトルへ","Title screen"),Ink))Title();
         if(Word(x+144,y+669,139,T("游园须知","遊び方","How to play"),Ink))HelpSheet();
         if(Word(x+482,y+669,239,reset?T("确认清空手记？","本当に消去しますか？","Confirm clearing notes?"):

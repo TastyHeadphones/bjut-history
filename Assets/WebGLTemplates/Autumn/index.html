@@ -41,7 +41,16 @@ loader.onload=()=>createUnityInstance(canvas,{
  backgroundColor:'#133e3c'
 },p=>{const n=Math.round(p*100)+'%';document.querySelector('#bar').style.width=n;document.querySelector('#pct').textContent=n})
 .then(instance=>{loading.remove();canvas.focus();
- document.addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.repeat&&!e.metaKey&&!e.ctrlKey)instance.SetFullscreen(!document.fullscreenElement?1:0)});
+ document.addEventListener('keydown',e=>{
+   if(e.isComposing||e.keyCode===229||e.metaKey||e.ctrlKey||e.altKey)return;
+   if(canvas.campusFinding){
+     const action={Enter:1,Escape:2,Tab:3}[e.key];
+     if(action){
+       e.preventDefault();e.stopImmediatePropagation();
+       if(!e.repeat)canvas.campusAction=action;
+     }
+   }else if(e.code==='KeyF'&&!e.repeat)instance.SetFullscreen(!document.fullscreenElement?1:0);
+ },true);
 }).catch(fail);
 document.body.appendChild(loader);
 </script>

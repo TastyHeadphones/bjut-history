@@ -68,11 +68,22 @@ The first ten prints depict the game’s interpretation of each stop. The plans 
 
 **Why autumn 2024?** The [graduate admissions office’s post of 28 February 2024][V] links to the [Pingleyuan plan][Q]. The plan itself carries no survey date. We chose 2024 for the story. Buildings and labels on the live plan may have changed since then.
 
-**What the map covers.** The [game layout](../Assets/Resources/Present.json) approximates the positions of the buildings, streets, running tracks, western annex and lake on the university plan. With north at the top, a pixel in the 2048 × 1489 reference image corresponds to 0.4 metres in the game. This is a drawing convention. Measured site dimensions were unavailable. The 58 directory entries include 14 numbered dormitories. Attached wings and some adjoining services share an entry. Seventeen smaller outbuildings and connecting volumes help define the skyline. The directory counts places you can enter and makes no claim to be a complete inventory of structures.
+**What the map covers.** The [game layout](../Assets/Resources/Present.json) approximates the positions of the buildings, streets, running tracks, western annex and lake on the university plan. With north at the top, a pixel in the 2048 × 1489 reference image corresponds to 0.4 metres in the game. This is a drawing convention. Measured site dimensions were unavailable. The [university plan][Q] guides the footprints of 58 main destinations, including 14 numbered dormitories. The game groups 43 wings under their parent buildings. Another 17 smaller footprints have individual doors and directory numbers 59–75. The names and uses of these annexes are fictional. The western laundry, cycle repair shop, radio studio and lakeside atelier are scenes imagined for the walk.
 
 **What the photographs show.** The [admissions photographs][R] guided the red sides of the Science Building, the library fins, the curved glass of the gymnasium and the reflections at Moon Lake. [BJUT’s history][A] records the 2005 art school merger and the 2008 Olympic events. The [university’s account of its trees][T] places early ginkgos on the east–west avenue. The spacing, golden canopy and falling leaves are artistic choices.
 
-**Inside the doors.** [The library][S] describes the expanded Yifu Library reopening in September 2019 with over 3,600 seats. A [December 2023 report][U] describes examinations in Teaching Buildings 1 and 2 and a ground-floor meal at the Student Service Center. These accounts informed the uses of the rooms. We designed a walkable ground floor for each directory entry, including a reading room, teaching spaces, dining counters, a studio and badminton courts. The floor plans, door positions, furnishings and screen contents are interpretations. Upper floors and ancillary structures have exteriors only.
+**Inside the doors.** [The library][S] describes the expanded Yifu Library reopening in September 2019 with over 3,600 seats. A [December 2023 report][U] describes examinations in Teaching Buildings 1 and 2 and a ground-floor meal at the Student Service Center. These accounts informed the uses of the rooms. The simulation contains 318 levels in the main blocks, 248 across the attached wings and 17 single-storey annex interiors. The total of 583 counts a wing on each floor separately. These are playable spaces in the model. Actual floor counts, staircases, gallery heights and service connections are unverified unless specified below.
+
+| Space | Documented detail | Interpretation |
+|---|---|---|
+| Yifu Library | [The library’s four plans][W] show multimedia and meeting space on 1F, social sciences and rare books on 2F, science and periodicals on 3F, and foreign-language books, seminars and audiovisual rooms on 4F. | The upper floors follow those subject groupings. We kept the reading desks downstairs for the existing crane stop. The distribution of shelves, cases, aisles, desks and doors is our own. |
+| Student rooms | [The admissions booklet][X] gives a bed length of 2 m and width of 0.9 m. | These dimensions guided the mattresses. Loft frames, bedding, drying lines, desks and laundry bays are imagined. |
+| Gymnasium and atrium | [The photographs][R] and [university history][A] informed the glass exterior, sports use and patterned atrium. | The three raised viewing rings, seating colours, lanterns and accessible gallery routes belong to the game. |
+| Science Building | The [campus gallery][R] shows its exterior. | The fourteenth-floor class, two eras on one blackboard and cranes flying towards a stopped clock are a dream sequence. |
+
+The 52 stairwells connect 246 pairs of adjacent levels. The floor guide can take a visitor to every floor, including the six main buildings with tall halls or galleries and the attached wings. The guide is a travel shortcut. Its routes have no wayfinding value outside the game. Rooms repeat within buildings, with different fixtures for teaching, study, housing, dining and service spaces.
+
+**The old frequency.** In Campus Radio and the last classroom, E tunes the receiver to the six fictional 1960 messages [transcribed above](#campus-radio), beginning with the notebook found on the bridge. The colour change and station switch are part of the story. They leave the player's collection and era unchanged.
 
 **Campus radio.** The four modern messages below are original scripts, voiced in Mandarin. No recording or official timetable was used. The notebook at the lake echoes the one on the bridge. The new map, eight illustrated pages, kiosks, bicycles, sounds and evening light belong to the imagined walk.
 
@@ -109,6 +120,8 @@ The first ten prints depict the game’s interpretation of each stop. The plans 
 | T | [校花校树][T] | BJUT. Campus trees and the east–west avenue. |
 | U | [今天，图书馆空了][U] | The Beijing News, 23 December 2023, hosted by BJUT. Classrooms and lunch on an exam day. |
 | V | [校园地图][V] | BJUT graduate admissions, 28 February 2024. Dated link to the campus plan. |
+| W | [本部校区逸夫图书馆布局][W] | BJUT Library. Four published floor diagrams with room and collection labels. |
+| X | [平乐园校区学生社区服务中心致2020级新生的一封信][X] | BJUT undergraduate admissions booklet, housing section. Mattress dimensions. |
 
 ## Verification
 
@@ -126,7 +139,9 @@ To check a new release, run `python3 Tools/release.py` from the repository root 
 10. Check all three language controls, the 4:10 clock, the guide’s O and P links, both plans and the printed images for entries 01–10. Test a landscape touch viewport. Tap through the title, ticket, guide, bulletin and map, then travel and open a note.
 11. Start at the [2020s title](https://tastyheadphones.github.io/bjut-history/?era=2024). Open Buildings on the map, search for the library in each language and travel to its entrance. Walk forward into the reading room. Check the other directory entrances and return to Field notes.
 12. Visit the eight modern stops. Check the broadcasts, illustrated pages, kiosk links and ending. Return to the bridge and check the earlier notes. Reload and reset the modern collection. Verify that the earlier collection remains.
-13. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
+13. Open Floors for Teaching Building 1. Visit a wing, switch to the main block and walk a flight in both directions. Visit all four library levels, followed by the gym viewing rings, an apartment and the atrium.
+14. Select 74 in Buildings. Check the entry and the radio counter. Tune to 1960 with E, check R and the captions, and walk out. Confirm that the modern programme returns. Repeat in the Science Building on 14F. Verify the same route on a touch viewport.
+15. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
 
 [A]: https://www.bjut.edu.cn/xxgk/lsyg.htm
 [B]: https://news.sina.cn/gn/2020-08-24/detail-iivhuipp0390723.d.html?vt=4
@@ -150,3 +165,5 @@ To check a new release, run `python3 Tools/release.py` from the repository root 
 [T]: https://www.bjut.edu.cn/dxwh/xhxs.htm
 [U]: https://www.bjut.edu.cn/info/1352/7849.htm
 [V]: https://yanzhao.bjut.edu.cn/info/1021/1178.htm
+[W]: https://lib.bjut.edu.cn/info/1224/1019.htm
+[X]: https://admissions.bjut.edu.cn/__local/E/1D/AC/45BBBC67A5B47880356ABE9412C_5E69634F_2E7D22.pdf?e=.pdf#page=13

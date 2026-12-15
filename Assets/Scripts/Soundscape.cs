@@ -70,9 +70,21 @@ public sealed class Soundscape
         ending=Score(notes);
     }
 
+    public bool oldSignal {get;private set;}
+    // A receiver at the radio desk and in the last classroom can play
+    // the bridge programme without touching the player's era or collection.
+    public void Tune(bool pastSignal,bool immediately) {
+        if(oldSignal==pastSignal||modern==null)return;
+        oldSignal=pastSignal;
+        horn.Stop();echo.Stop();
+        direct=oldSignal?past:today;
+        returns=oldSignal?oldEcho:newEcho;
+        playing=-1;paused=false;next=oldSignal?2:0;
+        requested=immediately;airIn=Between(18,26);
+    }
     public void Era(Present plan) {
         if(modern==plan)return;
-        modern=plan;
+        modern=plan;oldSignal=false;
         bool now=plan!=null;
         direct=now?today:past;returns=now?newEcho:oldEcho;
         horn.Stop();echo.Stop();room.Stop();bell.Stop();birds.Stop();cranes.Stop();
@@ -169,7 +181,7 @@ public sealed class Soundscape
 
         int here=inside<.55f?-1:p.z<0?1:Hall(p)?2:0;
         if(modern!=null&&here>=0)here=modern.RoomAt(p)?.kind switch {
-            "dining"=>2,"studio" or "lab"=>3,"class" or "court" or "arena"=>1,_=>0};
+            "dining" or "tea"=>2,"studio" or "lab" or "radio" or "print"=>3,"class" or "court" or "arena"=>1,_=>0};
         if(here!=lastRoom) {
             lastRoom=here;detailIn=Between(1.46f,3.26f);
             if(here>=0)room.clip=details[here];
@@ -183,7 +195,13 @@ public sealed class Soundscape
 
     public void Footstep(Vector3 p,float covered,bool year,bool run) {
         Ground surface;
-        if(modern!=null)surface=covered>.44f?Ground.Tile:modern.Paved(p)?Ground.Gravel:Ground.Grass;
+        if(modern!=null) {
+            var b=modern.RoomAt(p);
+            if(b!=null){
+                var u=p-b.Origin;
+                surface=b.Core(u.x,u.z,0)&&b.Local(u).z>b.Start?Ground.Stair:Ground.Tile;
+            }else surface=modern.Paved(p)?Ground.Gravel:Ground.Grass;
+        }
         else if(covered>.44f || Gallery(p,year)){
             float x=Hall(p)?41.65f:p.x>0?96.88f:-45.12f;
             float z=Hall(p)?40:p.z<0?-40:p.z>44?62:27;

@@ -22,7 +22,7 @@ using static Model;
 [RequireComponent(typeof(Campus))]
 public partial class Walk : MonoBehaviour
 {
-    enum ScreenMode { Title, Walk, Map, Leaf, End, Guide, Board }
+    enum ScreenMode { Title, Walk, Map, Leaf, End, Guide, Board, Lift }
     ScreenMode page, previous;
     const int Count=8;
     const float TitlePitch=-14.6f;
@@ -46,7 +46,18 @@ public partial class Walk : MonoBehaviour
     int Era=>modern?2:year?1:0;
     int Offset=>modern?10:0;
     Entry[] Entries=>modern?book.recent:book.entries;
-    Broadcast[] Programmes=>modern?book.messages:book.broadcasts;
+    Broadcast[] Programmes=>modern&&!audioGuide.oldSignal?book.messages:book.broadcasts;
+    float signal;
+    bool Receiver() {
+        if(!modern)return false;
+        var p=eye.transform.position;
+        var b=campus.now.RoomAt(p);
+        return b!=null&&(b.kind=="radio"||(b.kind=="tower"&&!b.Wing&&b.Floor(p.y)==b.n-1));
+    }
+    void Tune(){
+        audioGuide.Tune(!audioGuide.oldSignal,true);
+        flash=.6f;
+    }
     string DateLabel=>modern?"2024":year?"1961":"1960";
     string Decade=>T("2020年代","2020年代","2020s");
     int Total {
@@ -151,7 +162,7 @@ public partial class Walk : MonoBehaviour
     }
     void Title() {
         page=ScreenMode.Title;
-        audioGuide.Stop();
+        audioGuide.Tune(false,false);audioGuide.Stop();
         if(modern)MoveTo(Present.At(691,1395)+Vector3.up*.16f,-27,-15);
         else if(year)MoveTo(V(120,.19f,-3),333,TitlePitch);
         else MoveTo(V(-51.2f,.17f,1.7f),156,TitlePitch);
@@ -236,9 +247,14 @@ public partial class Walk : MonoBehaviour
         else if(Input.GetMouseButtonDown(0))touchHints=false;
         flash=MoveTowards(flash,0,dt*1.6f);
         film.pulse=flash;
-        Shader.SetGlobalFloat("_Dusk",page==ScreenMode.Title?(modern?.64f:.60f):(modern?.21f:.13f)+Total*(modern?.096f:.098f));
+        if(audioGuide.oldSignal&&!Receiver())audioGuide.Tune(false,false);
+        signal=modern?MoveTowards(signal,audioGuide.oldSignal?1:0,dt*.86f):0;
+        Shader.SetGlobalFloat("_Rewind",signal);
+        float dusk=page==ScreenMode.Title?(modern?.64f:.60f):(modern?.21f:.13f)+Total*(modern?.096f:.098f);
+        Shader.SetGlobalFloat("_Dusk",Lerp(dusk,.97f,signal));
+        int action=SearchKey();
         if(page==ScreenMode.Map&&directory&&typing){
-            BrowseLots();
+            BrowseLots(action);
             audioGuide.Listen(eye.transform.position,film.indoors,year,false,Total);
             Atmosphere(t);return;
         }
@@ -252,14 +268,20 @@ public partial class Walk : MonoBehaviour
             else if(confirm)Begin();
             else if(Input.GetKeyDown(KeyCode.G))HelpSheet();
         }else if(page==ScreenMode.Map&&directory)BrowseLots();
+        else if(page==ScreenMode.Lift)LiftKeys(back,confirm);
         else if(back)Close();
         else if(page==ScreenMode.Walk) {
             if(Input.GetKeyDown(KeyCode.M))OpenMap();
+            else if(modern&&Input.GetKeyDown(KeyCode.V)) {
+                var b=campus.now.RoomAt(eye.transform.position);
+                if(b!=null)OpenFloors(b,b.Floor(eye.transform.position.y));
+            }
             else if(Input.GetKeyDown(KeyCode.H))hidden=!hidden;
             else if(Input.GetKeyDown(KeyCode.R))audioGuide.Request();
             else if(Input.GetKeyDown(KeyCode.G))HelpSheet();
             else if(Input.GetKeyDown(KeyCode.I))OpenBoard();
             else if(confirm&&near>=0)Read(near);
+            else if(confirm&&Receiver())Tune();
             else Control(dt);
         }else if(page==ScreenMode.Map) {
             if(Input.GetKeyDown(KeyCode.M))Close();

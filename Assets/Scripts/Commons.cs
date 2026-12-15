@@ -76,6 +76,7 @@ public sealed partial class Present
             }
         }
         if(x>11&&z>8)for(int k=-1;k<=1;k+=2)for(float b=-z+4;b<z-1;b+=9.22f) {
+            if(lot.Core(k*(x-3.3f),b,.48f))continue;
             m.Block(k*(x-3.3f),h/2,b,.54f,h,.54f,White);
             m.Box(k*(x-3.3f),1.63f,b,.55f,.24f,.55f,accent);
         }
@@ -85,15 +86,6 @@ public sealed partial class Present
             for(int k=0;k<4;k++) {
                 float a=5.13f-k*1.08f;
                 m.Cuboid(V(0,.101f+k*.016f,0),V(a,0,a),V(0,.015f,0),V(-a,0,a),k%2==0?Scarlet:Stone);
-            }
-            for(int j=1;j<=3;j++)for(int k=-1;k<=1;k+=2) {
-                float y=j*3.36f;
-                m.Box(0,y,k*(z-2),x*2,.31f,4,White);
-                m.Box(k*(x-2),y,0,4,.31f,z*2,White);
-                m.Box(0,y+.8f,k*(z-4),x*2-8,.91f,.07f,0x57717c,Glass);
-                m.Box(k*(x-4),y+.8f,0,.07f,.91f,z*2-8,0x57717c,Glass);
-                m.Box(0,y+1.28f,k*(z-4),x*2-8,.08f,.11f,Scarlet);
-                m.Box(k*(x-4),y+1.28f,0,.11f,.08f,z*2-8,Scarlet);
             }
             return;
         }
@@ -108,7 +100,7 @@ public sealed partial class Present
         if(cafe) {
             for(int j=-2;j<=2;j++) {
                 float a=j*3.7f;
-                if(Abs(a)+1.9f>x)continue;
+                if(Abs(a)+1.9f>x||lot.Core(a,z-2,1.96f))continue;
                 m.Block(a,.586f,z-2,3.5f,1.05f,.85f,0xd1ad82,Wood);
                 m.Box(a,1.11f,z-2,3.55f,.065f,.92f,Steel);
                 m.Box(a,1.49f,z-2,3.53f,.747f,.08f,0x98babc,Glass);
@@ -120,6 +112,9 @@ public sealed partial class Present
             }
         }
         if(lot.kind=="class"||lot.kind=="theatre"||pc) {
+            if(lot.Turn) {
+                Display(m,x-1.5f,z-.79f,2.47f,"自习室",true);
+            } else {
             float span=Min(x*1.3f,10);
             m.Box(0,2.27f,z-.29f,span,2.61f,.15f,0x164645,Chalk);
             m.Box(0,2.35f,z-.41f,span*.59f,2.41f,.11f,0x699aaf,Lit);
@@ -127,6 +122,7 @@ public sealed partial class Present
             m.Sign(lot.kind=="studio"?"设计  /  2024":"北京工业大学",0,2.66f,z-.49f,.413f,Screen);
             for(int i=0;i<4;i++)m.Box(-.32f,2.23f-.159f*i,z-.489f,span*(.29f-.029f*i),.047f,.02f,0x538895);
             m.Block(-1.69f,.617f,z-1.44f,1.14f,1.16f,.625f,0x966546,Wood);
+            }
             m.Box(0,h-.713f,-.3f,.56f,.253f,.403f,White);
             m.Box(0,h-.47f,-.3f,.073f,.51f,.076f,Steel);
         }
@@ -147,13 +143,14 @@ public sealed partial class Present
             for(int k=-1;k<=1;k+=2)
             for(float a=2.57f;a<Min(lib?6.7f:11.8f,x-1.2f);a+=3.27f)
             for(float b=-z+2.74f;b<z-(cafe?3.67f:2.46f);b+=lib?4.25f:cafe?3.52f:2.61f)
-                Desk(m,a*k,b,type);
+                if(!lot.Core(a*k,b,1.2f))Desk(m,a*k,b,type);
             return;
         }
         // Parcel lockers in residential entrances and service counters in the public halls.
         if(lot.kind=="dorm") {
             for(int k=-1;k<=1;k+=2)for(int j=0;j<Min(8,(x-2.7f)/.68f);j++) {
                 float a=k*(2.57f+j*.68f);
+                if(lot.Core(a,z-.66f,.52f))continue;
                 m.Box(a,1.21f,z-.66f,.66f,2.31f,.661f,j%4==0?Jade:White);
                 for(int i=1;i<=4;i++){
                     m.Box(a,i*.44f,z-1,.65f,.016f,.018f,Steel);
@@ -162,11 +159,14 @@ public sealed partial class Present
             }
             m.Sign("快递柜",0,1.93f,z-.36f,.42f,Steel);
         }else{
+            if(!lot.Core(0,z-1.77f,2.75f)) {
             m.Block(0,.596f,z-1.77f,Min(x*1.21f,6),1.031f,.985f,0xa17858,Wood);
             m.Box(0,1.11f,z-1.77f,Min(x*1.21f,6),.105f,1.015f,White);
             m.Box(0,1.4f,z-1.74f,.83f,.492f,.12f,Steel);
+            }
         }
         for(int k=-1;k<=1;k+=2) {
+            if(lot.Core(k*(x-1),0,1.7f))continue;
             m.Block(k*(x-1),.376f,0,.84f,.61f,3.24f,accent);
             m.Box(k*(x-1),.7f,0,.9f,.14f,3.24f,Stone);
             m.Box(k*(x-.61f),.91f,0,.123f,.57f,3.24f,accent);

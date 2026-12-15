@@ -99,6 +99,7 @@ public partial class Walk
                 if(j==0)OpenMap();else if(j==1)OpenBoard();else if(j==2)ChangeLanguage((lang+1)%3);else HelpSheet();
             }
         }
+        if(modern)InsideHUD();
         Dot(cx,cy,3.7f,Alpha(Ink,.68f));Dot(cx,cy,2,Cream);
         int next=Next,notice=audioGuide.Caption;
         if(next>=0&&near!=next) {
@@ -128,6 +129,10 @@ public partial class Walk
             Text(x+109,y+7,316,30,e.place[lang],16,Vermilion);
             Text(x+108,y+32,328,49,e.name[lang],24,Ink,true);
             if(Button(x+436,y+18,134,53,Has(near)?T("重读   E","再読   E","Read   E"):T("拾取   E","拾う   E","Take   E")))Read(near);
+        }else if(Receiver()) {
+            var dial=audioGuide.oldSignal?T("调回 2024 年广播   E","2024年の放送に戻す   E","Tune back to 2024   E"):
+                T("收听 1960 年广播   E","1960年の放送を聴く   E","Tune in to 1960   E");
+            if(Button(cx-185,height-104,370,58,dial,true,20))Tune();
         }else if(next>=0) {
             Box(cx-225,height-93,450,52,Alpha(Pine,.88f));
             Text(cx-225,height-93,450,52,T("下一站   ","次の場所   ","Next    ")+Number(next)+"    /    "+Entries[next].place[lang],18,Cream,true,Mid);
@@ -142,7 +147,7 @@ public partial class Walk
                 Rule(x+18+i*5,y+69-h/2,h,Gold,3);
             }
             Rule(x+81,y+15,64,Alpha(Gold,.49f));
-            Text(x+102,y+5,449,31,T("校园广播","学内放送","Campus radio")+"   /   "+Number(notice),16,Gold,true);
+            Text(x+102,y+5,449,31,T("校园广播","学内放送","Campus radio")+(audioGuide.oldSignal?"   1960":"")+"   /   "+Number(notice),16,Gold,true);
             Text(x+554,y+5,205,31,T("下一条  R","次の放送  R","Next broadcast  R"),15,Gold,false,Right);
             Art("Skip",x+767,y+14,17,15,Gold);
             if(Hit(x+554,y,244,41))audioGuide.Request();

@@ -12,25 +12,40 @@ sources = {item["id"]: item for item in data["sources"]}
 assert len(data["entries"]) == 10 and len(data["recent"]) == 8
 entries = data["entries"] + data["recent"]
 diagram = json.loads((root / "Assets/Resources/Present.json").read_text(encoding="utf-8"))
-assert len(diagram["lots"]) == 58
+assert len(diagram["lots"]) == 58 and len(diagram["aux"]) == 17
+places = diagram["lots"] + diagram["aux"]
 for locale in ("name", "jp", "en"):
-    labels = {lot[locale] for lot in diagram["lots"]}
-    assert len(labels) == 58 and all(labels)
-for lot in diagram["lots"]:
+    labels = {lot[locale] for lot in places}
+    assert len(labels) == len(places) and all(labels)
+for lot in places:
     assert lot["n"] > 0 and lot["w"] > 0 and lot["d"] > 0
     assert 30 < lot["x"] < 1970 and 65 < lot["y"] < 1465
+assert all(b["n"] == 1 for b in diagram["aux"])
+assert next(b for b in places if b["kind"] == "library")["n"] == 4
+wings = [(b, w) for b in diagram["lots"] for w in b["wings"]]
+assert len(wings) == 43
+assert all(min(w["w"], w["d"]) >= 9 for _, w in wings)
+floors = sum(b["n"] for b in places) + sum(7 if b["kind"] == "tower" else b["n"] for b, _ in wings)
+assert floors == 583
+areas = places + [w for _, w in wings]
+for i, a in enumerate(areas):
+    for b in areas[:i]:
+        assert any(2 * abs(a[axis]-b[axis]) >= a[span]+b[span]
+                   for axis, span in (("x", "w"), ("y", "d"))), (a, b)
 for entry in data["recent"]:
     assert abs(entry["x"]) < 388 and abs(entry["z"]) < 277
     assert (entry["px"]-entry["x"])**2 + (entry["pz"]-entry["z"])**2 < 7.5**2
 assert len(diagram["roads"]) >= 60
-assert list(sources) == list("ABCDEFGHIJKLMNOPQRSTUV")
+assert list(sources) == list("ABCDEFGHIJKLMNOPQRSTUVWX")
 for item in sources.values():
     assert item["url"].startswith("https://") and len(item["title"]) == 3
 for record in entries:
     for key in ("name", "text", "place", "note"):
         assert len(record[key]) == 3 and all(record[key]), record
     assert 1 <= len(record["refs"]) <= 3 and set(record["refs"]) <= sources.keys()
-assert set("".join(item["refs"] for item in entries) + data["broadcastSource"] + data["printSource"]) == set(sources)
+floor_guide = (root / "Assets/Scripts/Lift.cs").read_text(encoding="utf-8")
+assert all(f'"{refs}"' in floor_guide for refs in ("QW", "QX", "QR"))
+assert set("".join(item["refs"] for item in entries) + data["broadcastSource"] + data["printSource"] + "WX") == set(sources)
 assert data["broadcastSource"] == "O"
 assert data["printSource"] == "P"
 art = root / "Assets/Resources/Ink"
@@ -85,4 +100,4 @@ else:
         if now[part] != value:
             sys.exit(f"{part} changed. Rebuild the player, then run Tools/release.py --record")
     assert now == json.loads(manifest.read_text())
-print(f"Checked WebGL files, project fingerprints, 58 building entries, 18 illustrated trilingual notes, 10 broadcasts, {len(clips)} sounds and {len(sources)} references.")
+print(f"Checked WebGL files, project fingerprints, {len(places)} building entries, {len(wings)} wings, {floors} floor destinations, 18 illustrated trilingual notes, 10 broadcasts, {len(clips)} sounds and {len(sources)} references.")

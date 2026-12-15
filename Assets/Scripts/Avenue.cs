@@ -4,7 +4,7 @@ using static Model;
 
 public sealed partial class Present
 {
-    static void Landscape(Model site) {
+    void Landscape(Model site) {
         // A reflected view of Moon Lake, with a narrow stone lip.
         var water=site.Child("Moon Lake",Lake);
         water.root.layer=Garden.WaterLayer;
@@ -65,7 +65,22 @@ public sealed partial class Present
             Row(671+k*39,1231,671+k*39,1325,5);
         }
     }
-    static void Tree(Model m,Vector3 p,float h,bool gold) {
+    void Tree(Model m,Vector3 p,float h,bool gold) {
+        // Keep branches outside newly accessible wings. Clip only the side
+        // facing a nearby wall so the tree still arches over the road.
+        float west=-40,east=40,south=-40,north=40;
+        foreach(var b in sections) {
+            var r=b.Origin-p;
+            float dx=Abs(r.x)-b.Width*.5f,dz=Abs(r.z)-b.Depth*.5f;
+            if(dx>h||dz>h)continue;
+            if(Max(dx,dz)<.82f)return;
+            if(dx>dz) {
+                if(r.x>0)east=Min(east,dx-.47f);else west=Max(west,.47f-dx);
+            } else {
+                if(r.z>0)north=Min(north,dz-.47f);else south=Max(south,.47f-dz);
+            }
+        }
+        Vector3 Trim(Vector3 v)=>V(p.x+Clamp(v.x-p.x,west,east),v.y,p.z+Clamp(v.z-p.z,south,north));
         var axis=Vector3.up*h;
         int c=gold?Pick(0xffc62d,0xfbbf35,0xf29c1d):Pick(0x46754d,0x818941,0xbd641d,0x53803e,0x789039);
         m.Tube(p,p+axis*.88f,.198f,.059f,0x514039,Wood,6,false);
@@ -76,13 +91,13 @@ public sealed partial class Present
             float a=i*2.4f,t=R(.48f,.94f);
             var dir=V(Sin(a),0,Cos(a));
             var tip=p+axis*t+dir*h*(1.19f-t)*R(.27f,.53f);
-            m.Beam(p+axis*(t-.222f),tip,.064f,0x584438,Wood);
+            m.Beam(p+axis*(t-.222f),Trim(tip),.064f,0x584438,Wood);
             for(int j=0;j<(gold?7:4);j++){
                 var b=tip+Random.insideUnitSphere*.78f;
                 float s=R(.72f,1.54f)*h*.135f;
                 var u=V(Sin(j*1.2f),R(-.48f,.48f),Cos(j*1.2f))*s;
                 var v=V(Cos(j*1.2f),R(.65f,1.39f),-Sin(j*1.2f))*s;
-                m.Quad(b-u,b-v,b+u,b+v,gold&&j%3==0?0xffdf52:c,Crown,.4f,1);
+                m.Quad(Trim(b-u),Trim(b-v),Trim(b+u),Trim(b+v),gold&&j%3==0?0xffdf52:c,Crown,.4f,1);
             }
         }
     }
@@ -126,7 +141,7 @@ public sealed partial class Present
         }
         c.Finish();
     }
-    static void FurnishGrounds(Model site) {
+    void FurnishGrounds(Model site) {
         var m=site.Child("Four ten",Vector3.zero);
         void Gate(float x,float y,float yaw) {
             var g=site.Child("Gate",At(x,y),yaw);
@@ -149,6 +164,7 @@ public sealed partial class Present
         }
         for(int i=0;i<68;i++){
             var p=i<24?At(480+i*28,641):i<40?At(1032,692+42*(i-24)):i<56?At(454+(i-40)*40,1050):At(619+(i%2)*101,1214+(i-56)/2*30);
+            if(RoomAt(p,1.1f)!=null)continue;
             m.Tube(p,p+Vector3.up*5.69f,.114f,.06f,Steel);
             m.Box(p.x,5.73f,p.z-.76f,.32f,.146f,1.71f,Steel);
             m.Box(p.x,5.645f,p.z-1,.285f,.065f,1.08f,Ice,Lit);

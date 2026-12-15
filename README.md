@@ -12,13 +12,69 @@ Walk through Beijing University of Technology in its founding autumn and again s
 
 ## The 2020s walk
 
-Select **2020s** on the title screen or open the map with **M**. This walk takes place in an imagined autumn of 2024. The [university plan][Q], [2024 map listing][V] and [admissions photographs][R] guided the layout. The plan is undated and its online version may change. The building directory contains **58 destinations**, including 14 numbered dormitories. Each has a walkable ground floor. Upper storeys are exterior models. The [reconstruction notes](Documentation/History.md#the-2020s-campus) explain the grouping of wings, service buildings and inferred interiors.
+Select **2020s** on the title screen or open the map with **M**. This walk takes place in an imagined autumn of 2024. The [university plan][Q], [2024 map listing][V] and [admissions photographs][R] guided the layout. The plan is undated and its online version may change. The **75 places** in the directory include 58 main destinations and 17 smaller buildings. Open the floor guide for upper rooms and 43 attached wings. See the [reconstruction notes](Documentation/History.md#the-2020s-campus) for the evidence and the limits of the reconstruction.
 
 | Follow the eight cranes | Find a building |
 |---|---|
 | ![The new fold-out campus map with eight numbered stops and running tracks](Documentation/Views/modern-map.jpg) | ![Building directory with search, pages and highlighted destination](Documentation/Views/modern-index.jpg) |
 
-For a detour, choose **Buildings** at the bottom of the modern map. Search for a name in Chinese, Japanese or English, click a footprint, or browse with the arrows. **Go to entrance** puts you outside the front door. Walk forward to enter. Selecting **Field notes** restores the crane route.
+Choose **Buildings** at the bottom of the modern map. Search by name in Chinese, Japanese or English, type a two-digit number, select a footprint or browse with the arrows. **Go to entrance** puts you outside the front door. **Floors** opens the interior guide. **Field notes** returns to the crane route.
+
+### Inside the 2020s campus
+
+![Red lanterns and a flight of paper cranes between the desks of the last classroom](Documentation/Views/interior-last.jpg)
+
+**Start with 01, the Science Building.** Select **14 F → Go to floor**. There are computers behind you and wooden drawing boards ahead. Follow the cranes towards the clock. The blackboard asks you to bring the notebook back tomorrow. On one side the year is 1960, on the other it is 2024.
+
+| The last lesson on 14F | Teaching Building 1, Wing A |
+|---|---|
+| ![Floor guide showing the Science Building and the last lesson](Documentation/Views/interior-lift.jpg) | ![Switching to a study room in Wing A](Documentation/Views/interior-winglist.jpg) |
+| A turn on the stairs | Study desks in the wing |
+| ![Sunlight through the switchback stairwell](Documentation/Views/interior-stairs.jpg) | ![Long window wall alongside the desks in the teaching wing](Documentation/Views/interior-wing.jpg) |
+
+Press **V** indoors, or tap **Floors** under the map button. Use **↑ ↓** to choose a floor, **← →** to move between wings and **E** to travel. On a touch screen, tap the arrows, floor and travel button. In 52 buildings you can also take the stairs. Follow the red handrail up the left flight, turn at the half landing and walk back along the other flight. Use the guide for the remaining tall halls, galleries and wings.
+
+#### A room left open
+
+![The long tiled corridor outside room 201](Documentation/Views/interior-corridor.jpg)
+
+Search **45** for the first student apartment and choose **2F**. Walk to the first open door on the left. The [student housing guide][X] gave us the mattress dimensions. The open laptops, flasks, folded quilts and shirts on the drying rail are imagined.
+
+| The doorway | Desks below the loft beds |
+|---|---|
+| ![Room 201 seen from the corridor through the open door](Documentation/Views/interior-door.jpg) | ![Two glowing laptop screens and red and green flasks](Documentation/Views/interior-table.jpg) |
+| The room at four ten | Chinese floor guide |
+| ![Light behind the clothes drying between the beds](Documentation/Views/interior-bunk.jpg) | ![The residence and laundry on the second floor in Chinese](Documentation/Views/interior-zhguide.jpg) |
+
+#### Shelves and studios
+
+![Long perspective through the third-floor science collection at Yifu Library](Documentation/Views/interior-stacks.jpg)
+
+In **02**, Yifu Library, the upper floors follow [the library’s diagrams][W]. Visit the rare book cases on 2F, periodicals on 3F and media room on 4F. The special collections are off the central aisle. At **05**, Art and Design, go upstairs from the computer studio and look for the same sun painted in two colours.
+
+| Japanese library guide | Art and Design |
+|---|---|
+| ![Japanese labels for the four floors of Yifu Library](Documentation/Views/interior-jplib.jpg) | ![Easels, paint pots and two rows of painted suns](Documentation/Views/interior-paints.jpg) |
+| Above the Student Service Center canteen | Economics and Management |
+| ![Trays and bowls on otherwise empty tables](Documentation/Views/interior-dine.jpg) | ![Lanterns suspended between the upper atrium galleries](Documentation/Views/interior-lanterns.jpg) |
+
+![Looking down from the third-floor viewing ring at the Olympic Gymnasium](Documentation/Views/interior-seating.jpg)
+
+#### The old frequency
+
+The smaller buildings have their own entrances. Their names and functions are invented for this walk. **59** is a laundry in the western annex. **70** keeps other people’s lost things. In **74**, the campus radio room, a carrier signal is still coming from the north bridge. **75** is a small painting studio by the lake.
+
+| West Laundry | Lost and Found |
+|---|---|
+| ![Hangers above the rows of washing machines](Documentation/Views/interior-wash.jpg) | ![Labelled shelves and belongings in the lost property office](Documentation/Views/interior-lost.jpg) |
+| Campus Radio | Lakeside Atelier |
+| ![An empty broadcast desk with two microphones and a clock](Documentation/Views/interior-radio.jpg) | ![Two easels beneath a red-rimmed clock](Documentation/Views/interior-paint.jpg) |
+
+Press **E** in Campus Radio or in the last classroom to tune to the 1960 broadcasts. The light changes and the announcer mentions a notebook found on the bridge. **R** advances the broadcast. Press **E** again or leave to restore the 2024 station. Both collections stay as they were.
+
+| A message from the bridge | The classroom after the signal changes |
+|---|---|
+| ![English caption on the old radio frequency while the player is still in 2024](Documentation/Views/interior-dial.jpg) | ![The old light casts a warm tint over the clock, paper birds and blackboard](Documentation/Views/interior-memory.jpg) |
 
 ### From South Gate to Ginkgo Avenue
 
@@ -161,8 +217,10 @@ Choose 中文, 日本語 or English and an era on the title screen. The 1960 wal
 | E · Enter · Space | Collect, read or confirm |
 | M | Open or close the map and notebook |
 | T on title or map | Cycle through 1960, 1961 and the 2020s |
-| Buildings on the 2020s map | Type a name, select a result and press Enter to visit. Esc returns to the map |
+| Buildings on the 2020s map | Type a name or number. Enter visits the entrance, Tab opens Floors and Esc returns to the map |
 | ↑ / ↓ on map · E | Select a stop · travel there |
+| V · ↑ ↓ · ← → · E | Open Floors indoors, select a level, switch wings and travel |
+| E in Campus Radio or Science Building 14F | Tune between the two eras |
 | I · ← / → | Open or close the nearest bulletin · turn to another issue |
 | R | Play the next campus broadcast while walking |
 | L · B · H | Change language · toggle sound · hide or restore the display |
@@ -178,7 +236,7 @@ On touch screens, use landscape orientation. Drag on the left to move and on the
 
 ## A walk in pictures
 
-All 78 screenshots come from the game. The interface and 2020s scenes were captured in Chrome at 1440 × 900. The 35 earlier scenery views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing 1960 and 1961.
+All 100 screenshots come from the game. The interface and 2020s scenes were captured in Chrome at 1440 × 900. The 35 earlier scenery views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing 1960 and 1961.
 
 ### From the fields into school
 
@@ -282,7 +340,7 @@ python3 Tools/release.py --record
 python3 Tools/release.py
 ```
 
-[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It checks the 58 directory entries, 18 notes, 43 interface graphics, 22 references, 10 caption sets, 53 sound assets, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It checks the 75 directory entries, 43 wings, 583 floor destinations, 18 notes, 43 interface graphics, 24 references, 10 caption sets, 53 sound assets, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ### Development
 
@@ -295,6 +353,9 @@ python3 Tools/release.py
 | [ink.cjs](Tools/ink.cjs) · [Ink](Assets/Resources/Ink) · [InkImporter.cs](Assets/Editor/InkImporter.cs) | Original print illustrations, brush headings, symbols and Unity texture settings |
 | [Present.json](Assets/Resources/Present.json) · [Present.cs](Assets/Scripts/Present.cs) · [Directory.cs](Assets/Scripts/Directory.cs) | Modern plan, trilingual building search, travel and collision geometry |
 | [Skyline.cs](Assets/Scripts/Skyline.cs) · [Commons.cs](Assets/Scripts/Commons.cs) · [Avenue.cs](Assets/Scripts/Avenue.cs) | Contemporary façades, interiors, trees, sport and Moon Lake |
+| [Levels.cs](Assets/Scripts/Levels.cs) · [Lift.cs](Assets/Scripts/Lift.cs) | Floor streaming, staircase geometry, arrival positions and the trilingual guide |
+| [Passages.cs](Assets/Scripts/Passages.cs) · [AfterClass.cs](Assets/Scripts/AfterClass.cs) · [StillLife.cs](Assets/Scripts/StillLife.cs) | Window bays, landings, student rooms and fixtures |
+| [Galleries.cs](Assets/Scripts/Galleries.cs) · [Annexes.cs](Assets/Scripts/Annexes.cs) | Library, upper galleries, last classroom, wings and ancillary interiors |
 | [Campus.cs](Assets/Scripts/Campus.cs) · [Model.cs](Assets/Scripts/Model.cs) | Scene assembly, shared meshes, colliders and room visibility |
 | [Buildings.cs](Assets/Scripts/Buildings.cs) · [Fixtures.cs](Assets/Scripts/Fixtures.cs) | Architectural bays, stairs, rooms and furniture |
 | [Keepsakes.cs](Assets/Scripts/Keepsakes.cs) | Period props, suspended pages, clocks, banners and stage scenery |
@@ -365,3 +426,5 @@ Independent historical interpretation. Original project code is covered by the [
 [T]: https://www.bjut.edu.cn/dxwh/xhxs.htm
 [U]: https://www.bjut.edu.cn/info/1352/7849.htm
 [V]: https://yanzhao.bjut.edu.cn/info/1021/1178.htm
+[W]: https://lib.bjut.edu.cn/info/1224/1019.htm
+[X]: https://admissions.bjut.edu.cn/__local/E/1D/AC/45BBBC67A5B47880356ABE9412C_5E69634F_2E7D22.pdf?e=.pdf#page=13

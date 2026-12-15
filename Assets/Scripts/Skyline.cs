@@ -11,23 +11,22 @@ public sealed partial class Present
         "shop"=>0x97abb0, "court" or "swim"=>0x93b8c6,_=>0xc0ac9c
     };
     static void Shell(Model m,Model room,Lot lot) {
-        float w=lot.Width,d=lot.Depth,x=w/2,z=d/2,h=lot.Clear,top=h+(lot.n-1)*3.46f;
+        float w=lot.Width,d=lot.Depth,x=w/2,z=d/2,h=lot.Clear,top=lot.Roof;
         int wall=Wall(lot);
         bool fins=lot.kind=="library", red=lot.kind=="humanities", studio=lot.kind=="studio";
-        foreach(var wing in lot.wings) {
-            var a=wing.Origin-lot.Origin;
-            float high=top-(lot.kind=="tower"?23:.35f);
-            m.Block(a.x,high/2,a.z,wing.Width-.09f,high,wing.Depth-.09f,wall,Facade);
-            m.Box(a.x,high,a.z,wing.Width+.21f,.32f,wing.Depth+.24f,Stone);
-        }
         m.Block(0,.018f,0,w,.115f,d,lot.kind=="studio"?0xd8ad81:0xd7e2dc,Tile);
-        m.Box(0,h+.04f,0,w,.25f,d,0xeff7ea);
-        m.Box(0,(h+top)*.5f,0,w,top-h,d,wall,fins?Mirror:Facade);
+        if(!lot.Stairs)m.Box(0,h-.06f,0,w,.18f,d,0xeff7ea);
+        if(!lot.annex) {
+            var exterior=m.Child("Upper facade",Vector3.zero);
+            exterior.Box(0,(h+top)*.5f,0,w,top-h,d,wall,fins?Mirror:Facade);
+            lot.skin=exterior.Finish();
+        }
         m.Box(0,top+.15f,0,w+.58f,.36f,d+.58f,Concrete);
         m.Box(0,top+.39f,0,w-.7f,.28f,d-.65f,0x6d787c);
         m.Box(-x*.45f,top+1.18f,z*.44f,w*.235f,1.5f,d*.24f,Stone);
-        m.Box(0,h+.19f,0,w+.33f,.43f,d+.33f,Steel);
         for(int k=-1;k<=1;k+=2) {
+            m.Box(0,h+.19f,k*(z+.06f),w+.33f,.43f,.207f,Steel);
+            m.Box(k*(x+.06f),h+.19f,0,.207f,.43f,d,Steel);
             m.Block(k*(x-.1f),h/2,0,.21f,h,d,0xc8d5d7);
             m.Box(k*x,h/2,0,.24f,h,d-.06f,wall,Facade);
             for(float b=-z+1;b<z;b+=3.4f)
@@ -52,7 +51,8 @@ public sealed partial class Present
         m.Box(0,3.36f,-z-2.47f,Min(12,w),.055f,.11f,Ice,Lit);
         m.Box(0,3.93f,-z-.34f,Min(w,10),.81f,.43f,lot.kind=="dorm"?Jade:Steel);
         m.Sign(lot.name,0,3.94f,-z-.573f,.537f,White);
-        m.Sign(lot.name,0,2.58f,z-.27f,.55f,Jade);
+        if(!lot.annex)m.Sign(lot.name,0,2.58f,z-.27f,.55f,Jade);
+        if(lot.annex)return;
         if(fins||red||studio||lot.kind=="tower"||lot.kind=="theatre"||lot.kind=="hotel") {
             float half=x*(red?.72f:fins?.84f:studio?.49f:.47f);
             float high=top-h-(fins?2:.22f);

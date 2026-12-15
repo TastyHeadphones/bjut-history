@@ -124,8 +124,14 @@ public sealed class Lightbox : MonoBehaviour
         float bx=p.x>25?94:-48,bz=p.z>44?62:27;
         if(campus.modern) {
             var lot=campus.now.RoomAt(p,.68f);
-            if(lot!=null)Room(lot.Origin.x,lot.Origin.z,lot.Width/2,lot.Depth/2,lot.Clear,2.96f);
-            else indoors=0;
+            if(lot!=null){
+                int f=lot.Floor(p.y);
+                float level=lot.Level(f);
+                float high=lot.Level(f+1)-level;
+                indoors=Mathf.SmoothStep(0,1,(lot.Edge(p)+.68f)*.84f);
+                Shader.SetGlobalVector("_Plan",new Vector4(lot.Origin.x,lot.Origin.z,lot.X,lot.Z));
+                Shader.SetGlobalVector("_Section",new Vector4(level+.074f,high,3.29f,lot.Turn?1:0));
+            }else indoors=0;
         }
         else if(Within(-48,-40,47.25f,9,18.3f))Room(-48,-40,47.25f,9,Buildings.Storey,2.13f);
         else if(Within(wing,-18.75f,7,12.25f,14.6f))Room(wing,-18.75f,7,12.25f,Buildings.Storey,2.22f,true);

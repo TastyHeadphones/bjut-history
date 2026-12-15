@@ -18,7 +18,7 @@ public partial class Walk
     }
     void FilterLots() {
         cursor=0;matches.Clear();
-        var list=campus.now.lots;
+        var list=campus.now.places;
         var term=query.Trim();
         bool Contains(string name)=>name.IndexOf(term,System.StringComparison.OrdinalIgnoreCase)>=0;
         for(int i=0;i<list.Length;i++) {
@@ -28,15 +28,32 @@ public partial class Walk
     }
     void VisitBuilding() {
         if(matches.Count==0)return;
-        var lot=campus.now.lots[matches[cursor]];
+        var lot=campus.now.places[matches[cursor]];
         MoveTo(lot.Origin+V(0,.12f,-lot.Depth/2-2.38f),0,-12);
         SetDirectory(false);
         page=ScreenMode.Walk;hidden=false;flash=.64f;
         FindNear();
     }
-    void BrowseLots() {
-        if(Input.GetKeyDown(KeyCode.Escape))SetDirectory(false);
-        else if(Input.GetKeyDown(KeyCode.Return)||(!typing&&Input.GetKeyDown(KeyCode.E)))VisitBuilding();
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [System.Runtime.InteropServices.DllImport("__Internal")]
+    static extern int CampusSearch(int active);
+    bool webFinding;
+#endif
+    int SearchKey() {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        bool active=page==ScreenMode.Map&&directory&&typing;
+        if(webFinding||active){
+            webFinding=active;
+            return CampusSearch(active?1:0);
+        }
+#endif
+        return 0;
+    }
+    void BrowseLots(int action=0) {
+        if((action==3||Input.GetKeyDown(KeyCode.Tab)||(!typing&&Input.GetKeyDown(KeyCode.V)))&&matches.Count>0)
+            OpenFloors(campus.now.places[matches[cursor]]);
+        else if(action==2||Input.GetKeyDown(KeyCode.Escape))SetDirectory(false);
+        else if(action==1||Input.GetKeyDown(KeyCode.Return)||(!typing&&Input.GetKeyDown(KeyCode.E)))VisitBuilding();
         else if(!typing&&Input.GetKeyDown(KeyCode.M))Close();
         else if(!typing&&Input.GetKeyDown(KeyCode.T))SelectEra((Era+1)%3,false);
         else if(Input.GetKeyDown(KeyCode.DownArrow))cursor=Min(cursor+1,Max(0,matches.Count-1));
@@ -45,7 +62,7 @@ public partial class Walk
         else if(!typing&&Input.GetKeyDown(KeyCode.RightArrow))cursor=Min(cursor+Rows,Max(0,matches.Count-1));
     }
     void DirectorySheet(float l,float y,float x0,float z0,float unit) {
-        var lots=campus.now.lots;
+        var lots=campus.now.places;
         Box(l,y+119,394,50,Cream);
         Frame(l,y+119,394,50,typing?Vermilion:Sea);
         field.font=fonts[lang==1?2:0];field.fontSize=RoundToInt(19*scale);
@@ -92,6 +109,7 @@ public partial class Walk
         Text(l+89,y+556,216,44,(first/Rows+1)+"   /   "+((matches.Count+Rows-1)/Rows),18,Sea,true,Mid);
         if(Word(l+308,y+556,86,"→",Ink,25)&&first+Rows<matches.Count)cursor=first+Rows;
         Text(l,y+605,394,51,lang==0?lot.en:lot.name,17,Muted,true,Left,false,true);
-        if(Button(l,y+658,394,54,T("前往入口","入口へ移動","Go to entrance"),true))VisitBuilding();
+        if(Button(l,y+658,161,54,Floors,false,18))OpenFloors(lot);
+        if(Button(l+173,y+658,221,54,T("前往入口","入口へ移動","Go to entrance"),true))VisitBuilding();
     }
 }

@@ -21,7 +21,9 @@
  {"id":"S","title":["北工大图书馆 · 资源","図書館・利用環境","BJUT Library · Facilities"],"url":"https://lib.bjut.edu.cn/zy.htm"},
  {"id":"T","title":["北工大 · 校花校树","大学の花と木","BJUT · Campus trees"],"url":"https://www.bjut.edu.cn/dxwh/xhxs.htm"},
  {"id":"U","title":["新京报 · 今天，图书馆空了","新京報・試験日の風景","Beijing News · An exam day"],"url":"https://www.bjut.edu.cn/info/1352/7849.htm"},
- {"id":"V","title":["北工大研招网 · 2024年导图","大学院入試・2024年の案内","BJUT · 2024 map listing"],"url":"https://yanzhao.bjut.edu.cn/info/1021/1178.htm"}
+ {"id":"V","title":["北工大研招网 · 2024年导图","大学院入試・2024年の案内","BJUT · 2024 map listing"],"url":"https://yanzhao.bjut.edu.cn/info/1021/1178.htm"},
+ {"id":"W","title":["逸夫图书馆 · 楼层布局","逸夫図書館・各階の案内","Yifu Library · Floor plans"],"url":"https://lib.bjut.edu.cn/info/1224/1019.htm"},
+ {"id":"X","title":["北工大 · 新生住宿指南","学生寮・新入生への手紙","BJUT · Student housing guide"],"url":"https://admissions.bjut.edu.cn/__local/E/1D/AC/45BBBC67A5B47880356ABE9412C_5E69634F_2E7D22.pdf?e=.pdf#page=13"}
 ],
 "recent":[
  {"name":["南门以北","南門の先","Beyond South Gate"],"place":["日新广场 · 科学楼","日新広場・科学楼","Rixin Square"],"text":["从南门向北，先到日新广场。广场北面是科学楼。招生网照片中的红色塔楼，正面嵌着一道深色玻璃幕墙。","南門から北へ進むと日新広場に出ます。その北に立つ科学楼は、大学の写真で見ると、赤い外壁の中央を暗いガラスが縦に走っています。","Walk north from South Gate to Rixin Square. Across the plaza stands the Science Building. In a campus photograph, a dark strip of glass runs up the centre of the red tower."],"note":["以校方总图及2024年的导图入口为线索。广场铺装、楼层与标牌为推想。","大学の構内図と2024年の案内を参照しました。舗装、階数、看板は想像です。","The university plan and its 2024 listing guide the route. Paving, floor counts and signs are inferred."],"refs":"QRV","x":-130.4,"z":-218.0,"y":2.24,"px":-128.4,"pz":-223.2,"yaw":-15,"tilt":-16},

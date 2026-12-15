@@ -126,7 +126,8 @@ public partial class Walk
         Pair(3,"I   /   ←  →",T("查看最近的板报  /  翻阅","近くの掲示板  /  前後の号へ","Nearest bulletin   /   Change issue"));
         Pair(4,"L   /   B   /   H",T("语言  /  声音  /  隐藏界面","言語  /  音  /  表示切替","Language   /   Sound   /   Hide interface"));
         Pair(5,"R   /   G",T("下一条广播  /  游园须知","次の放送  /  遊び方","Next broadcast   /   How to play"));
-        Pair(6,"Esc   /   F",T("返回  /  网页全屏","戻る  /  ブラウザ全画面","Back   /   Fullscreen in browser"));
+        if(modern)Pair(6,"V   /   Esc   /   F",T("楼层与侧翼  /  返回  /  全屏","階と別館  /  戻る  /  全画面","Floors and wings  /  Back  /  Fullscreen"));
+        else Pair(6,"Esc   /   F",T("返回  /  网页全屏","戻る  /  ブラウザ全画面","Back   /   Fullscreen in browser"));
         Line(x,y+417,622,Sea,2);
         Text(x,y+431,618,74,T("广播词为虚构，普通话合成语音配三语字幕。手记、插图与印章均为创作。时代参考见下。",
             "放送は創作で、中国語の合成音声に三言語の字幕が付きます。手帳、挿絵、印章は創作です。時代背景の参考資料はこちら。",

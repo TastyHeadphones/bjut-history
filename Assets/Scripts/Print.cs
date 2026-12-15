@@ -128,6 +128,7 @@ public partial class Walk
             case ScreenMode.Map: Atlas();break;
             case ScreenMode.Guide: Guide();break;
             case ScreenMode.Board: Bulletin();break;
+            case ScreenMode.Lift: LiftSheet();break;
             case ScreenMode.End: Finale();break;
         }
     }

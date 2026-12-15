@@ -11,7 +11,7 @@ using static Model;
     public float Width=>w*Present.Unit;
     public float Depth=>d*Present.Unit;
 }
-[System.Serializable] public sealed class Lot : Footprint {
+[System.Serializable] public sealed partial class Lot : Footprint {
     public string kind,name,jp,en;
     public int n;
     public Footprint[] wings;
@@ -35,7 +35,9 @@ using static Model;
         Amber=0xffd889,Ice=0xc2f6ff,Screen=0x276891,Concrete=0xccc9c4,Patio=0xc5b8a6,Facade=29,Mirror=30;
     public Lot[] lots;
     public Lane[] roads;
-    public Footprint[] aux;
+    public Lot[] aux;
+    public Lot[] places {get;private set;}
+    readonly List<Lot> sections=new();
     public static Vector3 At(float x,float y)=>V((x-1000)*Unit,0,(765-y)*Unit);
     public static readonly Vector3 Lake=At(1468,1054);
     public static readonly Vector3[] Boards={At(686,1261),At(717,934),At(808,640),At(565,382),
@@ -43,12 +45,14 @@ using static Model;
     readonly List<GameObject> rooms=new();
     public GameObject root {get;private set;}
     public Lot RoomAt(Vector3 p,float margin=0) {
-        foreach(var lot in lots)if(p.y<lot.Clear+.3f&&lot.Edge(p)>-margin)return lot;
+        foreach(var lot in sections)if(p.y<lot.Roof+.3f&&lot.Edge(p)>0)return lot;
+        if(margin>0)foreach(var lot in places)if(lot.Edge(p)>-margin)return lot;
         return null;
     }
     public void Cull(Vector3 p) {
-        for(int i=0;i<lots.Length;i++) {
-            bool open=lots[i].Edge(p)>-24;
+        Stream(p);
+        for(int i=0;i<places.Length;i++) {
+            bool open=places[i].Edge(p)>-24;
             if(open!=rooms[i].activeSelf)rooms[i].SetActive(open);
         }
     }
@@ -106,23 +110,38 @@ using static Model;
             for(float d=1;d<axis.magnitude-2;d+=5.4f)
                 m.Cuboid(road.Start+Vector3.up*.039f+axis.normalized*d,u*.104f,V(0,.004f,0),axis.normalized*2.2f,0xe5be77);
         }
-        foreach(var a in aux)Wing(m,a,4.65f,0xc9bbae);
-        for(int i=0;i<lots.Length;i++) {
-            var lot=lots[i];
+        interior=site;
+        places=new Lot[lots.Length+aux.Length];
+        lots.CopyTo(places,0);aux.CopyTo(places,lots.Length);
+        foreach(var lot in places)sections.Add(lot);
+        for(int i=0;i<places.Length;i++) {
+            var lot=places[i];
+            lot.main=lot;lot.index=i;lot.annex=i>=lots.Length;
+            lot.parts.Add(lot);
             var building=site.Child(lot.name,lot.Origin);
             var room=building.Child(lot.name+" · interior",Vector3.zero);
             if(lot.kind=="arena")Arena(building,room,lot);
             else Shell(building,room,lot);
+            if(!lot.annex)foreach(var area in lot.wings) {
+                var wing=new Lot{x=area.x,y=area.y,w=area.w,d=area.d,main=lot,
+                    index=i,part=lot.parts.Count,kind=lot.kind,n=lot.kind=="tower"?7:lot.n};
+                lot.parts.Add(wing);sections.Add(wing);
+                var outside=site.Child(lot.name+" "+wing.part,wing.Origin);
+                float h=wing.Roof;
+                outside.Box(0,h/2,0,wing.Width-.08f,h,wing.Depth-.08f,Wall(lot),Facade);
+                outside.Box(0,h,0,wing.Width+.17f,.25f,wing.Depth+.17f,Stone);
+                wing.skin=outside.Finish();
+                // Perimeter walls keep the court closed while the wing is unloaded.
+                for(int k=-1;k<=1;k+=2) {
+                    building.Barrier((wing.Origin-lot.Origin).x+k*(wing.Width/2-.08f),h/2,(wing.Origin-lot.Origin).z,.14f,h,wing.Depth);
+                    building.Barrier((wing.Origin-lot.Origin).x,h/2,(wing.Origin-lot.Origin).z+k*(wing.Depth/2-.08f),wing.Width,h,.14f);
+                }
+            }
             rooms.Add(room.Finish());building.Finish();
         }
         m.root.layer=Garden.WaterLayer; // Omit the underside of the terrain in the reflection.
         m.Finish(false);
         Landscape(site);Sports(site);FurnishGrounds(site);
         Random.state=old;
-    }
-    static void Wing(Model site,Footprint wing,float h,int c) {
-        Vector3 p=wing.Origin;
-        site.Block(p.x,h/2,p.z,wing.Width,h,wing.Depth,c,Facade);
-        site.Box(p.x,h,p.z,wing.Width+.28f,.25f,wing.Depth+.26f,Stone);
     }
 }
