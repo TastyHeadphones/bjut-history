@@ -44,7 +44,7 @@ public sealed class Model
     public void Quad(Vector3 a,Vector3 b,Vector3 c,Vector3 d,int color,int mat=0,float ao=1,float top=1) {
         Vector3 n=Vector3.Cross(b-a,c-a).normalized;
         var dye=Dye(color);
-        if(mat==Crown)foliage.Add(verts.Count);
+        if(mat==Crown||mat==Leaf)foliage.Add(verts.Count);
         Indices(mat==Glass?panes:indices,verts.Count);
         Point(a,n,dye,mat,ao);Point(b,n,dye,mat,ao);
         Point(c,n,dye,mat,top);Point(d,n,dye,mat,top);

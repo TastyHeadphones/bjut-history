@@ -48,6 +48,12 @@ half3 exposeRoom(float3 world, float3 n, float3 ray, float distanceToEye, half3 
         slope=.32-_Dusk*.128;
         corridor=0;
     }
+    if(_Real>.5) {
+        float2 azimuth=lerp(_Sol.xz,_Sol.zx,_Section.w);
+        azimuth.x*=1-2*_Section.w*_Modern;
+        slant=azimuth.x/max(.15,abs(azimuth.y));
+        slope=_Sol.y/max(.15,abs(azimuth.y));
+    }
     float2 cast=float2(x+depth*slant,p.y+depth*slope);
     float edge=.017+max(0,depth)*.009;
     float through=paneMask(cast,gap,top,edge);
@@ -137,6 +143,19 @@ half3 exposeRoom(float3 world, float3 n, float3 ray, float distanceToEye, half3 
             tint+=amber*.091*pow(saturate(1-abs(ray.y)),3);
         }
     }
+    if(_Real>.5) {
+        float sideSun=lerp(_Sol.z,_Sol.x,_Section.w)*side;
+        float sunward=saturate(sideSun*4);
+        float3 glass=lerp(float3(1,.947,.797),float3(1,.68,.413),evening());
+        float3 skylight=lerp(float3(.772,.839,.929),float3(.704,.64,.583),evening());
+        float3 bulbLight=lerp(float3(.949,.817,.647),float3(.93,.99,1),_Modern);
+        float3 daylight=skylight*(.476+.297*lambert+.26*spill);
+        daylight+=glass*(.243+nl)*strip*sunward*.635;
+        daylight+=bulbLight*(pool*.36+leaked*.068+evening()*.058);
+        float3 natural=base*daylight*ao*cavity;
+        if(k>3.5&&k<4.5&&n.y>.95)natural+=skylight*(.097*strip+.064*spill)*saturate(1-abs(ray.y));
+        tint=lerp(natural,tint,.167);
+    }
     if(abs(k-5)<.45)tint=base*(1.26-_Modern*.191);
     half3 c=lerp(original,tint,room);
     // Integrate illuminated dust between the eye and the first opaque
@@ -163,6 +182,8 @@ half3 exposeRoom(float3 world, float3 n, float3 ray, float distanceToEye, half3 
         fog=_Inside*(.037+.338*(1-exp2(-.018*scatter*path)))*saturate(path*.365);
         c=lerp(c,c/(1+.247*max(0,c-.51)),room);
     }
+    if(_Real>.5)c=lerp(original,tint,room);
+    fog*=1-.927*_Real;
     c=lerp(c,lerp(half3(1.08,.81,.55),half3(1.04,.48,.24),_Dusk),saturate(fog));
     return c;
 }

@@ -14,7 +14,7 @@ Shader "Pingleyuan/Afterimage" {
    float air=0;
    float jitter=frac(dot(floor(_ScreenParams.xy*uv),float2(.75487,.56984)));
    // Integrate the bright gaps between trees on the small bloom buffer.
-   for(int j=0;j<20;j++){
+   [unroll] for(int j=0;j<20;j++){
      float t=(j+jitter)*.031;
      float2 q=uv+towards*t;
      float value=tex2D(_MainTex,q).g;
@@ -24,7 +24,30 @@ Shader "Pingleyuan/Afterimage" {
    return half4(air,air,air,1);
  }
  float4 _MainTex_TexelSize;
- float _Pulse, _Inside, _Modern, _Rewind;
+ float _Pulse, _Inside, _Modern, _Rewind, _Real;
+ sampler2D _Occlusion;
+ UNITY_DECLARE_DEPTH_TEXTURE(_CameraDepthTexture);
+ float depthAt(float2 uv) {
+    return LinearEyeDepth(SAMPLE_DEPTH_TEXTURE(_CameraDepthTexture,uv));
+ }
+ half4 occlude(v2f_img i):SV_Target {
+    float z=depthAt(i.uv);
+    if(z>82)return half4(1,1,1,1);
+    float2 radius=_MainTex_TexelSize.xy*clamp(_ScreenParams.y*.224/z,2,27);
+    float angle=frac(dot(floor(i.uv*_ScreenParams.xy*.5),float2(.57386,.27419)))*6.283;
+    float2 u=float2(cos(angle),sin(angle));
+    float contact=0;
+    // Paired samples cancel the slope of an uninterrupted wall or path.
+    [unroll] for(int j=0;j<6;j++) {
+        float2 span=u*radius*(.156+.19*j);
+        float a=z-depthAt(i.uv+span),b=z-depthAt(i.uv-span);
+        float edge=saturate((a+b-.005*z)/(.096+z*.009));
+        contact+=edge*max(0,1-(abs(a)+abs(b))*.89);
+        u=float2(.362*u.x-.932*u.y,.932*u.x+.362*u.y);
+    }
+    float visibility=1-.106*contact*saturate(1.36-z*.017);
+    return half4(visibility,visibility,visibility,1);
+ }
  half3 sampleCross(float2 uv, float span) {
    float2 h=_MainTex_TexelSize.xy*span;
    return (tex2D(_MainTex,uv+h).rgb+tex2D(_MainTex,uv-h).rgb+
@@ -44,6 +67,16 @@ Shader "Pingleyuan/Afterimage" {
    float r=dot(p,p);
    float2 h=p*(.0033+_Pulse*.012)*r;
    float3 c=tex2D(_MainTex,i.uv).rgb;
+   if(_Real>.5) {
+      half3 blur=tex2D(_Mist,i.uv).rgb;
+      float ambient=tex2D(_Occlusion,i.uv).r;
+      c*=ambient;
+      c=c*(1.067-.08*c)-.009;
+      c+=blur*.093*(1-saturate(c));
+      c*=1.023-.165*r;
+      c=lerp(c,dot(c,half3(.255,.632,.113)).xxx*half3(1.089,.94,.79),_Rewind*.79);
+      return half4(c+_Pulse*half3(.31,.282,.242),1);
+   }
    c.r=tex2D(_MainTex,i.uv+h).r;
    c.b=tex2D(_MainTex,i.uv-h).b;
    half3 halo=tex2D(_Bloom,i.uv).rgb*.24+tex2D(_Mist,i.uv).rgb*.53;
@@ -92,6 +125,13 @@ Shader "Pingleyuan/Afterimage" {
    CGPROGRAM
    #pragma vertex vert_img
    #pragma fragment scatter
+   ENDCG
+ }
+ Pass {
+   CGPROGRAM
+   #pragma target 3.0
+   #pragma vertex vert_img
+   #pragma fragment occlude
    ENDCG
  }
  }

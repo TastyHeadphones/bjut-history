@@ -100,6 +100,26 @@ The 52 stairwells connect 246 pairs of adjacent levels. The floor guide can take
 | 03 | 银杏大道上落叶较多。骑车的同学，请减速慢行。 | 銀杏並木に落ち葉が積もっています。自転車は速度を落としてください。 | Fallen leaves cover Ginkgo Avenue. Please slow down on your bikes. |
 | 04 | 失物招领。谁在月亮湖边，遗落了一本，一九六零年的手记？ | 落とし物です。月亮湖のほとりに、1960年の手帳を忘れた方はいませんか。 | Lost and found. Did someone leave a notebook from 1960 beside Moon Lake? |
 
+## Realistic style
+
+The same [layout and sources](#the-2020s-campus) apply in both styles. For the earlier campus, see [the footprint](#establishing-the-footprint) and [interior evidence](#what-the-rooms-mean). In Realistic, the aim is to show how the model looks under ordinary daylight. There are no measured light levels, surveyed finishes or room-by-room records for this treatment.
+
+The game aligns the sun in two photographic panoramas with its directional light. As you collect cranes, the light drops towards the horizon and reflected clouds move across windows and water. The camera adapts as it crosses a doorway. Sun angles, weather, the colour of the paving and which windows are lit are simulated. The modern sliding doors, glazing bars, entry mats and motion sensors are imagined details at all 75 entrances. They make approaching a building easier to read. The game retains the paper cranes and the clock at 16:10 in both styles.
+
+The [textures bundled in the player](../Assets/Resources/Daylight) come from [Poly Haven under CC0](https://polyhaven.com/license). These photographs provide generic skies and surface details. The campus itself is modelled in Unity. The [leaf silhouettes](../Assets/Scripts/Daylight.cs) are drawn at runtime.
+
+| Use | Original asset | Artists |
+|---|---|---|
+| Afternoon | [Kloofendal 38d Partly Cloudy, Pure Sky](https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky) | Greg Zaal and Jarod Guest |
+| Sunset | [Belfast Sunset, Pure Sky](https://polyhaven.com/a/belfast_sunset_puresky) | Dimitrios Savva, Greg Zaal and Jarod Guest |
+| Road colour and normals | [Asphalt 04](https://polyhaven.com/a/asphalt_04) | Sergej Majboroda and Jenelle van Heerden |
+| Paving colour and normals | [Concrete Pavement 02](https://polyhaven.com/a/concrete_pavement_02) | Charlotte Baglioni |
+| Ground cover | [Leafy Grass](https://polyhaven.com/a/leafy_grass) | Charlotte Baglioni |
+| Tree trunks | [Chinese Hackberry Bark](https://polyhaven.com/a/chinese_hackberry_bark) | Charlotte Baglioni |
+| Plaster | [Grey Plaster 02](https://polyhaven.com/a/grey_plaster_02) | Rob Tuytel |
+| Timber and furniture | [Wood Table 001](https://polyhaven.com/a/wood_table_001) | Dimitrios Savva and Rico Cilliers |
+| Masonry | [Brick Wall 001](https://polyhaven.com/a/brick_wall_001) | Dimitrios Savva and Rob Tuytel |
+
 ## Source register
 
 | ID | Original or descriptive title | Use and limitations |
@@ -147,7 +167,9 @@ To check a new release, run `python3 Tools/release.py` from the repository root 
 12. Visit the eight modern stops. Check the broadcasts, illustrated pages, kiosk links and ending. Return to the bridge and check the earlier notes. Reload and reset the modern collection. Verify that the earlier collection remains.
 13. Open Floors for Teaching Building 1. Visit a wing, switch to the main block and walk a flight in both directions. Visit all four library levels, followed by the gym viewing rings, an apartment and the atrium.
 14. Select 74 in Buildings. Check the entry and the radio counter. Tune to 1960 with E, check R and the captions, and walk out. Confirm that the modern programme returns. Repeat in the Science Building on 14F. Verify the same route on a touch viewport.
-15. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
+15. With fresh site data, open 2024 and check that Realistic is selected. Press C in the square and in a room. Confirm that the viewpoint and crane count stay fixed. Repeat in both archive years and use the style buttons on touch. Verify the saved choice after reloading a link without a style parameter.
+16. In Realistic, approach the library from the street, walk inside and come back out. Check that the doors slide clear on both sides. Compare the shadows on Ginkgo Avenue, the reflections at Moon Lake and the lit rooms at dusk with Dreamcore.
+17. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
 
 [A]: https://www.bjut.edu.cn/xxgk/lsyg.htm
 [B]: https://news.sina.cn/gn/2020-08-24/detail-iivhuipp0390723.d.html?vt=4

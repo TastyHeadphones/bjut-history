@@ -5,6 +5,7 @@ Shader "Pingleyuan/Pane" {
   CGPROGRAM
   #pragma vertex vert
   #pragma fragment frag
+  #pragma target 3.0
   #include "UnityCG.cginc"
   struct v2f { float4 pos:SV_POSITION; float3 p:TEXCOORD0; half3 n:TEXCOORD1; half4 tint:COLOR; float2 mat:TEXCOORD2; };
   v2f vert(appdata_full v){
@@ -27,6 +28,7 @@ Shader "Pingleyuan/Pane" {
     return o;
   }
   float _Inside, _Dusk;
+  #include "Exposure.cginc"
   sampler2D _NoiseTex;
   fixed4 frag(v2f i):SV_Target {
     if(i.mat.x>36.5) {
@@ -37,18 +39,18 @@ Shader "Pingleyuan/Pane" {
       float sheen=exp(-dot(trail,trail)*19)*(.38+.81*ripples.x);
       float pool=saturate(1-dot(st,st));
       float a=pool*pool*(.184*pool+.44*sheen)*i.mat.y*smoothstep(.18,.93,_Dusk);
-      return half4(1,.49,.136,a);
+      return half4(1,.49,.136,a*(1-.71*_Real));
     }
     if(i.mat.x>27.5) {
       float2 uv=i.tint.rg*2-1;
       float falloff=saturate(1-length(uv));
       float a=falloff*falloff*falloff*(.13+.86*smoothstep(.315,.89,_Dusk));
-      return half4(1,.603,.165,a);
+      return half4(1,.603,.165,a*(1-.72*_Real));
     }
     if(i.mat.x>14.5) {
       float2 q=i.tint.rg*2-1;
       float soft=saturate(1-dot(q,q));
-      return half4(1,.867,.541,_Inside*i.tint.b*soft*soft);
+      return half4(1,.867,.541,_Inside*i.tint.b*soft*soft*(1-.88*_Real));
     }
     if(i.mat.x>13) {
       float2 uv=abs(i.tint.rg*2-1);
@@ -57,6 +59,16 @@ Shader "Pingleyuan/Pane" {
     }
     float3 v=normalize(i.p-_WorldSpaceCameraPos);
     float3 r=reflect(v,i.n);
+    if(_Real>.5) {
+      float fresnel=pow(1-saturate(abs(dot(v,i.n))),4);
+      float stain=tex2D(_NoiseTex,float2(i.p.x+i.p.z,i.p.y)*float2(.46,.081)).g;
+      float3 outside=skyLight(r,2.24)*float3(.693,.821,.926);
+      float3 lower=lerp(float3(.105,.169,.179),float3(.32,.374,.349),stain);
+      float3 color=lerp(lower,outside,smoothstep(-.037,.24,r.y));
+      float alpha=lerp(.528,.113,_Inside)+fresnel*.31+.142*stain;
+      color+=float3(1,.902,.704)*.32*pow(saturate(dot(r,_Sol.xyz)),112);
+      return half4(color,alpha);
+    }
     float flare=pow(saturate(dot(r,normalize(_WorldSpaceLightPos0.xyz))),48);
     float3 c=lerp(i.tint.rgb,float3(.40,.66,.73),saturate(r.y*2.4));
     float alpha=.1+.42*smoothstep(-.1,.42,r.y)+.15*(1-abs(dot(v,i.n)));

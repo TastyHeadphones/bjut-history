@@ -23,6 +23,19 @@ public partial class Walk
             if(Hit(a,y+3,b,46)&&!active)SelectEra(i,title);
         }
     }
+    void StyleTabs(float x,float y) {
+        const float w=284;
+        Box(x,y,w,48,Alpha(Pine,.91f));
+        Frame(x,y,w,48,Gold);
+        for(int i=0;i<2;i++) {
+            bool selected=Realistic==(i==0);
+            float a=x+4+i*138;
+            if(selected||Hover(a,y+4,138,40))Box(a,y+4,138,40,selected?Cream:Sea);
+            string label=i==0?T("写实","リアル","Realistic"):T("梦核","夢の風景","Dreamcore");
+            Text(a,y+2,138,42,label,17,selected?Ink:Cream,true,Mid);
+            if(Hit(a,y+2,138,44))Style(i==0);
+        }
+    }
     void Cover() {
         Box(0,0,width*.8f,height,Alpha(Pine,.95f),wash);
         Box(0,height-284,width,284,Alpha(Pine,.87f),shade);
@@ -72,6 +85,7 @@ public partial class Walk
         Art("Star",x+6,height-85,17,17,Gold);
         Text(x+34,height-100,793,47,T("校园记忆    /    史料与想象相结合的重建","記憶のキャンパス    /    史料と想像による再現",
             "A campus remembered    /    Historical reconstruction with imagined details"),16,Cream);
+        StyleTabs(width-543,height-99);
         Art("Speaker",width-226,height-90,32,28,muted?Buff:Gold);
         if(Word(width-190,height-98,119,SoundLabel,Cream)||Hit(width-236,height-98,46,44))Sound();
     }

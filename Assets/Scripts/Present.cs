@@ -142,6 +142,8 @@ using static Model;
         m.root.layer=Garden.WaterLayer; // Omit the underside of the terrain in the reflection.
         m.Finish(false);
         Doorsteps(site);
+        GlazeEntrances(site);
+        festival=site.Child("Dreamcore",Vector3.zero);
         Landscape(site);Sports(site);FurnishGrounds(site);Boundary(site);
         foreach(var label in root.GetComponentsInChildren<TextMesh>())
             Detail(label.GetComponent<Renderer>(),label.characterSize>.18f?170:69);

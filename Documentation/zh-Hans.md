@@ -1,6 +1,6 @@
 # 平乐园 1960 · 1961 · 2024
 
-[走进2020年代](https://tastyheadphones.github.io/bjut-history/?era=2024) · [开始游戏](https://tastyheadphones.github.io/bjut-history/) · [游戏截图与构建说明](../README.md) · [史料索引](History.md) · [日本語](ja.md)
+[写实校园](https://tastyheadphones.github.io/bjut-history/?era=2024&style=realistic) · [梦核校园](https://tastyheadphones.github.io/bjut-history/?era=2024&style=dreamcore) · [开始游戏](https://tastyheadphones.github.io/bjut-history/) · [游戏截图与构建说明](../README.md) · [史料索引](History.md) · [日本語](ja.md)
 
 ![平乐园的手写标题、秋字印与教学楼前的纸鹤](Views/title-zh.jpg)
 
@@ -13,6 +13,12 @@
 ## 2020年代的平乐园
 
 ![科学楼前的纸鹤与2020年代标题画面](Views/modern-title-zh.jpg)
+
+**切换画风**　2020年代默认使用「写实」，1960年和1961年默认使用「梦核」。漫步时按 **C**，或在标题画面和「游园须知」里点选。浏览器会记住你的选择，所在位置和已收集的纸鹤保持不变。
+
+![写实画风下的银杏大道](Views/realistic-avenue.jpg)
+
+选「写实」，走近逸夫图书馆，玻璃门会向两侧滑开。沿着银杏大道走到月亮湖，再等放学铃响后回来，看看水里的倒影和对岸的灯光。自动门、光照和墙面材质都含有想象成分。[复原说明](History.md#realistic-style)列出了天空和材质照片的出处。下文中的风筝和浮灯出现在「梦核」画风中。
 
 从日新广场出发，走过[银杏大道][T]，在月亮湖边听一则失物招领。广播里提到的那本手记，似乎是六十多年前丢的。沿途有八只新纸鹤、八幅插图和四段原创校园广播。按 **I** 读电子公告，按 **R** 收听下一段。
 
@@ -98,6 +104,7 @@
 | T | 在标题画面或地图上切换年代 |
 | I、←、→ | 打开或关闭校园板报、上一期、下一期 |
 | R | 播放下一条校园广播 |
+| C | 切换写实与梦核画风 |
 | L、B、H | 切换语言、开关声音、隐藏或恢复界面 |
 | G、Esc、F | 说明、返回、网页全屏 |
 

@@ -8,8 +8,8 @@ Shader "Pingleyuan/Heaven" {
  #pragma target 3.0
  #include "UnityCG.cginc"
  sampler2D _NoiseTex;
- float4 _Sol;
  float _Dusk,_Modern;
+ #include "Exposure.cginc"
  struct v2f { float4 pos:SV_POSITION; float3 dir:TEXCOORD0; };
  v2f vert(float4 pos:POSITION) { v2f o; o.pos=UnityObjectToClipPos(pos);o.dir=pos.xyz;return o; }
  float billows(float2 st) {
@@ -73,6 +73,7 @@ Shader "Pingleyuan/Heaven" {
     float y=max(0,d.y);
     float s=length(d-_Sol.xyz);
     float t=smoothstep(.1,1,_Dusk);
+    if(_Real>.5)return float4(skyLight(d,0),1);
     if(_Modern>.5)return float4(autumn(d,t),1);
     float3 upper=lerp(float3(.024,.332,.529),float3(.154,.091,.364),t);
     float3 mid=lerp(float3(.246,.672,.777),float3(.553,.34,.625),t);

@@ -230,6 +230,5 @@ public static class Garden
         Yard.Build(site);
         Roadside.Grow(site);
         Courts.Build(site);
-        Updraft.Build(site);
     }
 }

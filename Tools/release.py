@@ -3,6 +3,7 @@ from pathlib import Path
 import gzip
 import hashlib
 import json
+import re
 import sys
 
 root = Path(__file__).resolve().parents[1]
@@ -55,6 +56,16 @@ for name in plates | set("Stamp Masthead Badge Clock School Record Plan Gazette 
                          "Star West East Campus24 Compass Locate Chart News Speaker Skip".split()):
     p = art / (name+".png")
     assert p.read_bytes()[:8] == bytes.fromhex("89504e470d0a1a0a") and p.with_suffix(".png.meta").is_file(), name
+# Resources.Load resolves a missing map to null even when the player builds.
+daylight = root / "Assets/Resources/Daylight"
+bindings = re.findall(r'Map\("(_\w+)","(\w+)"\);', (root / "Assets/Scripts/Daylight.cs").read_text())
+assert len({uniform for uniform, name in bindings}) == len(bindings) == 11
+for uniform, name in bindings:
+    sky = uniform in {"_Afternoon", "_Sunset"}
+    path = daylight / (name + (".hdr" if sky else ".jpg"))
+    with path.open("rb") as f:
+        assert f.read(10).startswith(b"#?RADIANCE" if sky else b"\xff\xd8\xff"), name
+    assert path.with_suffix(path.suffix + ".meta").is_file(), name
 clips = {"Poplars", "Canal", "Lamps", "Crickets", "FourTen", "Sparrows", "Paper", "Bowls",
          "Slate", "Yard", "Recess", "Avenue", "Keyboard"}
 for surface in ("Plank", "Grass", "Gravel", "Tile", "Stair"):
@@ -100,4 +111,4 @@ else:
         if now[part] != value:
             sys.exit(f"{part} changed. Rebuild the player, then run Tools/release.py --record")
     assert now == json.loads(manifest.read_text())
-print(f"Checked WebGL files, project fingerprints, {len(places)} building entries, {len(wings)} wings, {floors} floor destinations, 18 illustrated trilingual notes, 10 broadcasts, {len(clips)} sounds and {len(sources)} references.")
+print(f"Checked WebGL files, project fingerprints, {len(places)} building entries, {len(wings)} wings, {floors} floor destinations, 18 illustrated trilingual notes, 10 broadcasts, {len(clips)} sounds, {len(bindings)} daylight textures and {len(sources)} references.")

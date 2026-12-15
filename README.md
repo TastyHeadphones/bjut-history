@@ -1,14 +1,50 @@
 # 平乐园　·　Pingleyuan　1960 / 1961 / 2024
 
-[**Play the 2020s**](https://tastyheadphones.github.io/bjut-history/?era=2024) · [1960](https://tastyheadphones.github.io/bjut-history/?era=1960) · [1961](https://tastyheadphones.github.io/bjut-history/?era=1961) · [Listen to a 35-second walk](Documentation/Pingleyuan.mp3) · [中文](Documentation/zh-Hans.md) · [日本語](Documentation/ja.md) · [Sources and reconstruction notes](Documentation/History.md) · [Deployment](https://github.com/TastyHeadphones/bjut-history/actions/workflows/pages.yml)
+[**Play Realistic**](https://tastyheadphones.github.io/bjut-history/?era=2024&style=realistic) · [Play Dreamcore](https://tastyheadphones.github.io/bjut-history/?era=2024&style=dreamcore) · [1960](https://tastyheadphones.github.io/bjut-history/?era=1960) · [1961](https://tastyheadphones.github.io/bjut-history/?era=1961) · [Listen to a 35-second walk](Documentation/Pingleyuan.mp3) · [中文](Documentation/zh-Hans.md) · [日本語](Documentation/ja.md) · [Sources and reconstruction notes](Documentation/History.md) · [Deployment](https://github.com/TastyHeadphones/bjut-history/actions/workflows/pages.yml)
 
-![The Science Building rises behind the cranes on the 2024 title screen](Documentation/Views/modern-title.jpg)
+![Afternoon sunlight through the trees on Ginkgo Avenue in Realistic style](Documentation/Views/realistic-avenue.jpg)
 
 Walk through Beijing University of Technology in its founding autumn and again six decades later. In 1960 a paper crane floats above a shared desk. In 2024 the clock still says 4:10 and a voice on the campus radio is asking about a lost notebook. Each walk has eight cranes to find and a bell to hear. Two more pages wait in 1961.
 
 **中文**　越过灌渠，走进一九六〇年的北京工业大学。沿途收集八只纸鹤，翻阅有出处的校园手记。地图中还可切换到次年的校园。再回到[2020年代](https://tastyheadphones.github.io/bjut-history/?era=2024)，沿着银杏大道走到月亮湖，寻找另外八只纸鹤。
 
 **日本語**　用水路の橋を渡り、1960年の北京工業大学へ。八羽の折り鶴を集めながら、出典付きの手帳を読み進めます。地図から翌年の風景も訪ねられます。[2020年代](https://tastyheadphones.github.io/bjut-history/?era=2024)の銀杏並木と月亮湖には、また別の八羽が待っています。
+
+## Realistic style
+
+[**Walk in daylight**](https://tastyheadphones.github.io/bjut-history/?era=2024&style=realistic) · [**Walk in Dreamcore**](https://tastyheadphones.github.io/bjut-history/?era=2024&style=dreamcore)
+
+Press **C** to change the view where you stand. On a phone, choose a style on the title screen or open **?** while walking. Both styles share your position, notebook, radio and progress.
+
+| Realistic · Rixin Square | Dreamcore · the same camera |
+|---|---|
+| ![Pale clouds reflected in the glass façade of the Science Building](Documentation/Views/realistic-square.jpg) | ![The same square under an oversized sun with swallow kites above the roofs](Documentation/Views/dreamcore-square.jpg) |
+| Realistic selected | Dreamcore selected |
+| ![The 2024 title with Realistic selected beside the sound control](Documentation/Views/realistic-title.jpg) | ![The Science Building rises behind the cranes on the Dreamcore title screen](Documentation/Views/modern-title.jpg) |
+
+The 2020s start in Realistic. The two earlier years start in Dreamcore. Choosing a style saves it for all three eras in this browser. A link containing `style=realistic` or `style=dreamcore` overrides that preference for the visit.
+
+Try **M → Buildings → 02**. Step back to see the library's stone fins and reflections. Walk towards the entrance and the two glass doors slide apart. Inside, sunlight crosses the reading room tiles under rows of fluorescent lights.
+
+| Yifu Library from the forecourt | Through the open doors |
+|---|---|
+| ![Stone fins over the closed glass entrance of Yifu Library](Documentation/Views/realistic-closed.jpg) | ![The sliding doors have opened to reveal rows of study desks and bookshelves](Documentation/Views/realistic-open.jpg) |
+| Library reading room | Classroom |
+| ![Wooden reading desks, computers and bookshelves in cool fluorescent light](Documentation/Views/realistic-library.jpg) | ![Light across notebooks and floor tiles below a projection screen](Documentation/Views/realistic-classroom.jpg) |
+| Student Dorm 05 | Ginkgo Bookshop |
+| ![Dormitory balconies over the glazed lobby and its metal door tracks](Documentation/Views/realistic-dorm.jpg) | ![Ginkgo leaves above the bookshop and striped awning](Documentation/Views/realistic-shop.jpg) |
+
+Follow the eight cranes to see the light change. The sun, tree shadows and reflected sky move together. Compare Moon Lake before the first crane and after the bell, then return to the square to see which rooms are still lit.
+
+| Moon Lake in the afternoon | Moon Lake after the bell |
+|---|---|
+| ![A flock above the willows and the pavilion reflected in Moon Lake](Documentation/Views/realistic-lake.jpg) | ![The same waterfront with the last light in the sky and lit windows across the water](Documentation/Views/realistic-nightlake.jpg) |
+| Olympic Gymnasium at dusk | Science Building after the bell |
+| ![Illuminated rooms behind the curved glass of the Olympic Gymnasium](Documentation/Views/realistic-venue.jpg) | ![Rows of warm and cool office lights above the clock in Rixin Square](Documentation/Views/realistic-night.jpg) |
+| [1960 · the bridge](https://tastyheadphones.github.io/bjut-history/?era=1960&style=realistic) | [1961 · the dormitory](https://tastyheadphones.github.io/bjut-history/?era=1961&style=realistic) |
+| ![The campus entrance from the canal bridge under scattered cloud](Documentation/Views/realistic-bridge.jpg) | ![A dormitory stairwell in 1961 with pale tiles and exposed brick](Documentation/Views/realistic-dorm61.jpg) |
+
+The [visual sources](Documentation/History.md#realistic-style) describe the photographic materials, simulated light and architectural details. The campus layout and the story are the same in both styles. The galleries below show the original Dreamcore treatment unless otherwise indicated.
 
 ## The 2020s walk
 
@@ -24,7 +60,7 @@ Choose **Buildings** at the bottom of the modern map. Search by name in Chinese,
 
 ![The Science Building at dusk, with a red-rimmed clock, lanterns and a flight of swallow kites](Documentation/Views/modern-tower.jpg)
 
-Start in **Rixin Square**. The clock reads 4:10. Look for the swallows trailing ribbons above the roofs. Come back after the eighth crane and the lights in the Science Building have come on, but the hands of the clock still point to 4:10. Press **H** to put the interface away, then drag to look around.
+Select **Dreamcore** and start in **Rixin Square**. The clock reads 4:10. Look for the swallows trailing ribbons above the roofs. Come back after the eighth crane and the lights in the Science Building have come on, but the hands of the clock still point to 4:10. Press **H** to put the interface away, then drag to look around.
 
 | Outside South Gate | The same square in afternoon light |
 |---|---|
@@ -257,6 +293,7 @@ Choose 中文, 日本語 or English and an era on the title screen. The 1960 wal
 | E in Campus Radio or Science Building 14F | Tune between the two eras |
 | I · ← / → | Open or close the nearest bulletin · turn to another issue |
 | R | Play the next campus broadcast while walking |
+| C | Switch between Realistic and Dreamcore while walking, at the title or in the guide |
 | L · B · H | Change language · toggle sound · hide or restore the display |
 | G · Esc | Help · back to the previous screen or title |
 | F in browser | Full screen |
@@ -266,11 +303,11 @@ On touch screens, use landscape orientation. Drag on the left to move and on the
 * **Listening** — Sound starts when you enter campus. Notices play automatically during the walk. Press **R**, tap *Next broadcast* in the caption, or use **? → Next broadcast** to advance. Opening the map, bulletin, guide or a note pauses the announcement. **L** changes the captions while speech stays in Mandarin. **B** mutes sound and keeps captions available. **H** hides all interface text, including captions.
 * **Getting upstairs** — In the 1960 and 1961 long buildings, the stairs are just east of the central doors. Start at the south end of each flight. Walk around the landing to climb again. In the dining hall, use the stairs along the east wall.
 * **Revisiting a page** — Select a collected number on the map and choose *Reread*. Source titles open the original Chinese publications. Choose *Go here* to return to the location.
-* **Saving** — The browser remembers your era, language, sound setting and cranes. The 1960 and 1961 pages share a collection. The 2020s pages save separately. *Reset collection* needs a second click and clears only the current collection. Clearing site data removes both.
+* **Saving** — The browser remembers your era, language, sound setting, selected style and cranes. The 1960 and 1961 pages share a collection. The 2020s pages save separately. *Reset collection* needs a second click and clears only the current collection. Clearing site data removes both.
 
 ## A walk in pictures
 
-All 114 screenshots come from the game. The interface and 2020s scenes were captured in Chrome at 1440 × 900. The 35 earlier scenery views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing 1960 and 1961.
+All 130 screenshots come from the game. The interface and 2020s scenes were captured in Chrome at 1440 × 900. The 35 earlier scenery views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing 1960 and 1961.
 
 ### From the fields into school
 
@@ -354,7 +391,7 @@ Back at the bridge, the eight cranes are safely in the notebook. Press **H** to 
 
 ## Run locally
 
-The [Web player](Web/) is already built. From the repository root, run the following and open [localhost](http://127.0.0.1:8196/).
+The [Web player](Web/) is already built. The initial download is about 28 MiB and includes both styles. From the repository root, run the following and open [localhost](http://127.0.0.1:8196/).
 
 ```sh
 python3 -m http.server 8196 --bind 127.0.0.1 --directory Web
@@ -374,7 +411,7 @@ python3 Tools/release.py --record
 python3 Tools/release.py
 ```
 
-[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It checks the 75 directory entries, 43 wings, 583 floor destinations, 18 notes, 43 interface graphics, 24 references, 10 caption sets, 53 sound assets, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It checks the 75 directory entries, 43 wings, 583 floor destinations, 18 notes, 43 interface graphics, 24 references, 10 caption sets, 53 sound assets, 11 photographic sky and surface textures, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ### Development
 
@@ -400,6 +437,7 @@ python3 Tools/release.py
 | [Updraft.cs](Assets/Scripts/Updraft.cs) · [Breeze.cginc](Assets/Resources/Film/Breeze.cginc) · [Fields.cginc](Assets/Resources/Film/Fields.cginc) | Kites, wind movement, outdoor surfaces and canal reflections |
 | [Rooms.cginc](Assets/Resources/Film/Rooms.cginc) | Window patterns, light shafts, floor reflections and lamp pools |
 | [Lightbox.cs](Assets/Scripts/Lightbox.cs) · [Film](Assets/Resources/Film) | Atmosphere and lighting shaders |
+| [Daylight.cs](Assets/Scripts/Daylight.cs) · [Daylight.cginc](Assets/Resources/Film/Daylight.cginc) · [Exposure.cginc](Assets/Resources/Film/Exposure.cginc) | Material maps, leaf masks, lighting, reflections and HDR skies for Realistic |
 | [Soundscape.cs](Assets/Scripts/Soundscape.cs) · [Sound](Assets/Resources/Sound) · [sound.py](Tools/sound.py) | Spatial sound, radio cues, five footstep surfaces, crane melody and audio generation |
 | [Publish.cs](Assets/Editor/Publish.cs) · [Web template](Assets/WebGLTemplates/Autumn/index.html) | Unity Web export and responsive player |
 
@@ -433,6 +471,8 @@ uv run --python 3.12 --with numpy --with scipy --with soundfile --with sherpa-on
 ```
 
 ## Credits
+
+The [sky and material credits](Documentation/History.md#realistic-style) list the artists behind each [Poly Haven asset](Assets/Resources/Daylight) used in Realistic. These files are available under [CC0](https://polyhaven.com/license).
 
 The Mandarin announcements use [Kokoro 82M v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) through [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/kokoro.html), speaker 50 at 0.97 speed in the earlier years and 1.02 in the 2020s. All other sounds, music and effects were composed and synthesized for the game.
 

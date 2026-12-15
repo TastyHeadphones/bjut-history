@@ -106,12 +106,7 @@ public partial class Walk
             "跟随编号，走近纸鹤，按 E 或点「拾取」读一页手记。收集八页即可听到放学铃。地图可跳转，也能重读。切换到1961年可参观三、四号宿舍。",
             "番号をたどり、折り鶴のそばで E または「拾う」を押すと手帳が開きます。八羽集めると鐘が鳴ります。地図で移動や再読ができます。1961年に切り替えると三・四号寮も訪ねられます。",
             "Follow a number to a crane. Press E or tap Take to file its page. Gather eight to hear the bell. Use the map to travel or reread a page. Switch to 1961 there to visit Dorms 3 and 4."),19,Cream,false,TextAnchor.UpperLeft,true);
-        Line(x+54,y+655,65,Gold);
-        if(modern||year)Text(x+134,y+633,103,43,DateLabel,22,Gold,true,Mid);
-        else Art("Year",x+134,y+640,103,30,Gold);
-        Dot(x+247,y+655,2,Gold);
-        Art("Autumn",x+257,y+640,27,30,Gold);
-        Line(x+297,y+655,65,Gold);
+        StyleTabs(x+65,y+623);
         x+=454;
         Text(x,y+29,526,53,T("漫步校园","平楽園を歩く","Walking Pingleyuan"),31,Ink,true);
         Art("Fold",x+559,y+32,58,40,Vermilion);
@@ -125,7 +120,7 @@ public partial class Walk
         Pair(2,"M   /   E   /   T",T("地图  /  互动  /  切换年代（地图或标题）","地図  /  調べる  /  年代（地図か表紙）","Map  /  Interact  /  Era on map or title"));
         Pair(3,"I   /   ←  →",T("查看最近的板报  /  翻阅","近くの掲示板  /  前後の号へ","Nearest bulletin   /   Change issue"));
         Pair(4,"L   /   B   /   H",T("语言  /  声音  /  隐藏界面","言語  /  音  /  表示切替","Language   /   Sound   /   Hide interface"));
-        Pair(5,"R   /   G",T("下一条广播  /  游园须知","次の放送  /  遊び方","Next broadcast   /   How to play"));
+        Pair(5,"R   /   G   /   C",T("下一条广播  /  游园须知  /  切换画风","放送  /  遊び方  /  画面スタイル","Next broadcast  /  Guide  /  Visual style"));
         if(modern)Pair(6,"V   /   Esc   /   F",T("楼层与侧翼  /  返回  /  全屏","階と別館  /  戻る  /  全画面","Floors and wings  /  Back  /  Fullscreen"));
         else Pair(6,"Esc   /   F",T("返回  /  网页全屏","戻る  /  ブラウザ全画面","Back   /   Fullscreen in browser"));
         Line(x,y+417,622,Sea,2);

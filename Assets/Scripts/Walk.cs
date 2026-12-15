@@ -43,6 +43,20 @@ public partial class Walk : MonoBehaviour
     int lookFinger=-1, moveFinger=-1;
     Vector2 origin,stick;
     bool modern;
+    // An explicit link overrides the saved preference for this session.
+    // With no preference, the present opens in daylight and the archive
+    // keeps its original film treatment.
+    int lookChoice;
+    bool Realistic=>lookChoice<0?modern:lookChoice==1;
+    void Style(bool real,bool remember=true) {
+        if(remember) {
+            lookChoice=real?1:0;
+            PlayerPrefs.SetInt("visualStyle",lookChoice);
+            PlayerPrefs.Save();
+        }
+        campus.Style(real);
+        film.Style(real);
+    }
     int Era=>modern?2:year?1:0;
     int Offset=>modern?10:0;
     Entry[] Entries=>modern?book.recent:book.entries;
@@ -101,9 +115,12 @@ public partial class Walk : MonoBehaviour
         FoldPaper();
         audioGuide=new Soundscape(eye.gameObject,campus.site.root.transform,book.broadcasts,book.messages);
         int start=Clamp(PlayerPrefs.GetInt("period",0),0,2);
+        lookChoice=Clamp(PlayerPrefs.GetInt("visualStyle",-1),-1,1);
         string url=Application.absoluteURL??"";
         int q=url.IndexOf('?');
         if(q>=0)foreach(var field in url.Substring(q+1).Split('#')[0].Split('&')){
+            if(field=="style=realistic")lookChoice=1;
+            if(field=="style=dreamcore")lookChoice=0;
             if(field=="era=1960")start=0;
             if(field=="era=1961")start=1;
             if(field=="era=2024"||field=="era=2020s")start=2;
@@ -118,6 +135,7 @@ public partial class Walk : MonoBehaviour
             PlayerPrefs.SetInt("period",era);PlayerPrefs.Save();
         }
         campus.SetEra(modern,year);
+        Style(Realistic,false);
         audioGuide.Era(modern?campus.now:null);
         reset=false;justFinished=false;
         for(int i=0;i<cranes.Length;i++){
@@ -258,6 +276,7 @@ public partial class Walk : MonoBehaviour
             audioGuide.Listen(eye.transform.position,film.indoors,year,false,Total);
             Atmosphere(t);return;
         }
+        if(Input.GetKeyDown(KeyCode.C)&&(page==ScreenMode.Walk||page==ScreenMode.Title||page==ScreenMode.Guide))Style(!Realistic);
         if(Input.GetKeyDown(KeyCode.L))ChangeLanguage((lang+1)%3);
         if(Input.GetKeyDown(KeyCode.B))Sound();
         bool confirm=Input.GetKeyDown(KeyCode.E)||Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.Space);
@@ -362,6 +381,7 @@ public partial class Walk : MonoBehaviour
     }
     void Atmosphere(float t) {
         Vector3 p=eye.transform.position;
+        if(modern&&Realistic)campus.now.SlideDoors(p,Time.deltaTime);
         flock.position=(modern?V(p.x,4,p.z):Vector3.zero)+V(-37+Sin(t*.071f)*48,24+3*Sin(t*.29f),22+Cos(t*.071f)*76);
         flock.rotation=Quaternion.Euler(0,90+t*4.068f,0);
         for(int i=0;i<cranes.Length;i++){
@@ -380,6 +400,7 @@ public partial class Walk : MonoBehaviour
             leaf.position=V(p.x+u+.41f*Cos(j+t),8-age*8,p.z+v+.4f*Sin(t+j));
             leaf.rotation=Quaternion.Euler(t*86+j*50,j+t*50,t*132);
             float size=(modern?shelter:Inside(leaf.position))?.14f:1;
+            if(Realistic)size=(size<1||j%3!=0)?0:.44f;
             leaf.localScale=Vector3.one*size;
         }
     }

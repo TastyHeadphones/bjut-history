@@ -7,9 +7,19 @@ public sealed class Lightbox : MonoBehaviour
     Material lens;
     Camera eye, reflection;
     RenderTexture canal;
+    Texture2D sprays;
     Light sun;
     float lastDusk=-1;
-    bool lastEra;
+    bool lastEra,real;
+    public void Style(bool daylight) {
+        real=daylight;
+        if(real&&!sprays)sprays=Daylight.Load();
+        Shader.SetGlobalFloat("_Real",real?1:0);
+        lastDusk=-1;
+        sun.shadowStrength=real?.84f:.95f;
+        sun.shadowNormalBias=real?.15f:.26f;
+        eye.depthTextureMode=real?DepthTextureMode.Depth:DepthTextureMode.None;
+    }
     Vector3 lastEye;
     Quaternion lastTurn;
     float lastFov, lastAspect, reflectedAt;
@@ -91,6 +101,7 @@ public sealed class Lightbox : MonoBehaviour
         paint.SetTexture("_Canal",canal);
     }
     void OnDestroy() {
+        if(sprays)Destroy(sprays);
         if(reflection)Destroy(reflection.gameObject);
         if(canal) {canal.Release();Destroy(canal);}
     }
@@ -110,6 +121,12 @@ public sealed class Lightbox : MonoBehaviour
             lastEra=campus.modern;
             var direction=V(-.76f,.536f-.176f*dusk,.53f+.094f*dusk).normalized;
             if(lastEra)direction=V(-.79f,.508f-.30f*dusk,.533f+.065f*dusk).normalized;
+            if(real) {
+                float t=Mathf.InverseLerp(.18f,1,dusk);
+                float angle=Mathf.Lerp(34f,2.1f,t)*Mathf.Deg2Rad;
+                float west=Mathf.Lerp(.73f,1.25f,t);
+                direction=V(-Mathf.Sin(west)*Mathf.Cos(angle),Mathf.Sin(angle),-Mathf.Cos(west)*Mathf.Cos(angle));
+            }
             sun.transform.rotation=Quaternion.LookRotation(-direction);
             Shader.SetGlobalVector("_Sol",direction);
         }
@@ -163,7 +180,7 @@ public sealed class Lightbox : MonoBehaviour
         lens.SetTexture("_Mist",d);
         lens.SetFloat("_Pulse",pulse);
         var point=eye.WorldToViewportPoint(transform.position-sun.transform.forward*30);
-        bool throughLeaves=lastEra && indoors<1 && point.z>11;
+        bool throughLeaves=!real && lastEra && indoors<1 && point.z>11;
         RenderTexture rays=null;
         if(throughLeaves) {
             rays=Buffer(4);
@@ -171,6 +188,12 @@ public sealed class Lightbox : MonoBehaviour
             Graphics.Blit(b,rays,lens,3);
         }
         lens.SetTexture("_Rays",throughLeaves?(Texture)rays:Texture2D.blackTexture);
+        if(real) {
+            // Depth silhouettes soften the contacts under eaves and furniture.
+            rays=Buffer(2);
+            Graphics.Blit(src,rays,lens,4);
+            lens.SetTexture("_Occlusion",rays);
+        }
         Graphics.Blit(src,dst,lens,2);
         if(rays)RenderTexture.ReleaseTemporary(rays);
         RenderTexture.ReleaseTemporary(a);RenderTexture.ReleaseTemporary(b);

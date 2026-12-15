@@ -8,6 +8,14 @@ public class Campus : MonoBehaviour
     public Model site { get; private set; }
     public GameObject future;
     Model original;
+    GameObject archivePaper;
+    public void Style(bool real) {
+        archivePaper.SetActive(!real);
+        if(now!=null) {
+            now.festival.root.SetActive(!real);
+            now.glazing.SetActive(real);
+        }
+    }
     public Present now {get;private set;}
     public bool modern {get;private set;}
     public void SetEra(bool current,bool east) {
@@ -34,6 +42,9 @@ public class Campus : MonoBehaviour
         future=east.root;
         future.SetActive(false);
         Garden.Grow(original);
+        var pages=original.Child("Loose pages and swallows",Vector3.zero);
+        Updraft.Build(pages);
+        archivePaper=pages.root;
     }
     public void Cull(Vector3 p) {
         if(modern){now.Cull(p);return;}

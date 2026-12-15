@@ -251,7 +251,7 @@ public sealed partial class Present
         }
     }
 
-    static void LakeGarden(Model m) {
+    void LakeGarden(Model m) {
         // Keep the western view free for the sun. Pools of reed and the
         // floating lights sit just inside the existing reflection plane.
         for(int i=0;i<132;i++){
@@ -264,18 +264,20 @@ public sealed partial class Present
             m.Beam(p,stalk,.018f,0x928342);
             m.Tube(stalk,stalk+Vector3.up*.273f,.044f,.027f,0x914625,0,4,false);
         }
+        var floaters=festival.Child("Lake lanterns",Vector3.zero);
         for(int j=0;j<25;j++) {
             float t=j*2.4f;
             var p=Lake+V(Sin(t),0,Cos(t))*R(3.62f,12.76f);
             int color=j%4==0?0xff763c:0xffd374;
-            m.Tube(p+Vector3.up*.09f,p+Vector3.up*.194f,.214f,.344f,0xa13122,0,6);
-            m.Tube(p+Vector3.up*.197f,p+Vector3.up*.536f,.161f,.186f,color,Lit,6);
-            m.Glow(p+Vector3.up*.34f,1.12f);
+            floaters.Tube(p+Vector3.up*.09f,p+Vector3.up*.194f,.214f,.344f,0xa13122,0,6);
+            floaters.Tube(p+Vector3.up*.197f,p+Vector3.up*.536f,.161f,.186f,color,Lit,6);
+            floaters.Glow(p+Vector3.up*.34f,1.12f);
             for(int k=-1;k<=1;k+=2) {
                 var a=p+V(.28f*k,.37f,0);
-                m.Triangle(a,p+V(0,.163f,.291f),p+V(0,.161f,-.284f),0xe75131,Lit);
+                floaters.Triangle(a,p+V(0,.163f,.291f),p+V(0,.161f,-.284f),0xe75131,Lit);
             }
         }
+        floaters.Finish();
         var q=Lake+V(0,0,15.82f);
         m.Box(q.x,.231f,q.z,8,.357f,4.32f,0x7e4230,Wood);
         for(int k=-1;k<=1;k+=2) {

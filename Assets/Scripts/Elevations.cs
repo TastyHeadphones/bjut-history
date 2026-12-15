@@ -113,6 +113,79 @@ public sealed partial class Present
         m.Box(0,4.51f,-z-3.74f,14.44f,.088f,.12f,Amber,Lit);
     }
 
+    // The moving leaves run behind the jambs. Use the same opening as the
+    // walk mesh and measure from either side, including after fast travel.
+    sealed class SlidingDoor {
+        public Vector3 centre;
+        public float width,travel;
+        public Transform left,right;
+    }
+    readonly System.Collections.Generic.List<SlidingDoor> doors=new();
+    public GameObject glazing { get; private set; }
+    public void SlideDoors(Vector3 eye,float dt) {
+        foreach(var door in doors) {
+            Vector3 r=eye-door.centre;
+            bool near=r.y<3.18f && Abs(r.x)<door.width+.64f && Abs(r.z)<3.75f;
+            if(!near && door.travel==0)continue;
+            float t=MoveTowards(door.travel,near?1:0,dt*(near?1.85f:1.09f));
+            // Cover sprinting, side approaches and landing in a doorway.
+            if(near)t=Max(t,Clamp01(1.64f-Abs(r.z)*.63f));
+            if(t==door.travel)continue;
+            door.travel=t;
+            Vector3 offset=Vector3.right*(door.width+.035f)*SmoothStep(0,1,t);
+            door.left.localPosition=-offset;
+            door.right.localPosition=offset;
+        }
+    }
+    static float Opening(Lot b)=>Min(b.Width*.23f,2.64f);
+    void GlazeEntrances(Model site) {
+        var group=site.Child("Realistic • vestibules",Vector3.zero);
+        glazing=group.root;
+        foreach(var b in places) {
+            bool arena=b.kind=="arena";
+            float w=arena?Sin(PI/40)*b.Width*.5f:Opening(b);
+            float top=arena?3.54f:3.36f,h=b.annex?2.41f:2.57f;
+            var centre=b.Origin-Vector3.forward*(b.Depth*.5f-.21f);
+            var m=group.Child(b.name+" • entrance",centre);
+            var door=new SlidingDoor{centre=centre,width=w};
+            const int alloy=0x9fa7a7,seal=0x273134;
+            int stripe=b.kind switch {
+                "dorm"=>0x285d54,"shop" or "dining"=>0x96372c,_=>0x204762
+            };
+            m.Box(0,(top+h)*.5f,0,2*w,top-h,.04f,0x718e9b,Glass);
+            for(int j=-2;j<=2;j++)m.Box(j*.5f*w,(top+h)*.5f,0,.062f,top-h,.127f,alloy,Enamel);
+            float lintel=arena?4.18f:b.Clear;
+            m.Box(0,(lintel+top)*.5f,0,2*w,lintel-top,.056f,0x759eb2,Glass);
+            for(int j=-2;j<=2;j++)
+                m.Box(j*.5f*w,(lintel+top)*.5f,0,.062f,lintel-top,.127f,Steel);
+            for(float y=top;y<lintel;y+=1.66f)m.Box(0,y,0,w*2,.11f,.164f,Steel);
+            m.Box(0,h,0,w*2,.181f,.213f,alloy,Enamel);
+            m.Box(0,h-.081f,0,w*2,.032f,.229f,seal);
+            m.Box(0,h,-.144f,.268f,.091f,.112f,seal);
+            m.Box(-.071f,h,-.204f,.022f,.019f,.012f,0x84ed99,Lit);
+            m.Box(0,.084f,-1.07f,w*1.77f,.023f,1.63f,0x393a37,Asphalt);
+            for(int i=0;i<15;i++)m.Box(0,.098f,-1.81f+.106f*i,w*1.72f,.008f,.021f,0x696d67,Enamel);
+            m.Box(0,.085f,0,2*w,.015f,.204f,alloy,Enamel);
+            for(int k=-1;k<=1;k+=2) {
+                var leaf=m.Child(k<0?"Left":"Right",Vector3.zero);
+                float x=w*k*.5f;
+                leaf.Box(x,h*.5f,0,w-.063f,h-.203f,.028f,0x759eb2,Glass);
+                leaf.Box(k*.029f,h*.5f,0,.057f,h-.156f,.077f,seal);
+                leaf.Box(k*(w-.034f),h*.5f,0,.065f,h-.156f,.084f,alloy,Enamel);
+                leaf.Box(x,.183f,0,w,.171f,.074f,alloy,Enamel);
+                leaf.Box(x,h-.119f,0,w,.068f,.07f,Steel);
+                leaf.Box(x,1.223f,0,w,.124f,.036f,stripe);
+                leaf.Box(x,1.127f,0,w,.019f,.037f,White);
+                for(int i=0;i<4;i++)
+                    leaf.Box(x+(i-1.5f)*.089f,1.223f,0,.043f,.044f,.039f,White);
+                Detail(leaf.Finish().GetComponent<MeshRenderer>(),125);
+                if(k<0)door.left=leaf.root.transform;else door.right=leaf.root.transform;
+            }
+            doors.Add(door);
+            Detail(m.Finish().GetComponent<MeshRenderer>(),125);
+        }
+    }
+
     static void Entrance(Model m,Lot b,float door) {
         float z=-b.Depth/2,x=b.Width/2;
         bool small=b.annex;

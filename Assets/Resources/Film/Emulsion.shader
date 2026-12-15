@@ -23,9 +23,12 @@ Shader "Pingleyuan/Emulsion" {
   };
   sampler2D _NoiseTex;
   float _Dusk, _Modern;
+  #include "Exposure.cginc"
+  #include "Sprays.cginc"
   #include "Rooms.cginc"
   #include "Breeze.cginc"
   #include "Fields.cginc"
+  #include "Daylight.cginc"
   v2f vert(appdata_full v) {
     v2f o;
     float3 world=mul(unity_ObjectToWorld,v.vertex).xyz;
@@ -63,6 +66,7 @@ Shader "Pingleyuan/Emulsion" {
     half3 base=i.tint.rgb;
     float k=i.mat.x;
     float occlusion=i.mat.y;
+    if(_Real>.5)return daylight(p,n,ray,dist,uv,grain,broad,i.tint.rgb,i.mat,i.crown,SHADOW_ATTENUATION(i),i.pos.xy);
     if(k>30.5 && k<31.5){
       float r=length(i.crown);
       float2 sampleLeaf=(uv+.23*p.zy);
@@ -233,9 +237,22 @@ Shader "Pingleyuan/Emulsion" {
   #pragma multi_compile_shadowcaster
   #include "UnityCG.cginc"
   #include "Breeze.cginc"
-  struct v2f { V2F_SHADOW_CASTER; float2 leaf:TEXCOORD1; };
-  v2f vert(appdata_full v) { v2f o; o.leaf=(v.texcoord.x>30.5 && v.texcoord.x<31.5)?v.texcoord1.xy:float2(0,0); breeze(v.vertex,mul(unity_ObjectToWorld,v.vertex).xyz,v.texcoord.xy); TRANSFER_SHADOW_CASTER_NORMALOFFSET(o) return o; }
-  float4 frag(v2f i):SV_Target { clip(.334-dot(i.leaf,i.leaf)); SHADOW_CASTER_FRAGMENT(i) }
+  #include "Sprays.cginc"
+  float _Real;
+  struct v2f { V2F_SHADOW_CASTER; float3 leaf:TEXCOORD1; };
+  v2f vert(appdata_full v) {
+    v2f o;
+    o.leaf=float3(v.texcoord1.xy,v.texcoord.x);
+    breeze(v.vertex,mul(unity_ObjectToWorld,v.vertex).xyz,v.texcoord.xy);
+    TRANSFER_SHADOW_CASTER_NORMALOFFSET(o)
+    return o;
+  }
+  float4 frag(v2f i):SV_Target {
+    bool crown=abs(i.leaf.z-31)<.5;
+    if(_Real>.5 && (crown||abs(i.leaf.z-7)<.5))leafMask(i.leaf.xy);
+    else if(crown)clip(.334-dot(i.leaf.xy,i.leaf.xy));
+    SHADOW_CASTER_FRAGMENT(i)
+  }
   ENDCG
  }
  }

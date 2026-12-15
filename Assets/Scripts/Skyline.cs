@@ -36,7 +36,7 @@ public sealed partial class Present
         m.Block(0,h*.5f,z-.09f,w,h,.18f,0xe1e4dc);
         m.Box(0,h*.5f,z+.04f,w,h,.1f,wall,Facade);
         // The entrance is a walkable gap between two glazed frames.
-        float opening=Min(x*.46f,2.64f);
+        float opening=Opening(lot);
         for(int k=-1;k<=1;k+=2) {
             float l=(x+opening)*.5f;
             m.Barrier(k*l,h*.5f,-z,x-opening,h,.19f);
