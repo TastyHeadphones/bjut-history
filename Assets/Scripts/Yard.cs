@@ -4,6 +4,7 @@ using static UnityEngine.Mathf;
 
 public static class Yard
 {
+    public static readonly Vector3 Horns=V(-14.6f,7.61f,10.5f);
     const int Iron=0x393a34, Cedar=0x7b5030, Red=0xd03924, Milk=0xf9dfa7;
     static void Bicycle(Model m,float x,float z,float angle) {
         var b=m.Child("Bicycle",V(x,0,z),angle);
@@ -132,7 +133,7 @@ public static class Yard
             m.Quad(a+l,b+l,b,a,0xd62314,Banner,.88f,1);
         }
         for(int k=-1;k<=1;k+=2){
-            var p=V(-14.6f,7.61f,10.5f);
+            var p=Horns;
             var dir=V(k,-.25f,-.12f);
             m.Tube(p,p+dir*.48f,.09f,.146f,Iron);
             m.Tube(p+dir*.47f,p+dir*1.11f,.15f,.525f,0x83816c,0,16,false);

@@ -1,13 +1,188 @@
+using System.Collections.Generic;
 using UnityEngine;
 using static UnityEngine.Mathf;
 
-// Short original sounds synthesized once, including the eight-note route.
-public class Soundscape
+// Web builds have no effect filters. The two prints of each transmission
+// (horn and reflected sound) let distance and walls change its colour.
+public sealed class Soundscape
 {
+    readonly List<AudioSource> channels=new();
+    readonly AudioSource wind,canal,lamps,flute,insects,horn,echo,bell,birds,room,feet,cranes;
+    readonly AudioClip[] notes=new AudioClip[10], calls=new AudioClip[2], details=new AudioClip[3];
+    readonly AudioClip[] direct,returns;
+    readonly AudioClip ending;
+    enum Ground { Plank, Gravel, Grass, Tile, Stair }
+    readonly AudioClip[,] steps=new AudioClip[5,4];
+    readonly System.Random random=new(410);
+    bool active,paused,requested;
+    int next,playing=-1,side,call,lastRoom;
+    float inside,duck,airIn,bellIn,birdIn,detailIn,endingFor,elapsed;
+    public int Caption=>playing>=0 && elapsed>.82f && elapsed<direct[playing].length-.76f?playing:-1;
+    float Between(float low,float high)=>Lerp(low,high,(float)random.NextDouble());
+
+    static AudioClip Load(string name)=>Resources.Load<AudioClip>("Sound/"+name);
+    public Soundscape(GameObject ear,Transform site,Broadcast[] lines) {
+        AudioSource Channel(GameObject obj) {
+            var s=obj.AddComponent<AudioSource>();
+            s.playOnAwake=false;
+            channels.Add(s);
+            return s;
+        }
+        AudioSource Loop(string name) {
+            var s=Channel(ear);
+            s.clip=Load(name);s.loop=true;s.volume=0;
+            return s;
+        }
+        AudioSource Point(string name,Vector3 position,float blend) {
+            var o=new GameObject(name);
+            o.transform.SetParent(site,false);o.transform.position=position;
+            var s=Channel(o);
+            // Keep direction, but control gain below. Map travel must not bend pitch.
+            s.dopplerLevel=0;s.spatialBlend=blend;s.maxDistance=600;s.minDistance=350;
+            return s;
+        }
+        wind=Loop("Poplars");canal=Loop("Canal");insects=Loop("Crickets");
+        lamps=Loop("Lamps");flute=Loop("FourTen");
+        horn=Point("Crossroads loudspeakers",Yard.Horns,.79f);
+        echo=Channel(ear);
+        bell=Point("Bell over the teaching yard",new Vector3(-48,13,-29),.72f);
+        birds=Point("Across the bank",new Vector3(-26,9,79),.86f);
+        birds.clip=Load("Sparrows");
+        room=Channel(ear);feet=Channel(ear);cranes=Channel(ear);
+        direct=new AudioClip[lines.Length];returns=new AudioClip[lines.Length];
+        for(int i=0;i<lines.Length;i++){
+            direct[i]=Load(lines[i].clip+"Horn");
+            returns[i]=Load(lines[i].clip+"Return");
+        }
+        calls[0]=Load("Yard");calls[1]=Load("Recess");
+        details[0]=Load("Paper");details[1]=Load("Slate");details[2]=Load("Bowls");
+        for(int i=0;i<steps.GetLength(0);i++)
+            for(int j=0;j<4;j++)steps[i,j]=Load(((Ground)i).ToString()+j);
+        ending=Score(notes);
+    }
+
+    public void Begin(bool on) {
+        Stop();
+        active=true;Enable(on);
+        airIn=1.45f;bellIn=11.8f;birdIn=.32f;lastRoom=-1;
+        inside=0;duck=1;next=call=0;
+        foreach(var s in channels)if(s.loop){s.volume=0;s.Play();}
+    }
+    public void Enable(bool on) {
+        foreach(var s in channels)s.mute=!on;
+    }
+    public void Stop() {
+        foreach(var s in channels)s.Stop();
+        active=paused=requested=false;playing=-1;endingFor=0;
+    }
+    // Allow a visitor to tune in straight away, including on a muted walk
+    // where the same six notices are still available as captions.
+    public void Request()=>requested=true;
+    void BroadcastNext() {
+        playing=next;
+        next=(next+1)%direct.Length;
+        horn.clip=direct[playing];echo.clip=returns[playing];
+        elapsed=0;requested=paused=false;
+        horn.Play();echo.Play();
+        airIn=Between(42,64);
+        bellIn=Max(bellIn,horn.clip.length+2.6f);
+    }
+    void Programme(bool walking,float dt) {
+        // Hold a notice at the current word while a page covers its caption.
+        if(playing>=0 && walking==paused){
+            paused=!walking;
+            if(paused){horn.Pause();echo.Pause();}
+            else {horn.UnPause();echo.UnPause();}
+        }
+        if(!walking)return;
+        if(playing>=0) {
+            elapsed+=dt;
+            if(elapsed>=horn.clip.length)playing=-1;
+        }
+        airIn-=dt;bellIn-=dt;birdIn-=dt;
+        if((requested || airIn<=0) && endingFor<=0) {
+            if(playing<0 || horn.volume+echo.volume<.01f)BroadcastNext();
+        }
+        if(bellIn<=0 && playing<0 && endingFor<=0) {
+            bell.clip=calls[call];call=1-call;bell.Play();
+            bellIn=Between(29,48);airIn=Max(airIn,9);
+        }
+        if(birdIn<=0 && inside<.2f) {
+            birds.pitch=Between(.77f,1.07f);birds.Play();
+            birdIn=Between(19,34);
+        }
+    }
+    // The glazed curved gallery extends past the rectangular lighting volume.
+    static bool Gallery(Vector3 p,bool year) {
+        float dx=p.x-(p.x>0?53.75f:-88.25f);
+        float dz=p.z-(p.z>44?62:27);
+        return (p.x<0||year) && p.y<4*Buildings.Storey && dx*dx+dz*dz<25;
+    }
+    static bool Hall(Vector3 p)=>p.x>8 && p.x<46 && p.z>17;
+
+    public void Listen(Vector3 p,float covered,bool year,bool walking,int collected) {
+        if(!active)return;
+        float dt=Time.unscaledDeltaTime;
+        inside=MoveTowards(inside,Gallery(p,year)?1:covered,dt*1.45f);
+        endingFor=Max(0,endingFor-dt);
+        Programme(walking,dt);
+        float level=endingFor>0?.33f:!walking?.56f:playing>=0?.65f:1;
+        duck=MoveTowards(duck,level,dt*1.52f);
+        float outside=1-inside;
+        float bank=1-SmoothStep(0,1,(Abs(p.z-Garden.CanalZ)-5)/19);
+        float late=SmoothStep(0,1,(collected-2)/6f);
+        wind.volume=duck*(.13f+.77f*outside);
+        canal.volume=duck*bank*outside*.83f;
+        insects.volume=duck*late*outside*.83f;
+        birds.volume=duck*outside*(.98f-.83f*late);
+        lamps.volume=duck*inside*.87f;
+        flute.volume=duck*(.12f+inside*.78f+late*.25f);
+
+        float yard=1-Clamp01(Vector3.Distance(p,bell.transform.position)/168);
+        bell.volume=(.47f+yard*.47f)*(1-inside*.57f)*(playing>=0?.26f:1);
+        float near=1-Clamp01(Vector3.Distance(p,Yard.Horns)/146);
+        float fade=requested?0:1;
+        horn.volume=MoveTowards(horn.volume,fade*(.47f+.28f*near)*(1-.78f*inside),dt*6);
+        echo.volume=MoveTowards(echo.volume,fade*(.38f-.15f*near+.26f*inside),dt*6);
+
+        int here=inside<.55f?-1:p.z<0?1:Hall(p)?2:0;
+        if(here!=lastRoom) {
+            lastRoom=here;detailIn=Between(1.46f,3.26f);
+            if(here>=0)room.clip=details[here];
+        }
+        room.volume=duck*inside*(here==2?.88f:.71f);
+        if(walking && here>=0 && (detailIn-=dt)<=0) {
+            room.pitch=Between(.89f,1.06f);room.Play();
+            detailIn=Between(12,24);
+        }
+    }
+
+    public void Footstep(Vector3 p,float covered,bool year,bool run) {
+        Ground surface;
+        if(covered>.44f || Gallery(p,year)){
+            float x=Hall(p)?41.65f:p.x>0?96.88f:-45.12f;
+            float z=Hall(p)?40:p.z<0?-40:p.z>44?62:27;
+            bool stair=Abs(p.x-x)<1.24f && Abs(p.z-z)<5.1f;
+            surface=stair?Ground.Stair:Ground.Tile;
+        }else if(Abs(p.x-3.3f)<3.9f && Abs(p.z-Garden.CanalZ)<5.68f)surface=Ground.Plank;
+        else surface=Garden.OnGravel(p)?Ground.Gravel:Ground.Grass;
+        int take=(side^=1)+2*random.Next(2);
+        feet.pitch=Between(.94f,1.07f)*(run?1.055f:1);
+        float gain=Between(.64f,.79f)*(run?1.15f:1)*(playing>=0?.74f:1);
+        feet.PlayOneShot(steps[(int)surface,take],gain);
+    }
+    public void Note(int i)=>cranes.PlayOneShot(notes[i]);
+    public void Bell(){
+        horn.Stop();echo.Stop();bell.Stop();
+        playing=-1;requested=paused=false;
+        cranes.PlayOneShot(ending);
+        endingFor=ending.length;
+        // After the last bell, the clock still reads ten past four.
+        next=0;airIn=endingFor+2.4f;bellIn=airIn+17;
+    }
+
+    // A crane gives one pitch from the same scale as the courtyard call.
     const int Rate=22050;
-    readonly AudioSource music, interior, effects;
-    readonly AudioClip step, ending;
-    readonly AudioClip[] notes=new AudioClip[10];
     static AudioClip Sound(string name,float seconds,System.Func<float,float> synth) {
         int n=(int)(seconds*Rate);
         var data=new float[n];
@@ -21,63 +196,13 @@ public class Soundscape
         float u=2*PI*t*f;
         return (Sin(u)+.34f*Sin(u*2.01f)+.16f*Sin(u*4.05f))*Exp(-2.33f*t)*Clamp01(t*160);
     }
-    public Soundscape(GameObject go) {
-        music=go.AddComponent<AudioSource>();
-        effects=go.AddComponent<AudioSource>();
-        float a=0,b=0;
-        music.clip=Sound("Wind beyond the windows",22,t=>{
-            a=Lerp(a,Random.value-.5f,.031f);
-            b=Lerp(b,a,.005f);
-            float chime=Tone(t-2,587)+Tone(t-3.66f,740)+Tone(t-10.3f,440)+Tone(t-11,293.66f)+Tone(t-16.4f,494);
-            float s=t%7.36f;
-            float bird=s<.6f?Sin(2*PI*(1814*s+91*s*s)+7*Sin(s*47))*Pow(Max(0,Sin(s*36)),3)*.014f:0;
-            return (a-b)*(.29f+.155f*Sin(t*1.1f))+bird+.048f*chime+.015f*(Sin(922*t)+Sin(923*t)+.61f*Sin(1382.3f*t));
-        });
-        music.loop=true;
-        // A quiet room tone. Each note emerges twice through a pair of
-        // slightly detuned loudspeakers. Loop endpoints share the same hum.
-        interior=go.AddComponent<AudioSource>();
-        float hiss=0;
-        float[] bells={440,587.33f,493.88f,369.99f,293.66f};
-        float[] strikes={1.4f,2.12f,3.58f,5.04f,12.9f};
-        interior.clip=Sound("Across the empty hall",19,t=>{
-            float line=2*PI*50*t;
-            hiss=Lerp(hiss,Random.value-.5f,.15f);
-            float bed=.008f*Sin(line*2)+.004f*Sin(line*3)+.024f*hiss;
-            float ring=0;
-            for(int j=0;j<strikes.Length;j++) {
-                float u=t-strikes[j];
-                if(u<0||u>5)continue;
-                float note=bells[j];
-                ring+=Tone(u*.65f,note/.65f)+.45f*Tone((u-.175f)*.47f,note/.469f)
-                     +.28f*Tone((u-.416f)*.38f,note/.381f);
-            }
-            return bed+.054f*ring;
-        });
-        interior.loop=true;
-        interior.volume=0;
+    static AudioClip Score(AudioClip[] notes) {
         float[] tune={293.66f,369.99f,440,493.88f,587.33f,739.99f,659.25f,587.33f,440,293.66f};
-        for(int i=0;i<tune.Length;i++)notes[i]=Sound("Paper "+i,2.41f,t=>.29f*Tone(t,tune[i])+.099f*Tone(t-.31f,tune[i]));
-        ending=Sound("School bell",7.5f,t=>{
-            float bell=.19f*Tone(t*.45f,651.5f)+.13f*Tone((t-2.7f)*.45f,651.5f);
+        for(int i=0;i<tune.Length;i++)notes[i]=Sound("Paper "+i,2.41f,t=>.235f*Tone(t,tune[i])+.083f*Tone(t-.31f,tune[i]));
+        return Sound("School bell",7.5f,t=>{
+            float bell=.16f*Tone(t*.45f,651.5f)+.13f*Tone((t-2.7f)*.45f,651.5f);
             for(int j=0;j<8;j++)bell+=.14f*Tone(t-.43f*j,tune[j]);
             return bell;
         });
-        step=Sound("Step",.22f,t=>{
-            a=Lerp(a,Random.value-.5f,.27f);
-            return (.52f*a+.13f*Sin(386*t))*Exp(-23*t);
-        });
     }
-    public void Enable(bool on) {
-        music.mute=effects.mute=interior.mute=!on;
-        if(on&&!music.isPlaying)music.Play();
-        if(on&&!interior.isPlaying)interior.Play();
-    }
-    public void RoomTone(float inside) {
-        interior.volume=Mathf.MoveTowards(interior.volume,inside,Time.deltaTime*.92f);
-        music.volume=1-.85f*interior.volume;
-    }
-    public void Footstep()=>effects.PlayOneShot(step,.63f);
-    public void Note(int i)=>effects.PlayOneShot(notes[i]);
-    public void Bell()=>effects.PlayOneShot(ending);
 }

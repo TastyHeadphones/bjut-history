@@ -11,7 +11,13 @@ using static Model;
     public Vector3 Position=>V(x,y==0?1.55f:y,z);
     public Vector3 Arrival=>V(px,py+.12f,pz);
 }
-[Serializable] public class Archive { public Citation[] sources;public Entry[] entries; }
+[Serializable] public class Broadcast { public string clip;public string[] caption; }
+[Serializable] public class Archive {
+    public Citation[] sources;
+    public Entry[] entries;
+    public Broadcast[] broadcasts;
+    public string broadcastSource;
+}
 
 [RequireComponent(typeof(Campus))]
 public partial class Walk : MonoBehaviour
@@ -68,7 +74,7 @@ public partial class Walk : MonoBehaviour
         film.campus=campus;
         campus.Build(film);
         FoldPaper();
-        audioGuide=new Soundscape(eye.gameObject);
+        audioGuide=new Soundscape(eye.gameObject,campus.site.root.transform,book.broadcasts);
         Title();
     }
     void FoldPaper() {
@@ -104,13 +110,14 @@ public partial class Walk : MonoBehaviour
     }
     void Title() {
         page=ScreenMode.Title;
+        audioGuide.Stop();
         MoveTo(V(-51.2f,.17f,1.7f),156,TitlePitch);
         eye.fieldOfView=53;
     }
     void MoveTo(Vector3 p,float heading,float tilt) {
         body.enabled=false;
         walker.position=p;yaw=heading;pitch=tilt;
-        dy=0;bob=0;body.enabled=true;drag=false;
+        dy=0;bob=0;foot=0;body.enabled=true;drag=false;
         Look();
         campus.Cull(eye.transform.position);
         near=-1;stick=Vector2.zero;lookFinger=moveFinger=-1;
@@ -122,7 +129,7 @@ public partial class Walk : MonoBehaviour
     }
     void Begin() {
         reset=false;
-        audioGuide.Enable(!muted);
+        audioGuide.Begin(!muted);
         year=false;campus.future.SetActive(false);
         tutorial=Time.time+10;
         Travel(Next<0?5:Next);
@@ -182,7 +189,6 @@ public partial class Walk : MonoBehaviour
         float dt=Min(.061f,Time.deltaTime);
         flash=MoveTowards(flash,0,dt*1.6f);
         film.pulse=flash;
-        audioGuide.RoomTone(film.indoors);
         Shader.SetGlobalFloat("_Dusk",page==ScreenMode.Title?.36f:.13f+Total*.098f);
         if(Input.GetKeyDown(KeyCode.L))ChangeLanguage((lang+1)%3);
         if(Input.GetKeyDown(KeyCode.B))Sound();
@@ -195,6 +201,7 @@ public partial class Walk : MonoBehaviour
         else if(page==ScreenMode.Walk) {
             if(Input.GetKeyDown(KeyCode.M))OpenMap();
             else if(Input.GetKeyDown(KeyCode.H))hidden=!hidden;
+            else if(Input.GetKeyDown(KeyCode.R))audioGuide.Request();
             else if(Input.GetKeyDown(KeyCode.G)){previous=page;page=ScreenMode.Guide;}
             else if(confirm&&near>=0)Read(near);
             else Control(dt);
@@ -205,6 +212,7 @@ public partial class Walk : MonoBehaviour
             else if(Input.GetKeyDown(KeyCode.UpArrow))selected=(selected+(year?9:7))%(year?10:8);
         }else if(confirm)Close();
         if(t>nextCull){nextCull=t+.27f;campus.Cull(eye.transform.position);}
+        audioGuide.Listen(eye.transform.position,film.indoors,year,page==ScreenMode.Walk,Total);
         Atmosphere(t);
     }
     void Control(float dt) {
@@ -238,13 +246,26 @@ public partial class Walk : MonoBehaviour
         pitch=Clamp(pitch-delta.y*122/Screen.height,-78,80);
         var dir=Vector2.ClampMagnitude(new Vector2(x,z)+stick,1);
         float speed=(Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift))?8.4f:4.64f;
-        if(dir.sqrMagnitude>.04f){
-            bob+=dt*speed*2.4f;
-            if(Time.time>foot&&body.isGrounded){audioGuide.Footstep();foot=Time.time+1.89f/speed;}
-        }else bob=0;
         Look();
+        var start=walker.position;
         dy=body.isGrounded?-4:Max(-18,dy-24*dt);
         body.Move((walker.rotation*V(dir.x*speed,dy,dir.y*speed))*dt);
+        // Count travel after collision resolution. Walking into a wall, turning
+        // on the spot and jumping between map markers make no footsteps.
+        var moved=walker.position-start;
+        moved.y=0;
+        float distance=moved.magnitude;
+        if(distance>.002f && body.isGrounded) {
+            bool run=speed>6;
+            float stride=run?2.5f:1.94f;
+            bob+=PI*distance/stride;
+            if(foot<=0)foot=.33f;
+            foot-=distance;
+            if(foot<=0){
+                audioGuide.Footstep(walker.position,film.indoors,year,run);
+                foot+=stride;
+            }
+        }else if(distance<=.002f){bob=0;foot=0;}
         if(walker.position.y< -1.2f)Travel(0);
         eye.fieldOfView=Lerp(eye.fieldOfView,Input.GetMouseButton(1)?37:64,dt*9);
         FindNear();

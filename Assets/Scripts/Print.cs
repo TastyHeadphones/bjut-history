@@ -143,6 +143,16 @@ public partial class Walk
             Box(cx-258,height-97,516,54,Alpha(Ink,.89f));
             Text(cx-258,height-97,516,54,T("下一站   ","次の場所   ","Next    ")+book.entries[next].place[lang],18,Cream,false,Mid);
         }
+        int notice=audioGuide.Caption;
+        if(notice>=0) {
+            float l=cx-383,top=height-(near>=0?245:211);
+            Box(l,top,766,90,Alpha(Ink,.88f));
+            Box(l,top,5,90,Gold);
+            Text(l+22,top+5,588,26,T("校园广播","学内放送","Campus radio")+"   /   "+(notice+1).ToString("00"),16,Gold);
+            Text(l+529,top+5,216,26,T("下一条  R","次の放送  R","Next broadcast  R"),15,Gold,false,Right);
+            if(Hit(l+529,top,237,38))audioGuide.Request();
+            Text(l+22,top+29,724,55,book.broadcasts[notice].caption[lang],19,Cream,false,Left,true);
+        }
         if(Time.time<tutorial) {
             Box(cx-319,29,638,50,Alpha(Ink,.84f));
             Text(cx-319,29,638,50,Application.isMobilePlatform?T("左侧滑动行走   ·   右侧拖动转向","左で移動   ·   右で視点を操作","Drag left to walk   /   Drag right to look"):
@@ -187,8 +197,8 @@ public partial class Walk
             T("合上手记   E","手帳を閉じる   E","Close note   E")))Close();
     }
     void Guide() {
-        float x=cx-420,y=cy-331;
-        PaperPanel(x,y,840,662);x+=58;
+        float x=cx-420,y=cy-366;
+        PaperPanel(x,y,840,732);x+=58;
         Text(x,y+38,760,66,T("寻访平乐园","平楽園を歩く","Walking Pingleyuan"),39,Ink,true);
         Text(x,y+131,708,158,T(
             "跟随编号，走近纸鹤，按 E 或点「拾取」读一页手记。收集八页即可听到放学铃。地图可跳转，也能重读。切换到1961年可参观三、四号宿舍。",
@@ -205,8 +215,17 @@ public partial class Walk
             Text(x,y+283+j*49,268,45,keys[j],18,Vermilion);
             Text(x+255,y+283+j*49,470,45,vals[j],18,Ink);
         }
-        if(Button(x,y+562,214,57,muted?T("打开声音","音をオン","Enable sound"):T("关闭声音","音をオフ","Mute sound")))Sound();
-        if(Button(x+474,y+562,242,57,T("返回","戻る","Back"),true))Close();
+        Text(x,y+542,730,33,T("广播词为虚构，普通话合成语音，附三语字幕。","放送は創作です。中国語の合成音声に三言語の字幕が付きます。","Original notices in a synthetic Mandarin voice, with captions in three languages."),17,Ink);
+        var source=book.sources[book.broadcastSource[0]-'A'];
+        Text(x,y+575,720,36,T("时代参考","時代背景","Period comparison")+"    /    [O]   "+source.title[lang]+"   ↗",17,Vermilion);
+        if(Hit(x,y+575,720,36))Application.OpenURL(source.url);
+        if(previous!=ScreenMode.Title) {
+            if(Button(x+228,y+632,232,57,T("下一条广播   R","次の放送   R","Next broadcast   R"),false,17)) {
+                page=ScreenMode.Walk;hidden=false;audioGuide.Request();
+            }
+        }else Text(x+228,y+632,232,57,T("校园广播   R","学内放送   R","Campus radio   R"),17,Muted,false,Mid);
+        if(Button(x,y+632,214,57,muted?T("打开声音","音をオン","Enable sound"):T("关闭声音","音をオフ","Mute sound")))Sound();
+        if(Button(x+474,y+632,242,57,T("返回","戻る","Back"),true))Close();
     }
     void Finale() {
         Box(0,0,width,height,Alpha(Ink,.74f));

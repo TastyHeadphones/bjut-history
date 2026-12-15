@@ -2,7 +2,7 @@
 
 [Play](https://tastyheadphones.github.io/bjut-history/) · [Gallery and controls](../README.md) · [中文](zh-Hans.md) · [日本語](ja.md)
 
-The model asks what a student could have seen when classes began in 1960. It treats photographic detail, retrospective testimony and later plans as separate kinds of evidence. Each letter below matches a clickable reference in the [trilingual notebook](../Assets/Resources/Archive.json). All source titles in the interface are short descriptive labels. The original publications are in Chinese.
+The model asks what a student could have seen when classes began in 1960. It treats photographic detail, retrospective testimony and later plans as separate kinds of evidence. The [trilingual archive](../Assets/Resources/Archive.json) supplies the clickable references in the notebook and the radio comparison in the help screen. All source titles in the interface are short descriptive labels. The original publications are in Chinese.
 
 ## Establishing the footprint
 
@@ -35,6 +35,27 @@ The model asks what a student could have seen when classes began in 1960. It tre
 * **Finishes and lettering.** The photographs used for the early interiors are monochrome. The green wall paint, two-tone tiles, chalk smudges, wood grain, lamp styles, curtains and plants are artistic choices. The notices, room signs, blackboard exercises and calendars were created for the game. October sets the scene without identifying a particular class day.
 * **Dream sequences.** Each clock reads 4:10 while the light changes around it. A sheaf of exercises hangs in the stairwell and pages float in the dormitory corridors and hall. The cranes, lamp hum, distant notes, school bell, accelerated dusk, oversized sun and empty campus are fiction. The light shafts approximate the window bays for atmosphere. They do not model a surveyed solar position.
 
+## Campus radio
+
+[Listen to the walk from the bridge to Dorm 1](Pingleyuan.mp3)
+
+We could not verify a 1960 BJUT broadcast recording, timetable, script or loudspeaker plan. [Ding Wenkui][O] worked at Tsinghua’s campus radio station in Beijing and describes preparing programmes and working with announcers before leaving the station in October 1963. His recollection gives a comparison from another campus. The pole at the crossroads, the direction of the speakers, the tone sequence and all six messages were devised for this game.
+
+| No. | 中文 · Spoken script | 日本語 | English |
+|---|---|---|---|
+| 01 | 同学们，请注意。现在是下午四点十分。 | 皆さんにお知らせします。ただいま午後四時十分です。 | Attention, students. The time is ten past four. |
+| 02 | 上制图课的同学，请带好图板和丁字尺。 | 製図の授業には、製図板と丁字定規を持参してください。 | For drafting class, please bring your drawing boards and T-squares. |
+| 03 | 在北边的小桥上拾到一本练习本，请失主前来认领。 | 北の橋にノートの落とし物がありました。心当たりのある方は取りに来てください。 | A notebook was found on the north bridge. Would the owner please collect it? |
+| 04 | 请各班派两名同学，到食堂门口搬白菜。 | 各クラスから二名ずつ、白菜を運びに食堂の前に来てください。 | Two students from each class, please come to the dining hall to help carry cabbages. |
+| 05 | 同学们，晚自习结束以后，请关好教室的门窗。 | 夜の自習が終わったら、教室の窓と扉をしっかり閉めてください。 | After evening study, please close the classroom windows and doors. |
+| 06 | 今天的广播到这里就结束了。同学们，再见。 | 本日の放送を終わります。皆さん、さようなら。 | That concludes today’s broadcast. Goodbye, everyone. |
+
+* **02 and 05** draw on [Qiu Yinfu’s recollections of drafting and evening study][D]. The instructions to bring materials and close windows are fictional.
+* **03 and 04** draw on [Xia Hongwen’s account of the bridge and carrying cabbages for winter][C]. The lost book, student assignments and timing are invented. Xia gives no year for that work.
+* **01 and 06** frame the walk. After the last bell the announcer gives the same time again. The time check and sign-off have no documented historical schedule.
+
+The voice is [synthesized locally](../README.md#working-with-the-sounds) from the Mandarin column. The radio starts with a contact click, three tones and hiss. Its direct sound comes from the modelled horns. A delayed, darker version becomes more prominent indoors. The two distant bell patterns, the eight-note finale, the flute, the ticking mechanism, the room sounds and the five sets of footsteps are original sound design. The recorded preview follows actual play, with a map jump into Dorm 1 and brief fades at the ends.
+
 ## Source register
 
 | ID | Original or descriptive title | Use and limitations |
@@ -53,6 +74,7 @@ The model asks what a student could have seen when classes began in 1960. It tre
 | L | [苏建华 · 一段渊源成就三十年无悔追求][L] | Founding academic affairs staff member. First-semester teaching, chemistry supplies and shared desks. See the passage beginning with the preparations for classes. |
 | M | [谢莉华 · 宁波一家三代走出5个大学生，入学装备发生大变化][M] | Interview published in 2017. Xie describes her 1962 move to Tsinghua. A comparison for personal belongings only. |
 | N | [祖孙三代北工大人！来听他们的故事][N] | BJUT interview. Yao Jin entered in 1961 and recalls the scarcity of trees. A comparison for the landscape a year after opening. |
+| O | [丁文魁 · 毕业50周年忆清华生活（九）][O] | A student editor remembers radio work at Tsinghua. Period comparison for sound design only. |
 
 ## Verification
 
@@ -64,7 +86,9 @@ To check a new release, run `python3 Tools/release.py` from the repository root 
 4. Visit 1961. Check that the extra two stops are visible, that the tally stays at eight, and that the 1960 view removes the eastern pair. Reload, confirm that the collection remains, then test rereading and the two-step reset.
 5. Check that note 02 links to M and note 07 links to L. Walk west from the drafting room past the stairwell and reading room. Confirm six shared tables under three pendant lamps. Toggle sound with B inside and outside.
 6. Visit 04 in both years. Confirm the player can approach the cart, well and crane without getting stuck at the end of the dormitory. At 09, check the link to Yao Jin’s account [N][N]. Return to the bridge at dusk, turn along the bank and check the reflections of the windows and sky.
-7. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
+7. Start with sound on. Listen for the first announcement, then cross the bridge and stop on the gravel. Check for a change in footsteps and silence from the shoes when stationary. Open the map during speech and close it to resume. In Dorm 1, compare the filtered announcement with the sound outside. Visit the hall and teaching block for bowls and chalk.
+8. Try R and the *Next broadcast* button in help. Step through all six lines. Switch languages during speech and check the captions above. Mute with B, reload, check the saved setting and turn sound back on. Confirm that a new notice waits for the final bell to finish.
+9. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
 
 [A]: https://www.bjut.edu.cn/xxgk/lsyg.htm
 [B]: https://news.sina.cn/gn/2020-08-24/detail-iivhuipp0390723.d.html?vt=4
@@ -80,3 +104,4 @@ To check a new release, run `python3 Tools/release.py` from the repository root 
 [L]: https://news.sina.cn/gn/2020-10-04/detail-iivhuipp7887317.d.html?wm=3049_0015
 [M]: https://edu.sina.com.cn/gaokao/2017-08-31/doc-ifykkfat3193766.shtml
 [N]: https://www.bjut.edu.cn/info/1350/6037.htm
+[O]: https://www.tsinghua.org.cn/info/1954/15946.htm

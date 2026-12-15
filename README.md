@@ -1,6 +1,6 @@
 # 平乐园 1960　·　Pingleyuan
 
-[**Play in your browser**](https://tastyheadphones.github.io/bjut-history/) · [中文](Documentation/zh-Hans.md) · [日本語](Documentation/ja.md) · [Sources and reconstruction notes](Documentation/History.md) · [Deployment](https://github.com/TastyHeadphones/bjut-history/actions/workflows/pages.yml)
+[**Play in your browser**](https://tastyheadphones.github.io/bjut-history/) · [Listen to a 35-second walk](Documentation/Pingleyuan.mp3) · [中文](Documentation/zh-Hans.md) · [日本語](Documentation/ja.md) · [Sources and reconstruction notes](Documentation/History.md) · [Deployment](https://github.com/TastyHeadphones/bjut-history/actions/workflows/pages.yml)
 
 ![The sun sets behind the glowing dormitory windows and the wires over the crossroads](Documentation/Views/east.jpg)
 
@@ -55,6 +55,33 @@ Back at **02 · A table for eight**, look along the edge of the window. [Fu Lian
 
 The stopped clocks, drifting paper, oversized sun, stage painting and music are Chinese dreamcore touches. The [reconstruction notes](Documentation/History.md#what-the-rooms-mean) distinguish archival evidence from the choices made for the game.
 
+## The voice at the crossroads
+
+> 同学们，请注意。现在是下午四点十分。
+>
+> Attention, students. The time is ten past four.
+
+Stay on the bridge for a few seconds. A switch clicks, three notes drift over the canal and a voice gives the time. After the last bell, keep walking. The sky has changed, but the announcer still says four ten.
+
+[Listen in stereo · 35 seconds · MP3](Documentation/Pingleyuan.mp3) · [Read all six notices](Documentation/History.md#campus-radio)
+
+| In the recording | What to listen for |
+|---|---|
+| 0:00 · Canal bridge | Water at the bank, sparrows, the Mandarin time check and the change from hollow planks to loose gravel |
+| 0:12 · Out on the road | Two distant strikes from the teaching yard |
+| 0:16 · Dorm 1 | A map jump into the dorm, a ticking clock, loose paper and shoes on tile |
+| 0:24 · In the corridor | A call for drafting students, now muffled through the walls, then a few notes of flute |
+
+This is a capture of the WebGL player with short fades at the ends. In the game, turn towards the horns at the crossroads, take the stairs to hear the longer echo, or stand in the empty dining hall and listen for bowls. Sparrows give way to crickets as you collect cranes.
+
+![A lost notebook announced on campus radio, with English captions](Documentation/Views/radio-en.jpg)
+
+We wrote six original notices and synthesized them in Mandarin. [Ding Wenkui’s account of Tsinghua campus radio][O] gives a Beijing comparison for the period. The announcements draw on [BJUT memories of drafting classes and evening study][D] and [Xia Hongwen’s account of winter provisions][C]. The timing, words and equipment are imagined. See the [sources and sound notes](Documentation/History.md#campus-radio).
+
+| On the bridge · 中文 | In the dorm · 日本語 |
+|---|---|
+| ![The four-ten announcement in Chinese](Documentation/Views/radio-zh.jpg) | ![A reminder about drawing equipment with Japanese captions](Documentation/Views/radio-ja.jpg) |
+
 ## How to play
 
 Choose 中文, 日本語 or English on the title screen. Begin on the bridge. Walk up to a folded crane and press **E** or use **Take**. Close its page to reveal the next bearing. Collect in any order. After the eighth page, hear the bell, keep walking or enter the 1961 supplement. The two extra pages are optional.
@@ -66,19 +93,21 @@ Choose 中文, 日本語 or English on the title screen. Begin on the bridge. Wa
 | E · Enter · Space | Collect, read or confirm |
 | M | Open or close the map and notebook |
 | ↑ / ↓ on map · E | Select a stop · travel there |
+| R | Play the next campus broadcast while walking |
 | L · B · H | Change language · toggle sound · hide or restore the display |
 | G · Esc | Help · back to the previous screen or title |
 | F in browser | Full screen |
 
 On touch screens, use landscape orientation. Drag on the left to move and on the right to look. Tap the visible controls to collect, read and travel. A desktop browser with WebGL 2 is recommended. Set your preferred language in the interface. In-world writing stays in Chinese.
 
+* **Listening** — Sound starts when you enter campus. Notices play automatically during the walk. Press **R**, tap *Next broadcast* in the caption, or use **? → Next broadcast** to advance. Opening the map, help or a note pauses the announcement. **L** changes the captions while speech stays in Mandarin. **B** mutes sound and keeps captions available. **H** hides all interface text, including captions.
 * **Getting upstairs** — In the long buildings, the stairs are just east of the central doors. Start at the south end of each flight. Walk around the landing to climb again. In the dining hall, use the stairs along the east wall.
 * **Revisiting a page** — Select a collected number on the map and choose *Reread*. Source titles open the original Chinese publications. Choose *Go here* to return to the location.
 * **Saving** — The collection, language and sound choice persist in this browser’s local storage. *Continue* takes you to the next missing crane, or the yard after completion. *Reset collection* requires a second click. Clearing site data removes progress.
 
 ## A walk in pictures
 
-All 45 screenshots on this page come from the game. We captured the ten interface views in Chrome running the WebGL build. The other views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing the two years.
+All 48 screenshots on this page come from the game. We captured the thirteen interface views in Chrome running the WebGL build. The other views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing the two years.
 
 ### From the fields into school
 
@@ -162,7 +191,7 @@ Serve the directory over HTTP. A file URL prevents normal fetching of the WebAss
 
 ## Build and publish
 
-1. Install Unity **6000.7.0f1** with Web Build Support. Open this folder, let the Package Manager resolve the lockfile and open [Pingleyuan.unity](Assets/Scenes/Pingleyuan.unity). Enter Play Mode. The scene contains the bootstrap. Meshes, colliders, the interface and audio are created at runtime.
+1. Install Unity **6000.7.0f1** with Web Build Support. Open this folder, let the Package Manager resolve the lockfile and open [Pingleyuan.unity](Assets/Scenes/Pingleyuan.unity). Enter Play Mode. The scene contains the bootstrap. At runtime the game creates meshes, colliders and the interface, then loads the sound bank and generates the crane melody.
 2. Choose Web as the active build target. Use **Pingleyuan → Publish Web** or run the following with the Editor closed. Set `UNITY` to the Unity Editor executable. The export uses gzip and Unity’s decompression fallback for static hosting.
 3. Test the new export locally. Record the fingerprints only after a successful build. Commit the changed Unity files, `Web/` and `Documentation/release.json` together.
 
@@ -172,13 +201,13 @@ python3 Tools/release.py --record
 python3 Tools/release.py
 ```
 
-[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It verifies the archive, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It checks the ten notes, six caption sets, 43 sound assets, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ### Development
 
 | Path | Responsibility |
 |---|---|
-| [Archive.json](Assets/Resources/Archive.json) | Chinese, Japanese and English text in that order, sources, crane coordinates and map arrivals |
+| [Archive.json](Assets/Resources/Archive.json) | Chinese, Japanese and English notes and radio captions in that order, sources, crane coordinates and map arrivals |
 | [Walk.cs](Assets/Scripts/Walk.cs) · [Print.cs](Assets/Scripts/Print.cs) · [Atlas.cs](Assets/Scripts/Atlas.cs) | Movement, interaction, saves, field notes and map |
 | [Campus.cs](Assets/Scripts/Campus.cs) · [Model.cs](Assets/Scripts/Model.cs) | Scene assembly, shared meshes, colliders and room visibility |
 | [Buildings.cs](Assets/Scripts/Buildings.cs) · [Fixtures.cs](Assets/Scripts/Fixtures.cs) | Architectural bays, stairs, rooms and furniture |
@@ -187,14 +216,28 @@ python3 Tools/release.py
 | [Garden.cs](Assets/Scripts/Garden.cs) · [Yard.cs](Assets/Scripts/Yard.cs) · [Roadside.cs](Assets/Scripts/Roadside.cs) | Fields, canal, trees, gravel, reeds and bicycles |
 | [Updraft.cs](Assets/Scripts/Updraft.cs) · [Breeze.cginc](Assets/Resources/Film/Breeze.cginc) · [Fields.cginc](Assets/Resources/Film/Fields.cginc) | Kites, wind movement, outdoor surfaces and canal reflections |
 | [Rooms.cginc](Assets/Resources/Film/Rooms.cginc) | Window patterns, light shafts, floor reflections and lamp pools |
-| [Lightbox.cs](Assets/Scripts/Lightbox.cs) · [Film](Assets/Resources/Film) · [Soundscape.cs](Assets/Scripts/Soundscape.cs) | Atmosphere, shaders and synthesized sounds |
+| [Lightbox.cs](Assets/Scripts/Lightbox.cs) · [Film](Assets/Resources/Film) | Atmosphere and lighting shaders |
+| [Soundscape.cs](Assets/Scripts/Soundscape.cs) · [Sound](Assets/Resources/Sound) · [sound.py](Tools/sound.py) | Spatial sound, radio cues, five footstep surfaces, crane melody and audio generation |
 | [Publish.cs](Assets/Editor/Publish.cs) · [Web template](Assets/WebGLTemplates/Autumn/index.html) | Unity Web export and responsive player |
 
 The scene was created, compiled, traversed and exported using the Unity MCP server provided by Unity CLI with `com.unity.pipeline` 1.1.0. To connect a compatible client, open the project and start `unity mcp --project-path "$PWD"` over stdio. The scene is playable without the server. For a pre-release pass, follow the [verification checklist](Documentation/History.md#verification).
 
 If you add text, regenerate the static font subsets with `uv run --with fonttools --with brotli Tools/fonts.py`, then rebuild. The helper downloads the upstream font files to temporary storage. No network connection is needed for the in-game assets after the player loads. Opening a citation visits an external website.
 
+### Working with the sounds
+
+The [sound bank](Assets/Resources/Sound) ships with the project. No speech service or model download is needed to build or play. The [archive](Assets/Resources/Archive.json) holds the Mandarin script and Japanese and English captions for each broadcast. Each clip has a directional horn track and a filtered stereo return. The game mixes them according to position and whether the player is inside. Crane notes and the final melody are synthesized in Unity.
+
+To regenerate the environmental sounds and footsteps, run the first command below. To regenerate speech as well, download and extract the full [kokoro-multi-lang-v1_1 model](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/kokoro.html) outside the project, set `MODEL` to its directory and run the second command instead. Regenerate the fonts if you changed captions, then rebuild and verify the player.
+
+```sh
+uv run --python 3.12 --with numpy --with scipy --with soundfile Tools/sound.py
+uv run --python 3.12 --with numpy --with scipy --with soundfile --with sherpa-onnx Tools/sound.py --model "$MODEL"
+```
+
 ## Credits
+
+The Mandarin announcements use [Kokoro 82M v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) through [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/kokoro.html), speaker 50 at 0.97 speed. All other sounds, music and effects were composed and synthesized for the game.
 
 Independent historical interpretation. Original project code is covered by the [MIT license](LICENSE). The four modified Noto subsets retain their SIL Open Font Licenses. See [Sans SC](Documentation/NotoSansSC-LICENSE.txt), [Sans JP](Documentation/NotoSansJP-LICENSE.txt), [Serif SC](Documentation/NotoSerifSC-LICENSE.txt) and [Serif JP](Documentation/NotoSerifJP-LICENSE.txt). The Unity player runtime and packages retain their respective terms. Historical photographs informed the modelling and remain with their publishers. The [source register](Documentation/History.md) explains each visual inference and credits the original materials.
 
@@ -212,3 +255,4 @@ Independent historical interpretation. Original project code is covered by the [
 [L]: https://news.sina.cn/gn/2020-10-04/detail-iivhuipp7887317.d.html?wm=3049_0015
 [M]: https://edu.sina.com.cn/gaokao/2017-08-31/doc-ifykkfat3193766.shtml
 [N]: https://www.bjut.edu.cn/info/1350/6037.htm
+[O]: https://www.tsinghua.org.cn/info/1954/15946.htm

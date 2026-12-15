@@ -10,14 +10,29 @@ manifest = root / "Documentation" / "release.json"
 data = json.loads((root / "Assets/Resources/Archive.json").read_text(encoding="utf-8"))
 sources = {item["id"]: item for item in data["sources"]}
 assert len(data["entries"]) == 10
-assert list(sources) == list("ABCDEFGHIJKLMN")
+assert list(sources) == list("ABCDEFGHIJKLMNO")
 for item in sources.values():
     assert item["url"].startswith("https://") and len(item["title"]) == 3
 for record in data["entries"]:
     for key in ("name", "text", "place", "note"):
         assert len(record[key]) == 3 and all(record[key]), record
     assert 1 <= len(record["refs"]) <= 3 and set(record["refs"]) <= sources.keys()
-assert set("".join(item["refs"] for item in data["entries"])) == set(sources)
+assert set("".join(item["refs"] for item in data["entries"]) + data["broadcastSource"]) == set(sources)
+assert data["broadcastSource"] == "O"
+clips = {"Poplars", "Canal", "Lamps", "Crickets", "FourTen", "Sparrows", "Paper", "Bowls",
+         "Slate", "Yard", "Recess"}
+for surface in ("Plank", "Grass", "Gravel", "Tile", "Stair"):
+    clips.update(surface+str(n) for n in range(4))
+assert len({b["clip"] for b in data["broadcasts"]}) == len(data["broadcasts"]) == 6
+for notice in data["broadcasts"]:
+    assert len(notice["caption"]) == 3 and all(notice["caption"])
+    clips.update(notice["clip"]+layer for layer in ("Horn", "Return"))
+sounds = root / "Assets/Resources/Sound"
+assert {p.stem for p in sounds.glob("*.ogg")} == clips
+for name in clips:
+    path = sounds / (name+".ogg")
+    assert path.read_bytes()[:4] == b"OggS" and path.stat().st_size > 4000, name
+    assert path.with_suffix(".ogg.meta").is_file(), name
 assert "Assets/Scenes/Pingleyuan.unity" in (root / "ProjectSettings/EditorBuildSettings.asset").read_text()
 index = (root / "Web/index.html").read_text(encoding="utf-8")
 assert "{{{" not in index
@@ -47,4 +62,4 @@ else:
         if now[part] != value:
             sys.exit(f"{part} changed. Rebuild the player, then run Tools/release.py --record")
     assert now == json.loads(manifest.read_text())
-print(f"Checked WebGL files, project fingerprints, 10 trilingual notes and {len(sources)} references.")
+print(f"Checked WebGL files, project fingerprints, 10 trilingual notes, 6 broadcasts, {len(clips)} sounds and {len(sources)} references.")

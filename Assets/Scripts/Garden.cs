@@ -110,6 +110,23 @@ public static class Garden
             }
         }
     }
+    // The gravel mesh and the sounds underfoot share the same path plan.
+    static readonly (float x,float z,float w,float d)[] roads={
+        (3.3f,64,8,273),(-3,5,236,8),(-46,-14,6,39),
+        (-47,44.4f,104,6),(-48,44.4f,4.6f,26),(-48,15,5,12),
+        (-48,76,5,12), (-45,77,96,4),
+        (27,13,7,15),(28,74,5,24), (8,40,7,5),
+        (-4.5f,-1,4,13),(-99,38,4,72),
+        (-6,27,16,4),(-6,62,16,4),(-6,-40,16,4),
+        (50,37,5,63),(27,65,48,5),(55,27,10,4),(55,62,10,4),
+        (-48,-57,5,18), (-10,-64,105,5),
+    };
+    public static bool OnGravel(Vector3 p) {
+        if(Abs(p.x+48)<=12.5f && Abs(p.z+25)<=6.5f)return true;
+        foreach(var r in roads)
+            if(Abs(p.x-r.x)<=r.w*.5f && Abs(p.z-r.z)<=r.d*.5f)return true;
+        return false;
+    }
     public static void Grow(Model site) {
         var m=site.Child("Pan Dao Miao fields",Vector3.zero);
         m.Box(0,-.25f,-108,580,.5f,390,0x9b9e50,Dirt);
@@ -132,14 +149,7 @@ public static class Garden
                 }
             }
         }
-        Road(3.3f,64,8,273);Road(-3,5,236,8);Road(-46,-14,6,39);
-        Road(-47,44.4f,104,6);Road(-48,44.4f,4.6f,26);Road(-48,15,5,12);
-        Road(-48,76,5,12); Road(-45,77,96,4);
-        Road(27,13,7,15);Road(28,74,5,24); Road(8,40,7,5);
-        Road(-4.5f,-1,4,13);Road(-99,38,4,72);
-        Road(-6,27,16,4);Road(-6,62,16,4);Road(-6,-40,16,4);
-        Road(50,37,5,63);Road(27,65,48,5);Road(55,27,10,4);Road(55,62,10,4);
-        Road(-48,-57,5,18); Road(-10,-64,105,5);
+        foreach(var r in roads)Road(r.x,r.z,r.w,r.d);
         m.Box(-48,.012f,-25,25,.017f,13,0xc6ae88,Gravel);
         // Irrigation channel and the gravel approach.
         for(int j=0;j<28;j++)m.Box(3.3f,.02f,87+j*.408f,7.75f,.124f,.396f,Pick(0x90704d,0xa37c52),Wood);
