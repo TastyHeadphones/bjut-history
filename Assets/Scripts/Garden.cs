@@ -4,33 +4,71 @@ using static Model;
 
 public static class Garden
 {
+    public const float Waterline=-.6675f, CanalZ=92.5f;
+    public const int WaterLayer=4;
     const int Bark=0x5f4134, Stone=0xc6ac8c, Rust=0x873427, Sun=0xffd984;
+    // A young pole trunk with a leader and uneven forks. The heaviest leaf
+    // clusters sit at the ends, leaving light and air between the boughs.
     static void Tree(Model m,float x,float z,float h,bool distant=false) {
-        var p=V(x,0,z);var up=Vector3.up;
-        var lean=V(R(-.37f,.37f),0,R(-.32f,.32f));
-        Vector3 Core(float t)=>p+h*t*up+lean*t;
-        m.Tube(p,Core(.92f),h*.013f,.016f,Bark,Wood,6,false);
-        if(!distant) {
-            m.Barrier(x,1,z,.28f,2,.28f);
-            m.Tube(p,Core(.137f),h*.019f,h*.0165f,0xe7d9ba,0,7);
+        var p=V(x,0,z);
+        var up=Vector3.up;
+        int palette=Random.Range(0,5);
+        bool slender=palette==2||h>10;
+        int[] light={0xf1a835,0xecc542,0xcdc54f,0xff7432,0xcc9037};
+        int[] dark={0xb44523,0x9d681c,0x4b7540,0x912f1b,0x79421e};
+        if(distant) {
+            m.Tube(p,p+up*h,.21f,.031f,Bark,Wood,5,false);
+            for(int i=0;i<12;i++) {
+                var a=V(Sin(i*2.4f),0,Cos(i*2.4f))*h*.156f;
+                var end=p+up*h*R(.53f,.892f);
+                m.Quad(end-a,end-up*h*.29f,end+a,end+up*h*.243f,dark[palette],Leaf,.51f,1);
+            }
+            return;
         }
-        int palette=Random.Range(0,4);
-        int[] light={0xf9b542,0xdcc652,0xd6963b,0xa6bc59};
-        int[] dark={0xb05f20,0x747731,0xaa4827,0x507044};
-        float spread=R(.115f,.216f);
-        for(int j=0;j<(distant?9:20);j++){
-            float t=R(.32f,.955f);
-            var axis=V(Sin(j*2.399f),0,Cos(j*2.399f));
-            var end=Core(t)+h*axis*R(.33f,1)*spread*Sin(PI*t);
-            if(!distant)m.Tube(Core(t-.184f),end,.057f,.014f,Bark,Wood,4,false);
-            float r=h*R(.072f,.142f);
-            for(int i=0;i<(distant?5:26);i++){
-                var c=end+Random.insideUnitSphere*r;
-                float a=R(-PI,PI),sz=r*R(.12f,distant?1.14f:.44f);
-                var u=V(Cos(a),R(-.45f,.45f),Sin(a))*sz;
-                var v=V(-Sin(a),R(.3f,1.52f),Cos(a))*sz;
-                int shade=Random.value<t*.79f?light[palette]:dark[palette];
-                m.Quad(c-u,c-v,c+u,c+v,shade,Leaf,.24f,.99f);
+        float r=Clamp(h*.0137f,.062f,.166f);
+        m.Barrier(x,1,z,2*r,2,2*r);
+        var lean=V(R(-.47f,.47f),0,R(-.42f,.42f));
+        Vector3 Core(float t)=>p+up*t*h+lean*t*t+V(.117f*Sin(t*5),0,.137f*Sin(t*2.9f));
+        m.Shade(x,.018f,z,2.89f,2.13f,.413f);
+        for(int j=0;j<6;j++) {
+            m.Tube(Core(j/6f),Core((j+1)/6f),r*(1-j*.15f),r*(.86f-j*.15f),Bark,Wood,7,false);
+        }
+        m.Tube(p,Core(Min(.242f,1.14f/h)),r*1.23f,r*1.099f,0xe4d8bc,0,8,false);
+        if(h<7.42f) {
+            for(int j=0;j<3;j++){
+                var foot=V(Sin(j*2.094f),0,Cos(j*2.094f));
+                m.Tube(p+foot*.552f,Core(.196f)+foot*r,.038f,.029f,0x936438,Wood,5,false);
+            }
+            m.Tube(Core(.182f),Core(.216f),r*1.57f,r*1.56f,0x75412c,Wood,8,false);
+        }
+        int limbs=slender?14:12;
+        float radius=h*(slender?.141f:.237f);
+        for(int j=0;j<limbs;j++){
+            float t=.393f+j*.537f/limbs+R(-.056f,.056f);
+            float a=j*2.399f+R(-.23f,.23f);
+            var axis=V(Sin(a),0,Cos(a));
+            var turn=V(-axis.z,0,axis.x);
+            float length=radius*Sqrt(Max(.061f,1-Pow((t-.57f)*2.21f,2)))*R(.68f,1.08f);
+            var joint=Core(t-.028f)+axis*length*.55f;
+            var start=Core(t-.168f);
+            m.Tube(start,joint,.041f,.023f,Bark,Wood,5,false);
+            for(int k=-1;k<=1;k+=2) {
+                var tip=joint+axis*length*.523f+turn*k*length*.273f+up*h*R(.047f,.153f);
+                m.Tube(joint,tip,.024f,.009f,0x724832,Wood,4,false);
+                float cap=Min(.944f,h*R(.076f,.139f));
+                int dye=t>.66f||Random.value>.578f?light[palette]:dark[palette];
+                for(int f=0;f<16;f++) {
+                    var c=tip+Vector3.Scale(Random.insideUnitSphere,V(cap,cap*.92f,cap));
+                    float b=R(0,2*PI),sz=R(.27f,.58f)*cap;
+                    var u=V(Cos(b),R(-.48f,.48f),Sin(b))*sz;
+                    var v=V(-Sin(b),R(.46f,1.41f),Cos(b))*sz*.856f;
+                    m.Quad(c-u,c-v,c+u,c+v,f%5==0?light[palette]:dye,Leaf,.46f,1);
+                    // A small pointed spray breaks up the silhouette.
+                    var stem=c+u*.891f;
+                    var l=turn*R(.051f,.121f);
+                    var v2=V(u.z,R(.035f,.18f),-u.x)*.813f;
+                    m.Quad(stem,stem+l+v2*.472f,stem+v2,stem-l+v2*.48f,f%3==0?dye:light[palette],AutumnLeaf,.62f,.98f);
+                }
             }
         }
     }
@@ -38,14 +76,16 @@ public static class Garden
         for(int i=0;i<n;i++){
             float px=x+R(-.5f,.5f)*w,pz=z+R(-.5f,.5f)*d;
             float h=R(.15f,.54f)*(.49f+PerlinNoise(px*.354f,pz*.43f));
-            int c=Pick(0x819347,0xa4a345,0x66833d,0xc6ab55,0x8b9440);
+            int c=Pick(0x858c4a,0xc09542,0x507048,0xd2ae58,0x8f8935);
+            if(PerlinNoise(px*.29f,pz*.21f)<.42f)c=Pick(0x4c7756,0x798847,0x5d7246);
             for(int j=0;j<4;j++) {
                 float a=R(-PI,PI);
                 var p=V(px+R(-.24f,.24f),.006f,pz+R(-.24f,.24f));
                 var u=V(Cos(a),0,Sin(a));
-                m.Triangle(p-u*.042f,p+u*.042f,p+V(.1f,h*R(.6f,1.41f),.078f),c,Grass,.1f);
+                var lean=V(.126f+u.x*.16f,h*R(.63f,1.38f),.092f+u.z*.14f);
+                m.Triangle(p-u*.041f,p+u*.041f,p+lean,c,Grass,.13f);
             }
-            if(i%6==0){
+            if(i%8==0){
                 var v=V(px,h*1.53f,pz);
                 m.Triangle(v,V(px-.019f,0,pz),V(px+.019f,0,pz),0x6d8336);
                 int tint=Pick(0xf3e1bb,0xee8a68,0xffc449,0xe98979);
@@ -76,17 +116,19 @@ public static class Garden
         m.Box(0,-.25f,197,580,.5f,198,0x9b9e50,Dirt);
         m.Barrier(0,-.25f,-28,355,.5f,230);
         m.Barrier(0,-.25f,123,355,.5f,50);
-        m.Box(0,-.71f,92.5f,580,.085f,11,0x5e9290,Water);
+        var canal=site.Child("Irrigation canal",V(0,Waterline,CanalZ));
+        canal.Quad(V(-290,0,-5.5f),V(-290,0,5.5f),V(290,0,5.5f),V(290,0,-5.5f),0x5e9290,Water);
+        canal.Finish(false).layer=WaterLayer;
         m.Box(0,-.55f,86.9f,560,1.06f,.18f,0x786044,Dirt);
         m.Box(0,-.55f,98.1f,560,1.06f,.18f,0x786044,Dirt);
         void Road(float x,float z,float w,float d) {
-            m.Box(x,.007f,z,w,.015f,d,0xd3b38a,Dirt);
+            m.Box(x,.007f,z,w,.015f,d,0xc4a57e,Gravel);
             bool ew=w>d;
             for(float j=-(ew?w:d)/2;j<(ew?w:d)/2;j+=.84f) {
                 foreach(int k in new[]{-1,1}) {
                     float a=(ew?d:w)*k/2;
                     float t=R(.1f,.81f);
-                    m.Box(x+(ew?j:a),.013f,z+(ew?a:j),ew?1:t,.011f,ew?t:1,0xb59c69,Dirt);
+                    m.Box(x+(ew?j:a),.013f,z+(ew?a:j),ew?1:t,.011f,ew?t:1,0xb59c69,Gravel);
                 }
             }
         }
@@ -98,7 +140,7 @@ public static class Garden
         Road(-6,27,16,4);Road(-6,62,16,4);Road(-6,-40,16,4);
         Road(50,37,5,63);Road(27,65,48,5);Road(55,27,10,4);Road(55,62,10,4);
         Road(-48,-57,5,18); Road(-10,-64,105,5);
-        m.Box(-48,.012f,-25,25,.017f,13,0xc6ae88,Dirt);
+        m.Box(-48,.012f,-25,25,.017f,13,0xc6ae88,Gravel);
         // Irrigation channel and the gravel approach.
         for(int j=0;j<28;j++)m.Box(3.3f,.02f,87+j*.408f,7.75f,.124f,.396f,Pick(0x90704d,0xa37c52),Wood);
         m.Barrier(3.3f,-.122f,92.5f,7.75f,.38f,11.26f);
@@ -144,14 +186,14 @@ public static class Garden
             Meadow(g,-48+s*20,14,30,7,900);
             Meadow(g,-48+s*14,-26,6,6,350);
             for(int j=0;j<5;j++) {
-                Tree(g,-48+s*(8+j*5.45f),-3+R(-.85f,.85f),R(4,9));
-                Tree(g,-48+s*(8+j*6.36f),13,R(5,11));
-                Tree(g,-48+s*(9+j*6.35f),38,R(4,8));
-                Tree(g,-48+s*(9+j*6.35f),73,R(5,8));
+                if(j!=2)Tree(g,-48+s*(9+j*5.45f),-3+R(-.85f,.85f),R(4.6f,8));
+                if(j%2==0)Tree(g,-48+s*(8+j*6.36f),13,R(4,8));
+                if(j%2==0)Tree(g,-48+s*(9+j*6.35f),37.157f,R(4,7));
+                if(j%2==1)Tree(g,-48+s*(9+j*6.35f),73,R(4,6));
             }
             for(int j=0;j<3;j++){
-                Tree(g,-48+s*7.6f,-10-j*6,R(5.4f,9));
-                Tree(g,-48+s*28,-9-j*8,R(7,10));
+                if(j!=1)Tree(g,-48+s*8.6f,-10-j*6,R(5.3f,7.49f));
+                Tree(g,-48+s*28,-9-j*8,R(5,8));
             }
             g.Finish();
         }
@@ -161,7 +203,7 @@ public static class Garden
             // Keep the eastern lecture wing clear, including the crowns.
             if(Abs(z-5)>5 && Abs(z-40)>4) Tree(edges,z < -4 && z > -53 ? 14.1f : -2.32f,z,R(7,13));
             Tree(edges,-104,z,R(9,17));
-            Tree(edges,56,z,R(9,12));
+            if(z<15 || z>70)Tree(edges,56,z,R(8,11));
             Tree(edges,-103+j*11,-56,R(7,14));
         }
         Meadow(edges,-2.38f,40,2.5f,75,2400);
@@ -170,6 +212,14 @@ public static class Garden
         Meadow(edges,17,73,13,16,800);
         Meadow(edges,-46,79,83,5,1150);
         edges.Finish();
+        var shore=site.Child("On the banks",Vector3.zero);
+        foreach(int k in new[]{-1,1})for(int j=0;j<6;j++) {
+            Tree(shore,3.3f+k*(13+j*18.24f),j%2==0?84.241f:99.477f,R(5,9.8f));
+        }
+        shore.Finish();
         Yard.Build(site);
+        Roadside.Grow(site);
+        Courts.Build(site);
+        Updraft.Build(site);
     }
 }

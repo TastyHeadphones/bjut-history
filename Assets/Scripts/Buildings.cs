@@ -8,7 +8,7 @@ public static class Buildings
 {
     public const float Storey=3.65f;
     const int Plaster=0xf1e4c8, Green=0x65a29a, Oak=0x885038, Trim=0xf6e7c8, Frame=0x543c34;
-    static void Window(Model m,float x,float z,float width,float height,int stucco,bool door=false,float clear=1.9f) {
+    static void Window(Model m,float x,float z,float width,float height,int stucco,bool door=false,float clear=1.9f,int outside=1) {
         const float sill=.91f;
         float top=height-.57f;
         float gap=door?Min(width-.28f,2.95f):clear;
@@ -25,6 +25,7 @@ public static class Buildings
             m.Box(x,(top+2.45f)*.5f,z,gap,top-2.45f,.21f,Frame,Wood);
             return;
         }
+        Frontage.Reveal(m,x,z,outside,gap,top);
         m.Box(x,sill*.5f,z,gap,sill,.32f,stucco,Brick);
         m.Box(x,sill,z,gap+.24f,.13f,.57f,Trim,Brick);
         int color=Pick(Frame,0x624238,0x5e4940);
@@ -103,6 +104,7 @@ public static class Buildings
         foreach(int k in new[]{-1,1})Section(stair-1.22f,stair+1.22f,z+k*(depth/4+2.5f),depth/2-5);
     }
     static void Roof(Model m,float w,float d,float y) {
+        Frontage.Cornice(m,w,d,y);
         m.Box(0,y,0,w+.91f,.25f,d+.91f,0xb2a797);
         m.Box(0,y+.225f,0,w+1.44f,.19f,d+1.44f,Trim);
         m.Box(0,y+.38f,0,w+.24f,.2f,d+.24f,0x807e73);
@@ -116,13 +118,14 @@ public static class Buildings
         float w=4.7f+n*4.4f;
         m.Box(x,3.14f,z+side*.94f,w+1,.22f,2.64f,Trim);
         m.Box(x,3.29f,z+side*.94f,w+1.18f,.105f,2.8f,0x8e8371);
-        m.Box(x,3.87f,z+side*1.9f,w,.99f,.2f,0x843830,Wood);
+        m.Box(x,4.033f,z+side*1.9f,w,1.17f,.2f,0x843830,Wood);
         foreach(int k in new[]{-1,1}){
-            m.Box(x,3.87f+k*.445f,z+side*2.006f,w-.13f,.032f,.026f,0xf6c780);
+            m.Box(x,4.033f+k*.531f,z+side*2.006f,w-.13f,.032f,.026f,0xf6c780);
             m.Block(x+k*(w/2-.22f),1.55f,z+side*1.62f,.38f,3.1f,.38f,Plaster,Brick);
             m.Box(x+k*(w/2-.22f),.36f,z+side*1.62f,.49f,.72f,.49f,0x8f8274);
         }
-        m.Sign(text,x,3.84f,z+side*2.02f,large?.79f:.64f,0xffedb6,side>0?180:0);
+        Frontage.Gate(m,x,z,side,w,large&&text.Contains("北"));
+        m.Sign(text,x,4.045f,z+side*2.02f,large?.79f:.64f,0xffedb6,side>0?180:0);
     }
     public static void Block(Model site,int index,float x,float z) {
         bool school=index==0;
@@ -140,7 +143,7 @@ public static class Buildings
                 for(int j=-bays;j<=bays;j++){
                     float bx=j*3.5f;
                     Window(m,bx,wall,3.5f,Storey,f==0?0xd5bea1:stone,(j==0&&f==0)||(school&&k>0&&f<4&&Abs(j)==11),
-                        school?(Abs(j)<3?2.69f:2.13f):1.86f);
+                        school?(Abs(j)<3?2.69f:2.13f):1.86f,k);
                     if(school && f>0)m.Box(bx+1.62f,1.8f,wall+k*.19f,.31f,3.65f,.19f,Trim,Brick);
                 }
                 float open=f==0?1.46f:0f;
@@ -161,13 +164,9 @@ public static class Buildings
                         m.Box(half*k,3,zz,.32f,1.27f,depth/5,stone,Brick);
                     }else {
                         m.Block(k*half,1.82f,zz,.32f,Storey,depth/5,stone,Brick);
-                        if(j!=0) {
-                            m.Box(k*(half+.175f),1.86f,zz,.05f,1.83f,1.51f,0x4f6368);
-                            m.Box(k*(half+.21f),1.86f,zz,.06f,1.83f,.068f,Trim);
-                            m.Box(k*(half+.21f),2.35f,zz,.06f,.066f,1.54f,Trim);
-                        }
                     }
                 }
+                Frontage.Gable(m,half,depth,k,f,title,school);
                 if(gallery)Gallery(m,half);
                 int count=school?3:10;
                 float room=school?10.5f:3.5f;
@@ -217,10 +216,24 @@ public static class Buildings
         }
         Roof(shell,half*2,depth,Storey*5);
         foreach(int k in new[]{-1,1}){
+            // The returning wings meet the north wall on floors 1–4.
+            // Stop the plinth before the two doors into the lecture rooms.
+            float length=school&&k>0?2*(half-14):2*half;
+            Frontage.Courses(shell,length,depth*.5f*k,k,Storey,5,school?0xae6747:0x995641);
+            for(int j=-bays;j<=bays+1;j++) {
+                if((j%3==0||j==1||j==-bays||j==bays+1||j==-1||j==2) && !(school&&k==1&&Abs(j-.5f)>9.6f))
+                    Frontage.Bay(shell,(j-.5f)*3.5f,depth*.5f*k,k,Storey*5,school);
+            }
             Entrance(shell,0,depth/2*k,k,school?"北 京 工 业 大 学":title,school);
             for(int j=-2;j<=2;j++) {
                 float xx=j*17.5f+5.17f;
-                shell.Tube(V(xx,.3f,k*(depth/2+.33f)),V(xx,18.7f,k*(depth/2+.33f)),.085f,.085f,0x635850);
+                float edge=k*(depth/2+.417f);
+                shell.Tube(V(xx,.299f,edge),V(xx,18.7f,edge),.08f,.08f,0x67534a,Enamel,8);
+                shell.Tube(V(xx,.299f,edge),V(xx,.197f,edge+.344f*k),.086f,.094f,0x68513d);
+                for(int floor=0;floor<5;floor++) {
+                    var band=V(xx,floor*Storey+.78f,edge);
+                    shell.Tube(band,band+Vector3.up*.082f,.112f,.112f,0x493c31,Enamel);
+                }
             }
         }
         shell.Box(1,19.24f,2,8,1.9f,6,stone,Brick);
@@ -244,7 +257,14 @@ public static class Buildings
             m.Quad(a+up,b+up,b+up*2.87f,a+up*2.87f,0x527072,Glass);
             m.Quad(a+up*2.87f,b+up*2.87f,b+up*Storey,a+up*Storey,Trim,Brick);
             m.Triangle(center+up*Storey,a+up*Storey,b+up*Storey,0xb9b09a);
-            m.Beam(a+up,b+up,.115f,Trim);
+            m.Beam(a+up,b+up,.179f,Trim);
+            var outA=(a-center)*.046f;var outB=(b-center)*.046f;
+            for(int n=0;n<2;n++) {
+                float y=.298f+.454f*n;
+                m.Beam(a+outA+y*up,b+outB+y*up,.046f,0x35534e);
+            }
+            m.Beam(a+outA+up*.044f,a+outA+up*.756f,.055f,0x473931);
+            m.Beam(a+outA+up*.029f,b+outB+up*.029f,.241f,0x956448,Masonry);
             m.Beam(a+up*2.41f,b+up*2.41f,.077f,Frame);
             m.Beam(a,a+up*3.25f,.102f,Frame);
             m.Collision(b,a,a+up*3,b+up*3);
@@ -261,7 +281,7 @@ public static class Buildings
             m.Barrier(0,1.8f,12.25f,14,3.6f,.32f);
             for(int s=-1;s<=1;s+=2){
                 var row=m.Child("Casements",V(7*s,0,0),90);
-                for(int j=-3;j<=3;j++)Window(row,j*3.5f,0,3.5f,Storey,Plaster,false,2.22f);
+                for(int j=-3;j<=3;j++)Window(row,j*3.5f,0,3.5f,Storey,Plaster,false,2.22f,s);
                 row.Barrier(0,1.8f,0,24.5f,3.6f,.32f);
                 row.Finish();
             }
@@ -277,6 +297,11 @@ public static class Buildings
                 Fixtures.Desk(m,j*1.68f,r*1.88f,0,false,true);
             for(int a=-1;a<=1;a++)for(int j=-1;j<=1;j++)Fixtures.Light(m,a*4,3.1f,j*6);
             m.Finish();
+        }
+        for(int s=-1;s<=1;s+=2) {
+            var side=wing.Child("Wing buttresses",V(7*s,0,0),90);
+            for(int j=-3;j<=3;j+=2) Frontage.Bay(side,3.5f*j+1.75f,0,s,Storey*4,true);
+            side.Finish();
         }
         Roof(wing,14,24.5f,Storey*4);
         wing.Finish();
@@ -295,7 +320,14 @@ public static class Buildings
                     float width=3.5f*bays, d=a==0?21:17.5f;
                     var row=m.Child("Windows",a==0?V(0,0,k*d):V(k*d,0,0),a==0?0:90);
                     for(int j=0;j<bays;j++)Window(row,(j+.5f)*3.5f-width/2,0,3.5f,h,0xe7c99d,
-                        f==0&&(j==bays/2||j==bays/2-1),2.53f);
+                        f==0&&(j==bays/2||j==bays/2-1),2.53f,k);
+                    if(f==0) {
+                        Frontage.Courses(row,width,0,k,h,2,0x8e573d);
+                        for(int j=0;j<=bays;j+=2){
+                            float x=j*3.5f-width/2;
+                            if(Abs(x)>2)Frontage.Bay(row,x,0,k,2*h,false);
+                        }
+                    }
                     float gap=f==0?3.17f:0;
                     foreach(int s in new[]{-1,1})row.Barrier(s*(width/2+gap)/2,h/2,0,width/2-gap,h,.31f);
                     row.Finish();

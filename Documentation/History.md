@@ -12,7 +12,17 @@ The model asks what a student could have seen when classes began in 1960. It tre
 | Four buildings or six? | [B][B] explicitly names Dorm 1, Dorm 2, the dining hall and the North Building. [D][D] also counts four. [C][C] dates Dorms 3 and 4 to 1961. [F][F] dates the four dorms collectively to 1960–61. [E][E] and [Su Jianhua’s recollection][L] describe six together. The map adds the two eastern buildings in a second view. This is a chronology choice, with no claim about the day each building opened. |
 | Where was the entrance? | [B][B] describes a fence opening east of Dorm 1. [C][C] also recalls a point west of it, a bicycle shelter, a canal and a bridge. The model uses the eastern opening. The bridge design, card on the post and path widths are conjectural. [K][K] documents the name board at the teaching building. |
 | How was the site arranged? | [J][J] puts the first two dorms north of the U-shaped teaching block, one behind the other. [C][C] locates the old dining hall at the later student centre. [I][I] recalls a crossroads with the dining building to its northeast around 1963. We use these relationships with north at the top. Building lengths, plot boundaries, grades, fields and distances are illustrative. |
-| What happened to other structures? | The temporary convenience shed west of the dorms follows [B][B]. Its partitions are inferred. The water point follows [C][C]. Surrounding agricultural land follows [C][C] and [H][H]. The sports grounds, workshop and water boiler described in a later memory [I][I] are not established as opening-year buildings. [C][C] places the pool and southern laboratory later. Industrial silhouettes follow the backdrop of [E][E], with fictional positions and shapes. |
+| What happened to other structures? | The temporary convenience shed west of the dorms follows [B][B]. Its partitions are inferred. The two water sources follow [C][C] and [B][B]. Surrounding agricultural land follows [C][C] and [H][H]. The sports grounds, workshop and water boiler described in a later memory [I][I] are not established as opening-year buildings. [C][C] places the pool and southern laboratory later. Industrial silhouettes follow the backdrop of [E][E], with fictional positions and shapes. |
+
+## Outside the buildings
+
+**A clear view across the site.** [Cai Shaofu][B] recalls being able to see across the campus. [Yao Jin][N], who entered in 1961, remembers searching for a tree to stand beside for a photograph. A [North Building photograph][D] shows young trees and [the dormitory photograph][E] shows open land. The game keeps the sightlines long. The staked saplings, taller trees, reeds and grasses are an interpretation. Their species, height, colours and positions are conjectural. The densest patches are along the irrigation canal and at the edges of the vegetable plots.
+
+**Two wells.** [Xia Hongwen][C] places a well northeast of the dining hall. [Cai Shaofu][B] remembers interruptions to the temporary electricity supply that also cut off running water. Students fetched water in the vegetable fields to the north. We show both places. The player finds the fourth crane at the dining hall well. The frames, brickwork, winch, buckets and exact location of the field well are imagined.
+
+**Arrivals and work.** [Xia][C] describes the gravel road, bicycle shelter and vegetable plots. He also recalls staff and students moving Chinese cabbages for winter storage, without identifying the year. The cart by the well borrows this detail. [Cai][B] describes incomplete drainage and heating works. The stacked pipes and bricks suggest those works. The designs and positions of the carts, baskets, bicycles, notices, laundry lines and construction supplies are artistic choices. The game brings these memories together in one afternoon.
+
+**Looking up.** The projecting cornices, window surrounds, open fanlights and brick courses build on the proportions visible in [D][D] and [E][E]. [K][K] places the name board at the teaching block. Its lettering, red background, star and the flagpole are our designs. The swallow kites, loose sheets, amber windows, oversized sun, pale second disk and changing sky are part of the dream. In the game, the canal reflects the buildings and light as the player moves.
 
 ## What the rooms mean
 
@@ -42,6 +52,7 @@ The model asks what a student could have seen when classes began in 1960. It tre
 | K | [我爱你，北工大，生日快乐！][K] | University photo retrospective with a caption about the teaching-building name board. |
 | L | [苏建华 · 一段渊源成就三十年无悔追求][L] | Founding academic affairs staff member. First-semester teaching, chemistry supplies and shared desks. See the passage beginning with the preparations for classes. |
 | M | [谢莉华 · 宁波一家三代走出5个大学生，入学装备发生大变化][M] | Interview published in 2017. Xie describes her 1962 move to Tsinghua. A comparison for personal belongings only. |
+| N | [祖孙三代北工大人！来听他们的故事][N] | BJUT interview. Yao Jin entered in 1961 and recalls the scarcity of trees. A comparison for the landscape a year after opening. |
 
 ## Verification
 
@@ -52,7 +63,8 @@ To check a new release, run `python3 Tools/release.py` from the repository root 
 3. Walk through each entrance. Check four stair flights in each five-storey building, one flight in the hall, and both teaching wings. Try entering the library via the southern side of the second dorm corridor.
 4. Visit 1961. Check that the extra two stops are visible, that the tally stays at eight, and that the 1960 view removes the eastern pair. Reload, confirm that the collection remains, then test rereading and the two-step reset.
 5. Check that note 02 links to M and note 07 links to L. Walk west from the drafting room past the stairwell and reading room. Confirm six shared tables under three pendant lamps. Toggle sound with B inside and outside.
-6. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
+6. Visit 04 in both years. Confirm the player can approach the cart, well and crane without getting stuck at the end of the dormitory. At 09, check the link to Yao Jin’s account [N][N]. Return to the bridge at dusk, turn along the bank and check the reflections of the windows and sky.
+7. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
 
 [A]: https://www.bjut.edu.cn/xxgk/lsyg.htm
 [B]: https://news.sina.cn/gn/2020-08-24/detail-iivhuipp0390723.d.html?vt=4
@@ -67,3 +79,4 @@ To check a new release, run `python3 Tools/release.py` from the repository root 
 [K]: https://www.sohu.com/a/259782391_391361
 [L]: https://news.sina.cn/gn/2020-10-04/detail-iivhuipp7887317.d.html?wm=3049_0015
 [M]: https://edu.sina.com.cn/gaokao/2017-08-31/doc-ifykkfat3193766.shtml
+[N]: https://www.bjut.edu.cn/info/1350/6037.htm

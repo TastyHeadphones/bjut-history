@@ -10,7 +10,7 @@ manifest = root / "Documentation" / "release.json"
 data = json.loads((root / "Assets/Resources/Archive.json").read_text(encoding="utf-8"))
 sources = {item["id"]: item for item in data["sources"]}
 assert len(data["entries"]) == 10
-assert list(sources) == list("ABCDEFGHIJKLM")
+assert list(sources) == list("ABCDEFGHIJKLMN")
 for item in sources.values():
     assert item["url"].startswith("https://") and len(item["title"]) == 3
 for record in data["entries"]:

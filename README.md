@@ -2,7 +2,7 @@
 
 [**Play in your browser**](https://tastyheadphones.github.io/bjut-history/) · [中文](Documentation/zh-Hans.md) · [日本語](Documentation/ja.md) · [Sources and reconstruction notes](Documentation/History.md) · [Deployment](https://github.com/TastyHeadphones/bjut-history/actions/workflows/pages.yml)
 
-![Late orange light, drifting dust and the clock at 4:10 in a drafting room](Documentation/Views/after.jpg)
+![The sun sets behind the glowing dormitory windows and the wires over the crossroads](Documentation/Views/east.jpg)
 
 A first-person walk through Beijing University of Technology in its founding autumn. Cross the irrigation canal, find the paper crane above a shared desk, and climb to the classroom at the head of the stairs. Each of eight cranes adds a page to your notebook and a note to the school bell.
 
@@ -16,7 +16,7 @@ The game starts with the **four main buildings** identified at opening by [Cai S
 
 | Walk | What to look for | Evidence |
 |---|---|---|
-| Northern approach | Gravel road, bridge, simple fence opening, bicycle shelter, fields | [B][B] · [C][C] |
+| Northern approach | Gravel road, bridge, fence opening, bicycle shelter, fields and a second well | [B][B] · [C][C] · [N][N] |
 | Dorm 1 | Timber bunks for eight, one table, newspaper in the window joints | [F][F] · [M][M] (period comparison) |
 | Dorm 2 | Curved end gallery and a room of labelled shelves | [E][E] |
 | Dining and assembly hall | Well at the northeast corner, meal counter, upstairs stage | [C][C] · [E][E] · [I][I] |
@@ -25,9 +25,23 @@ The game starts with the **four main buildings** identified at opening by [Cai S
 
 The setting follows the [university newspaper’s account of the borrowed site][H]. A [later map][J] helps orient the remaining buildings. Room arrangements, dimensions, plantings, finishes and most small objects are estimates. The model repeats room types across floors. The remote industrial skyline is scenery. A complete 1960 survey and room inventory could not be established. Each notebook page explains its uncertainties, including two accounts of the first library.
 
+## Along the canal
+
+Before you cross the bridge, turn towards the bicycle shelter. The windows of Dorm 1 break up in the water as the reeds bend. Look up through the wires for a red swallow kite. When the bell rings, return to **01 · Canal bridge** on the map. The same road now runs into violet light.
+
+![The windows of Dorm 1 reflected in the irrigation canal](Documentation/Views/bank.jpg)
+
+[Yao Jin][N], who arrived in 1961, remembers how hard it was to find a tree to pose beside for a photograph. We kept the views between buildings open and put the thickest growth along the water and the field margins. The copper leaves, enormous sun and pale moon belong to the dream.
+
+On your way to **04 · Water before class**, look for the basket on the cart. [Xia Hongwen][C] remembers staff and students moving cabbages for winter storage. He also describes the well by the dining hall. For the other well, walk back across the bridge to the vegetable fields where [Cai Shaofu][B] remembers students fetching water. The [outdoor reconstruction notes](Documentation/History.md#outside-the-buildings) explain how we placed these scenes.
+
+![The last sunlight on the water, with reeds and distant chimneys](Documentation/Views/bank-glow.jpg)
+
 ## Four ten in the afternoon
 
 The light changes with each crane you collect. The clocks stay at 4:10. Step inside and the wind gives way to the hum of the lamps and a tune that echoes down the corridor. Exercise sheets drift above the stairs. By the eighth crane the sun has turned the north windows orange.
+
+![Late orange light, drifting dust and the clock at 4:10 in a drafting room](Documentation/Views/after.jpg)
 
 ![Light through the transoms and loose paper in a dormitory corridor](Documentation/Views/hallway.jpg)
 
@@ -64,19 +78,37 @@ On touch screens, use landscape orientation. Drag on the left to move and on the
 
 ## A walk in pictures
 
-These 33 images come from the game. The interface views are from Chrome running the WebGL build. The other views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing the two years.
+All 45 screenshots on this page come from the game. We captured the ten interface views in Chrome running the WebGL build. The other views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing the two years.
 
 ### From the fields into school
 
-![The North Building in autumn, seen from the in-game approach](Documentation/Views/yard.jpg)
+![A pale moon above the courtyard of the North Building](Documentation/Views/yard.jpg)
 
-| The canal bridge | A school name on a post |
+| The canal bridge | The welcome board and a swallow kite |
 |---|---|
 | ![From the north bank](Documentation/Views/canal.jpg) | ![Entering from the bridge](Documentation/Views/gate.jpg) |
 | The four buildings in 1960 | The curved galleries facing the fields |
 | ![Overhead view of the four-building scene](Documentation/Views/plan.jpg) | ![Dormitories seen from the northwest](Documentation/Views/air.jpg) |
 
+### Last light on the buildings
+
+| The curved gallery | The teaching block entrance |
+|---|---|
+| ![Glazed end of a dormitory under the pale moon](Documentation/Views/gallery.jpg) | ![Brick piers, bicycles and the school name beneath a red star](Documentation/Views/entrance.jpg) |
+| Looking up from the flagpole | The school wall newspaper |
+| ![The flag and branches framing the teaching block](Documentation/Views/swirl.jpg) | ![Notices on the 校园板报 board](Documentation/Views/placard.jpg) |
+
 ![Sunset and illuminated windows on the lane between the teaching wing and Dorm 2](Documentation/Views/wires.jpg)
+
+### At the edge of the fields
+
+| The well north of the canal | Under the bicycle shelter |
+|---|---|
+| ![A well in the vegetable plots looking towards the campus](Documentation/Views/north.jpg) | ![Parked bicycles under a sign reading 存车处](Documentation/Views/parking.jpg) |
+| Building materials | The well by the dining hall |
+| ![Stacked bricks and pipes beside a staked sapling](Documentation/Views/pipe.jpg) | ![Timber hoist, handcart and a basket of cabbages](Documentation/Views/well.jpg) |
+
+![Quilts drying in the lane between dormitories at dusk](Documentation/Views/breeze.jpg)
 
 ### Life between classes
 
@@ -85,20 +117,18 @@ These 33 images come from the game. The interface views are from Chrome running 
 | ![Wooden bunks, a pendant light and checked bedding](Documentation/Views/window.jpg) | ![Reading tables with shelves by the windows](Documentation/Views/reading.jpg) |
 | Paper slips in the Dorm 2 library | Radio instruments beside the drawing boards |
 | ![Shelf tabs, notebooks and a curtain at the end of the stacks](Documentation/Views/books.jpg) | ![Tuning dials, aerials and a chalk-dusted board](Documentation/Views/radios.jpg) |
-| The old well | A meal before dusk |
-| ![Winch and bucket](Documentation/Views/well.jpg) | ![Bowls and chopsticks in the dining hall](Documentation/Views/dining.jpg) |
+| A meal before dusk | The serving windows |
+| ![Bowls and chopsticks in the dining hall](Documentation/Views/dining.jpg) | ![Meal counters in the dining hall](Documentation/Views/line.jpg) |
 | Benches facing the stage | Central stairs |
 | ![Assembly room and microphone](Documentation/Views/stage.jpg) | ![Steps to the upper classrooms](Documentation/Views/steps.jpg) |
 | Drawing boards | East lecture wing |
 | ![T-squares and a chalkboard](Documentation/Views/studio.jpg) | ![Rows of paired seats](Documentation/Views/lecture.jpg) |
 
-![The serving windows at the dining hall](Documentation/Views/line.jpg)
-
 ### The notebook in three languages
 
 | Title in Chinese | The first paper crane |
 |---|---|
-| ![Chinese title and language switcher](Documentation/Views/title-zh.jpg) | ![Bridge and controls](Documentation/Views/start-zh.jpg) |
+| ![Chinese title and language switcher](Documentation/Views/title-zh.jpg) | ![The note counter at the start of the bridge walk](Documentation/Views/start-zh.jpg) |
 | The canal entry in Chinese | The two library accounts in English |
 | ![Chinese note with references](Documentation/Views/note-zh.jpg) | ![An English page about the first library](Documentation/Views/page2.jpg) |
 | Map in Japanese | Dorm life in Japanese |
@@ -115,6 +145,10 @@ These 33 images come from the game. The interface views are from Chrome running 
 | ![1961 from above](Documentation/Views/future-air.jpg) | ![Clinic with beds and a desk](Documentation/Views/clinic-room.jpg) |
 
 ![Dusk between Dorms 3 and 4](Documentation/Views/future-eve.jpg)
+
+Back at the bridge, the eight cranes are safely in the notebook. Press **H** to hide the controls and look along the canal.
+
+![Returning to the bridge after the bell, with all eight cranes collected](Documentation/Views/late.jpg)
 
 ## Run locally
 
@@ -149,7 +183,9 @@ python3 Tools/release.py
 | [Campus.cs](Assets/Scripts/Campus.cs) · [Model.cs](Assets/Scripts/Model.cs) | Scene assembly, shared meshes, colliders and room visibility |
 | [Buildings.cs](Assets/Scripts/Buildings.cs) · [Fixtures.cs](Assets/Scripts/Fixtures.cs) | Architectural bays, stairs, rooms and furniture |
 | [Keepsakes.cs](Assets/Scripts/Keepsakes.cs) | Period props, suspended pages, clocks, banners and stage scenery |
-| [Garden.cs](Assets/Scripts/Garden.cs) · [Yard.cs](Assets/Scripts/Yard.cs) | Fields, canal, trees, utilities and bicycles |
+| [Frontage.cs](Assets/Scripts/Frontage.cs) · [Courts.cs](Assets/Scripts/Courts.cs) | Window surrounds, entrance details, wells, laundry and carts |
+| [Garden.cs](Assets/Scripts/Garden.cs) · [Yard.cs](Assets/Scripts/Yard.cs) · [Roadside.cs](Assets/Scripts/Roadside.cs) | Fields, canal, trees, gravel, reeds and bicycles |
+| [Updraft.cs](Assets/Scripts/Updraft.cs) · [Breeze.cginc](Assets/Resources/Film/Breeze.cginc) · [Fields.cginc](Assets/Resources/Film/Fields.cginc) | Kites, wind movement, outdoor surfaces and canal reflections |
 | [Rooms.cginc](Assets/Resources/Film/Rooms.cginc) | Window patterns, light shafts, floor reflections and lamp pools |
 | [Lightbox.cs](Assets/Scripts/Lightbox.cs) · [Film](Assets/Resources/Film) · [Soundscape.cs](Assets/Scripts/Soundscape.cs) | Atmosphere, shaders and synthesized sounds |
 | [Publish.cs](Assets/Editor/Publish.cs) · [Web template](Assets/WebGLTemplates/Autumn/index.html) | Unity Web export and responsive player |
@@ -175,3 +211,4 @@ Independent historical interpretation. Original project code is covered by the [
 [K]: https://www.sohu.com/a/259782391_391361
 [L]: https://news.sina.cn/gn/2020-10-04/detail-iivhuipp7887317.d.html?wm=3049_0015
 [M]: https://edu.sina.com.cn/gaokao/2017-08-31/doc-ifykkfat3193766.shtml
+[N]: https://www.bjut.edu.cn/info/1350/6037.htm

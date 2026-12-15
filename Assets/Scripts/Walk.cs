@@ -19,6 +19,7 @@ public partial class Walk : MonoBehaviour
     enum ScreenMode { Title, Walk, Map, Leaf, End, Guide }
     ScreenMode page, previous;
     const int Count=8;
+    const float TitlePitch=-14.6f;
     Archive book;
     Camera eye;
     Lightbox film;
@@ -86,7 +87,7 @@ public partial class Walk : MonoBehaviour
         var birds=campus.site.Child("Returning",Vector3.zero);
         for(int j=0;j<30;j++){
             var p=V(R(-21,21),R(-2,3),R(-6,6));
-            for(int k=-1;k<=1;k+=2)birds.Triangle(p,p+V(0,0,.24f),p+V(k*.48f,R(.015f,.37f),.14f),0x30282a);
+            for(int k=-1;k<=1;k+=2)birds.Triangle(p,p+V(0,0,.27f),p+V(k*.61f,R(.03f,.232f),.15f),0x30282a,Pigeon,0);
         }
         flock=birds.Finish(false).transform;
         leaves=new Transform[64];
@@ -103,7 +104,7 @@ public partial class Walk : MonoBehaviour
     }
     void Title() {
         page=ScreenMode.Title;
-        MoveTo(V(-51.2f,.17f,1.7f),156,-10);
+        MoveTo(V(-51.2f,.17f,1.7f),156,TitlePitch);
         eye.fieldOfView=53;
     }
     void MoveTo(Vector3 p,float heading,float tilt) {
@@ -188,7 +189,7 @@ public partial class Walk : MonoBehaviour
         bool confirm=Input.GetKeyDown(KeyCode.E)||Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.Space);
         bool back=Input.GetKeyDown(KeyCode.Escape);
         if(page==ScreenMode.Title){
-            yaw=156+Sin(t*.082f)*2.1f;pitch=-10+Sin(t*.16f)*.45f;Look();
+            yaw=156+Sin(t*.082f)*2.1f;pitch=TitlePitch+Sin(t*.16f)*.45f;Look();
             if(confirm)Begin();
         }else if(back)Close();
         else if(page==ScreenMode.Walk) {
@@ -250,7 +251,7 @@ public partial class Walk : MonoBehaviour
     }
     void Atmosphere(float t) {
         Vector3 p=eye.transform.position;
-        flock.position=V(-49+Sin(t*.071f)*48,24+3*Sin(t*.29f),22+Cos(t*.071f)*76);
+        flock.position=V(-37+Sin(t*.071f)*48,24+3*Sin(t*.29f),22+Cos(t*.071f)*76);
         flock.rotation=Quaternion.Euler(0,90+t*4.068f,0);
         for(int i=0;i<cranes.Length;i++){
             bool show=(i<Count||year)&&!Has(i)&&page!=ScreenMode.Title&&!hidden;

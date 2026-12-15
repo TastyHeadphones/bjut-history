@@ -5,6 +5,13 @@ using static Model;
 public sealed class Lightbox : MonoBehaviour
 {
     Material lens;
+    Camera eye, reflection;
+    RenderTexture canal;
+    Light sun;
+    float lastDusk=-1;
+    Vector3 lastEye;
+    Quaternion lastTurn;
+    float lastFov, lastAspect, reflectedAt;
     public float pulse;
     public Material paint, pane;
     public void Expose()
@@ -26,16 +33,13 @@ public sealed class Lightbox : MonoBehaviour
         paint.SetTexture("_NoiseTex",noise);
         pane.SetTexture("_NoiseTex",noise);
         RenderSettings.skybox.SetTexture("_NoiseTex",noise);
-        var sun=new GameObject("Last afternoon").AddComponent<Light>();
+        sun=new GameObject("Last afternoon").AddComponent<Light>();
         sun.type=LightType.Directional;
         sun.shadows=LightShadows.Soft;
         sun.shadowStrength=.95f;
         sun.shadowBias=.033f;
         sun.shadowNormalBias=.26f;
         sun.shadowNearPlane=.1f;
-        var direction=V(-.76f,.49f,.59f).normalized;
-        sun.transform.rotation=Quaternion.LookRotation(-direction);
-        Shader.SetGlobalVector("_Sol",direction);
         RenderSettings.sun=sun;
         QualitySettings.shadows=ShadowQuality.All;
         QualitySettings.shadowCascades=2;
@@ -44,11 +48,49 @@ public sealed class Lightbox : MonoBehaviour
         QualitySettings.shadowResolution=ShadowResolution.High;
         QualitySettings.pixelLightCount=1;
         QualitySettings.antiAliasing=2;
-        var cam=GetComponent<Camera>();
-        cam.clearFlags=CameraClearFlags.Skybox;
-        cam.nearClipPlane=.065f;
-        cam.farClipPlane=600;
-        cam.allowHDR=false;
+        eye=GetComponent<Camera>();
+        eye.clearFlags=CameraClearFlags.Skybox;
+        eye.nearClipPlane=.065f;
+        eye.farClipPlane=600;
+        eye.allowHDR=false;
+    }
+    // The canal is the lowest surface in the scene. A second, reflected
+    // view can omit its water layer and keep the ordinary near plane.
+    void CanalView(Vector3 p,bool changed) {
+        float range=Mathf.Abs(p.z-Garden.CanalZ);
+        float blend=Mathf.Clamp01((24-range)/7)*Mathf.Clamp01((9-p.y)/5)*(1-indoors);
+        Shader.SetGlobalFloat("_Bank",blend);
+        if(blend<=0)return;
+        if(!reflection) {
+            reflection=new GameObject("Below the bridge").AddComponent<Camera>();
+            reflection.enabled=false;
+            canal=new RenderTexture(576,336,16,RenderTextureFormat.ARGB32);
+            canal.wrapMode=TextureWrapMode.Clamp;
+            reflection.targetTexture=canal;
+            reflection.allowHDR=false;
+            reflection.clearFlags=CameraClearFlags.Skybox;
+            reflection.nearClipPlane=.07f;
+            reflection.farClipPlane=eye.farClipPlane;
+            reflection.cullingMask=eye.cullingMask & ~(1<<Garden.WaterLayer);
+        }
+        if(!changed && (p-lastEye).sqrMagnitude<.0009f && Quaternion.Angle(lastTurn,transform.rotation)<.26f
+            && lastFov==eye.fieldOfView && lastAspect==eye.aspect && Time.time-reflectedAt<.16f)return;
+        lastEye=p;lastTurn=transform.rotation;reflectedAt=Time.time;
+        reflection.fieldOfView=lastFov=eye.fieldOfView;
+        reflection.aspect=lastAspect=eye.aspect;
+        Vector3 Flip(Vector3 d)=>V(d.x,-d.y,d.z);
+        reflection.transform.SetPositionAndRotation(V(p.x,2*Garden.Waterline-p.y,p.z),
+            Quaternion.LookRotation(Flip(transform.forward),-Flip(transform.up)));
+        var projection=reflection.projectionMatrix;
+        Shader.SetGlobalMatrix("_RippleVP",projection*reflection.worldToCameraMatrix);
+        // WebGL disallows binding the active render target as a sampler.
+        paint.SetTexture("_Canal",Texture2D.blackTexture);
+        reflection.Render();
+        paint.SetTexture("_Canal",canal);
+    }
+    void OnDestroy() {
+        if(reflection)Destroy(reflection.gameObject);
+        if(canal) {canal.Release();Destroy(canal);}
     }
     static float Periodic(float x,float y,int frequency) {
         float Noise(float a,float b)=>Mathf.PerlinNoise(a*frequency+51.44f,b*frequency+81.13f);
@@ -59,6 +101,14 @@ public sealed class Lightbox : MonoBehaviour
     public float indoors { get; private set; }
     void OnPreCull() {
         var p=transform.position;
+        float dusk=Shader.GetGlobalFloat("_Dusk");
+        bool changed=dusk!=lastDusk;
+        if(changed) {
+            lastDusk=dusk;
+            var direction=V(-.76f,.536f-.176f*dusk,.53f+.094f*dusk).normalized;
+            sun.transform.rotation=Quaternion.LookRotation(-direction);
+            Shader.SetGlobalVector("_Sol",direction);
+        }
         bool Within(float x,float z,float w,float d,float h) {
             return Mathf.Abs(p.x-x)<w+.9f && Mathf.Abs(p.z-z)<d+.9f && p.y<h;
         }
@@ -78,6 +128,7 @@ public sealed class Lightbox : MonoBehaviour
             Room(bx,bz,40.25f,8,Buildings.Storey,1.86f);
         else indoors=0;
         Shader.SetGlobalFloat("_Inside",indoors);
+        CanalView(p,changed);
     }
     public Campus campus;
     void OnRenderImage(RenderTexture src, RenderTexture dst) {

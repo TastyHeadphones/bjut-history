@@ -10,7 +10,11 @@ Shader "Pingleyuan/Pane" {
   v2f vert(appdata_full v){
     v2f o;o.pos=UnityObjectToClipPos(v.vertex);o.p=mul(unity_ObjectToWorld,v.vertex).xyz;
     o.n=UnityObjectToWorldNormal(v.normal);o.tint=v.color;o.mat=v.texcoord.xy;
-    if(v.texcoord.x>14.5) {
+    if(v.texcoord.x>27.5) {
+      float3 centre=UnityWorldToViewPos(o.p);
+      centre.xy+=(v.color.rg*2-1)*v.texcoord.y;
+      o.pos=mul(UNITY_MATRIX_P,float4(centre,1));
+    } else if(v.texcoord.x>14.5) {
       float phase=dot(o.p,float3(2.4,6.3,.69));
       float t=_Time.y*.42+phase;
       o.p+=float3(.34*sin(t),.32*sin(t*1.49),.26*cos(t*.92));
@@ -24,6 +28,12 @@ Shader "Pingleyuan/Pane" {
   float _Inside, _Dusk;
   sampler2D _NoiseTex;
   fixed4 frag(v2f i):SV_Target {
+    if(i.mat.x>27.5) {
+      float2 uv=i.tint.rg*2-1;
+      float falloff=saturate(1-length(uv));
+      float a=falloff*falloff*falloff*(.13+.86*smoothstep(.315,.89,_Dusk));
+      return half4(1,.603,.165,a);
+    }
     if(i.mat.x>14.5) {
       float2 q=i.tint.rg*2-1;
       float soft=saturate(1-dot(q,q));
@@ -44,10 +54,23 @@ Shader "Pingleyuan/Pane" {
     bool hall=i.p.x>9 && i.p.x<45 && i.p.z>18;
     float along=abs(i.n.x)<.5?i.p.x-(hall?28.75:(i.p.x<4?-48:94)):i.p.z-(hall?41.75:-18.75);
     float2 windowId=floor(float2(along/3.5+.5,i.p.y/(hall?4.64:3.65)));
-    float lit=step(.54,frac(sin(dot(windowId,float2(12.43,7.66)))*33.41));
+    float motif=frac(sin(dot(windowId,float2(12.43,7.66)))*33.41);
+    float lit=step(.51,motif);
+    float2 pane=float2(along-3.5*windowId.x,i.p.y-(hall?4.64:3.65)*windowId.y);
+    float curtain=step(.28,motif)*smoothstep(.037,.148,abs(pane.x+.14)-.19-motif*.55);
+    float pleat=sin(pane.x*27.4+motif*17.1)*.084;
+    float reflected=tex2D(_NoiseTex,r.xz/(.29+abs(r.y))*.247+_Time.y*.00031).b;
+    float sheen=smoothstep(.465,.649,reflected)*smoothstep(-.09,.31,r.y);
+    float3 horizon=lerp(float3(.183,.321,.36),float3(.385,.652,.69),saturate(r.y*1.42));
+    horizon=lerp(horizon,lerp(float3(.952,.787,.531),float3(.99,.505,.368),_Dusk),sheen*.61);
+    c=lerp(c,horizon,.81);
+    c=lerp(c,float3(.648,.611,.493)+pleat,curtain*.69);
+    c*=.848+.22*saturate(3.0-pane.y);
+    alpha=max(alpha,.48+.22*curtain);
     float amber=smoothstep(.36,.91,_Dusk)*lit;
-    c=lerp(c,half3(1,.657,.264),amber);
-    alpha+=amber*.49;
+    float lightfall=saturate(.99-.077*dot(pane-float2(.15,1.034),pane-float2(.15,1.034)));
+    c=lerp(c,half3(1.18,.672,.28)*lightfall+pleat*curtain,amber);
+    alpha=saturate(alpha+amber*.415);
     c=lerp(c,half3(1,.79,.44),flare);
     c=lerp(c,lerp(half3(1,.92,.68),half3(1,.57,.32),_Dusk),_Inside);
     alpha=lerp(alpha+flare*.44,.20+.39*streak,_Inside);
