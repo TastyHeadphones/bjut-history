@@ -1,0 +1,175 @@
+using UnityEngine;
+using static UnityEngine.Mathf;
+using static Model;
+
+public static class Garden
+{
+    const int Bark=0x5f4134, Stone=0xc6ac8c, Rust=0x873427, Sun=0xffd984;
+    static void Tree(Model m,float x,float z,float h,bool distant=false) {
+        var p=V(x,0,z);var up=Vector3.up;
+        var lean=V(R(-.37f,.37f),0,R(-.32f,.32f));
+        Vector3 Core(float t)=>p+h*t*up+lean*t;
+        m.Tube(p,Core(.92f),h*.013f,.016f,Bark,Wood,6,false);
+        if(!distant) {
+            m.Barrier(x,1,z,.28f,2,.28f);
+            m.Tube(p,Core(.137f),h*.019f,h*.0165f,0xe7d9ba,0,7);
+        }
+        int palette=Random.Range(0,4);
+        int[] light={0xf9b542,0xdcc652,0xd6963b,0xa6bc59};
+        int[] dark={0xb05f20,0x747731,0xaa4827,0x507044};
+        float spread=R(.115f,.216f);
+        for(int j=0;j<(distant?9:20);j++){
+            float t=R(.32f,.955f);
+            var axis=V(Sin(j*2.399f),0,Cos(j*2.399f));
+            var end=Core(t)+h*axis*R(.33f,1)*spread*Sin(PI*t);
+            if(!distant)m.Tube(Core(t-.184f),end,.057f,.014f,Bark,Wood,4,false);
+            float r=h*R(.072f,.142f);
+            for(int i=0;i<(distant?5:26);i++){
+                var c=end+Random.insideUnitSphere*r;
+                float a=R(-PI,PI),sz=r*R(.12f,distant?1.14f:.44f);
+                var u=V(Cos(a),R(-.45f,.45f),Sin(a))*sz;
+                var v=V(-Sin(a),R(.3f,1.52f),Cos(a))*sz;
+                int shade=Random.value<t*.79f?light[palette]:dark[palette];
+                m.Quad(c-u,c-v,c+u,c+v,shade,Leaf,.24f,.99f);
+            }
+        }
+    }
+    static void Meadow(Model m,float x,float z,float w,float d,int n) {
+        for(int i=0;i<n;i++){
+            float px=x+R(-.5f,.5f)*w,pz=z+R(-.5f,.5f)*d;
+            float h=R(.15f,.54f)*(.49f+PerlinNoise(px*.354f,pz*.43f));
+            int c=Pick(0x819347,0xa4a345,0x66833d,0xc6ab55,0x8b9440);
+            for(int j=0;j<4;j++) {
+                float a=R(-PI,PI);
+                var p=V(px+R(-.24f,.24f),.006f,pz+R(-.24f,.24f));
+                var u=V(Cos(a),0,Sin(a));
+                m.Triangle(p-u*.042f,p+u*.042f,p+V(.1f,h*R(.6f,1.41f),.078f),c,Grass,.1f);
+            }
+            if(i%6==0){
+                var v=V(px,h*1.53f,pz);
+                m.Triangle(v,V(px-.019f,0,pz),V(px+.019f,0,pz),0x6d8336);
+                int tint=Pick(0xf3e1bb,0xee8a68,0xffc449,0xe98979);
+                for(int j=0;j<5;j++){
+                    float a=1.2566f*j;
+                    var u=V(Sin(a),R(-.1f,.9f),Cos(a))*.067f;
+                    var l=V(-u.z,0,u.x)*.51f;
+                    m.Triangle(v,v+u-l,v+u+l,tint);
+                }
+            }
+        }
+    }
+    static void Field(Model m,float x,float z,float w,float d) {
+        m.Box(x,-.043f,z,w,.095f,d,0x966d40,Dirt);
+        for(float q=-w*.5f+.45f;q<w*.5f;q+=1.16f) {
+            int green=Pick(0x81953c,0x648445,0x9b9f46,0x5b7536);
+            m.Box(x+q,.046f,z,.71f,.126f,d-.4f,green,Dirt);
+            for(float j=-d*.5f+.44f;j<d*.5f;j+=.84f) {
+                var a=V(x+q+R(-.13f,.13f),.1f,z+j);
+                m.Triangle(a+V(-.4f,.38f,-.24f),a+V(.26f,.48f,.23f),a,green,Leaf);
+                m.Triangle(a+V(.33f,.43f,-.26f),a+V(-.36f,.33f,.31f),a,green,Leaf);
+            }
+        }
+    }
+    public static void Grow(Model site) {
+        var m=site.Child("Pan Dao Miao fields",Vector3.zero);
+        m.Box(0,-.25f,-108,580,.5f,390,0x9b9e50,Dirt);
+        m.Box(0,-.25f,197,580,.5f,198,0x9b9e50,Dirt);
+        m.Barrier(0,-.25f,-28,355,.5f,230);
+        m.Barrier(0,-.25f,123,355,.5f,50);
+        m.Box(0,-.71f,92.5f,580,.085f,11,0x5e9290,Water);
+        m.Box(0,-.55f,86.9f,560,1.06f,.18f,0x786044,Dirt);
+        m.Box(0,-.55f,98.1f,560,1.06f,.18f,0x786044,Dirt);
+        void Road(float x,float z,float w,float d) {
+            m.Box(x,.007f,z,w,.015f,d,0xd3b38a,Dirt);
+            bool ew=w>d;
+            for(float j=-(ew?w:d)/2;j<(ew?w:d)/2;j+=.84f) {
+                foreach(int k in new[]{-1,1}) {
+                    float a=(ew?d:w)*k/2;
+                    float t=R(.1f,.81f);
+                    m.Box(x+(ew?j:a),.013f,z+(ew?a:j),ew?1:t,.011f,ew?t:1,0xb59c69,Dirt);
+                }
+            }
+        }
+        Road(3.3f,64,8,273);Road(-3,5,236,8);Road(-46,-14,6,39);
+        Road(-47,44.4f,104,6);Road(-48,44.4f,4.6f,26);Road(-48,15,5,12);
+        Road(-48,76,5,12); Road(-45,77,96,4);
+        Road(27,13,7,15);Road(28,74,5,24); Road(8,40,7,5);
+        Road(-4.5f,-1,4,13);Road(-99,38,4,72);
+        Road(-6,27,16,4);Road(-6,62,16,4);Road(-6,-40,16,4);
+        Road(50,37,5,63);Road(27,65,48,5);Road(55,27,10,4);Road(55,62,10,4);
+        Road(-48,-57,5,18); Road(-10,-64,105,5);
+        m.Box(-48,.012f,-25,25,.017f,13,0xc6ae88,Dirt);
+        // Irrigation channel and the gravel approach.
+        for(int j=0;j<28;j++)m.Box(3.3f,.02f,87+j*.408f,7.75f,.124f,.396f,Pick(0x90704d,0xa37c52),Wood);
+        m.Barrier(3.3f,-.122f,92.5f,7.75f,.38f,11.26f);
+        for(int k=-1;k<=1;k+=2){
+            m.Block(3.3f+k*3.77f,.79f,92.53f,.14f,.14f,12,Bark,Wood);
+            for(int j=0;j<7;j++)m.Box(3.3f+k*3.77f,.32f,86.5f+j*2,.21f,1.53f,.21f,Bark,Wood);
+            for(float i=0;i<145;i+=7) {
+                float x=3+k*(i+7);
+                m.Box(x,.87f,82,.126f,1.74f,.13f,Bark,Wood);
+                for(int j=0;j<6;j++)m.Box(x+k*3.51f,.19f+j*.281f,82,7.02f,.023f,.022f,0x554d41);
+            }
+            m.Barrier(3+k*76,1,82,139,2,.12f);
+            m.Block(3.3f+k*3.8f,1.62f,81.9f,.32f,3.24f,.32f,0x825637,Wood);
+        }
+        m.Box(-.6f,1.66f,81.66f,.65f,2.68f,.107f,0xffedc0,Wood);
+        m.Sign("北\n京\n工\n业\n大\n学",-.6f,1.66f,81.59f,.338f,0x442e28);
+        m.Box(-.6f,1.66f,82.11f,.65f,2.68f,.107f,0xffedc0,Wood);
+        m.Sign("北\n京\n工\n业\n大\n学",-.6f,1.66f,82.19f,.338f,0x442e28,180);
+        m.Barrier(0,1,115,430,2,1);m.Barrier(0,1,-102,430,2,1);
+        m.Barrier(-144,1,0,1,2,260);m.Barrier(146,1,0,1,2,260);
+        m.Finish();
+        var horizon=site.Child("Industry",Vector3.zero);
+        for(int i=0;i<180;i++){
+            float a=R(0,PI*2),d=R(200,275);
+            float x=Cos(a)*d,z=Sin(a)*d,h=R(4,14);
+            horizon.Box(x,h/2,z,22,h,17,0x777677);
+            if(i%7==0) {
+                float high=R(27,72);
+                horizon.Tube(V(x,0,z),V(x,high,z),2.65f,.92f,0x834633,Brick,10);
+                horizon.Tube(V(x,high-6,z),V(x,high-3,z),1.28f,1.25f,0xf3c4a0);
+                horizon.Tube(V(x,high-.82f,z),V(x,high,z),1.31f,1.31f,0x623931);
+            }
+            if(i%3==0)Tree(horizon,x*.77f,z*.77f,R(10,18),true);
+        }
+        horizon.Finish(false);
+        var farms=site.Child("Vegetables",Vector3.zero);
+        Field(farms,-41,-82,99,26);Field(farms,64,-31,81,47);
+        Field(farms,-125,-12,26,108);Field(farms,53,115,84,28); Field(farms,-55,113,87,26);
+        farms.Finish();
+        for(int s=-1;s<=1;s+=2) {
+            var g=site.Child("Courtyard",Vector3.zero);
+            Meadow(g,-48+s*17,-11,27,22,2400);
+            Meadow(g,-48+s*20,14,30,7,900);
+            Meadow(g,-48+s*14,-26,6,6,350);
+            for(int j=0;j<5;j++) {
+                Tree(g,-48+s*(8+j*5.45f),-3+R(-.85f,.85f),R(4,9));
+                Tree(g,-48+s*(8+j*6.36f),13,R(5,11));
+                Tree(g,-48+s*(9+j*6.35f),38,R(4,8));
+                Tree(g,-48+s*(9+j*6.35f),73,R(5,8));
+            }
+            for(int j=0;j<3;j++){
+                Tree(g,-48+s*7.6f,-10-j*6,R(5.4f,9));
+                Tree(g,-48+s*28,-9-j*8,R(7,10));
+            }
+            g.Finish();
+        }
+        var edges=site.Child("Poplars",Vector3.zero);
+        for(int j=0;j<13;j++){
+            float z=-65+j*11.3f;
+            // Keep the eastern lecture wing clear, including the crowns.
+            if(Abs(z-5)>5 && Abs(z-40)>4) Tree(edges,z < -4 && z > -53 ? 14.1f : -2.32f,z,R(7,13));
+            Tree(edges,-104,z,R(9,17));
+            Tree(edges,56,z,R(9,12));
+            Tree(edges,-103+j*11,-56,R(7,14));
+        }
+        Meadow(edges,-2.38f,40,2.5f,75,2400);
+        Meadow(edges,13.5f,-31,3,58,1800);
+        Meadow(edges,32,13,31,6,1400);
+        Meadow(edges,17,73,13,16,800);
+        Meadow(edges,-46,79,83,5,1150);
+        edges.Finish();
+        Yard.Build(site);
+    }
+}

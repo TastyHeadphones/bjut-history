@@ -1,0 +1,274 @@
+using System;
+using UnityEngine;
+using static UnityEngine.Mathf;
+using static Model;
+
+[Serializable] public class Citation { public string id,url;public string[] title; }
+[Serializable] public class Entry {
+    public string[] name,place,text,note;
+    public string refs;
+    public float x,y,z,px,py,pz,yaw,tilt;
+    public Vector3 Position=>V(x,y==0?1.55f:y,z);
+    public Vector3 Arrival=>V(px,py+.12f,pz);
+}
+[Serializable] public class Archive { public Citation[] sources;public Entry[] entries; }
+
+[RequireComponent(typeof(Campus))]
+public partial class Walk : MonoBehaviour
+{
+    enum ScreenMode { Title, Walk, Map, Leaf, End, Guide }
+    ScreenMode page, previous;
+    const int Count=8;
+    Archive book;
+    Camera eye;
+    Lightbox film;
+    Transform walker;
+    CharacterController body;
+    Campus campus;
+    Soundscape audioGuide;
+    Transform[] cranes, leaves;
+    Transform flock;
+    int lang,bits,focus,near=-1,selected;
+    bool muted,year,hidden,justFinished;
+    float yaw,pitch,dy,bob,foot,nextCull,tutorial,flash;
+    Vector3 lastMouse;
+    bool drag;
+    int lookFinger=-1, moveFinger=-1;
+    Vector2 origin,stick;
+    int Total {
+        get {int n=0;for(int i=0;i<Count;i++)if(Has(i))n++;return n;}
+    }
+    bool Has(int i)=>(bits&(1<<i))!=0;
+    bool Done=>Total==Count;
+    int Next {
+        get {for(int i=0;i<(year?10:Count);i++)if(!Has(i))return i;return -1;}
+    }
+    string T(string cn,string jp,string en)=>lang==0?cn:lang==1?jp:en;
+    void Start() {
+        UnityEngine.Random.InitState(196010);
+        Application.targetFrameRate=60;
+        book=JsonUtility.FromJson<Archive>(Resources.Load<TextAsset>("Archive").text);
+        lang=PlayerPrefs.GetInt("locale",Application.systemLanguage==SystemLanguage.Japanese?1:
+            Application.systemLanguage.ToString().StartsWith("Chinese")?0:2);
+        bits=PlayerPrefs.GetInt("pages",0);
+        muted=PlayerPrefs.GetInt("quiet",0)==1;
+        InitPrint();
+        walker=new GameObject("Reader").transform;
+        body=walker.gameObject.AddComponent<CharacterController>();
+        body.radius=.229f;body.height=1.71f;body.center=V(0,.893f,0);
+        body.skinWidth=.027f;body.stepOffset=.267f;body.slopeLimit=45;
+        eye=new GameObject("16 mm").AddComponent<Camera>();
+        eye.tag="MainCamera";
+        eye.transform.SetParent(walker,false);
+        eye.gameObject.AddComponent<AudioListener>();
+        film=eye.gameObject.AddComponent<Lightbox>();
+        film.Expose();
+        campus=GetComponent<Campus>();
+        campus.Build(film);
+        FoldPaper();
+        audioGuide=new Soundscape(eye.gameObject);
+        Title();
+    }
+    void FoldPaper() {
+        cranes=new Transform[book.entries.Length];
+        for(int i=0;i<cranes.Length;i++){
+            var m=campus.site.Child("Fold "+(i+1),book.entries[i].Position);
+            for(int k=-1;k<=1;k+=2) {
+                m.Triangle(V(-.18f,0,0),V(.15f,.022f,0),V(-.08f,.21f,k*.305f),0xffeba9,Lit);
+                m.Triangle(V(-.17f,.02f,0),V(.19f,.04f,0),V(.06f,-.079f,.035f*k),0xed965e,Lit);
+            }
+            m.Triangle(V(-.104f,0,0),V(-.223f,.237f,0),V(-.193f,.017f,0),0xffe5bc,Lit);
+            m.Triangle(V(-.223f,.237f,0),V(-.32f,.119f,0),V(-.205f,.168f,0),0xf78b56,Lit);
+            m.Triangle(V(.045f,.01f,0),V(.34f,.203f,0),V(.194f,.002f,0),0xffc876,Lit);
+            cranes[i]=m.Finish(false).transform;
+        }
+        var birds=campus.site.Child("Returning",Vector3.zero);
+        for(int j=0;j<30;j++){
+            var p=V(R(-21,21),R(-2,3),R(-6,6));
+            for(int k=-1;k<=1;k+=2)birds.Triangle(p,p+V(0,0,.24f),p+V(k*.48f,R(.015f,.37f),.14f),0x30282a);
+        }
+        flock=birds.Finish(false).transform;
+        leaves=new Transform[64];
+        for(int j=0;j<leaves.Length;j++){
+            var m=campus.site.Child("Autumn",Vector3.zero);
+            float w=R(.03f,.12f);
+            m.Quad(V(-w,0,0),V(0,.019f,w*.56f),V(w,.028f,0),V(0,0,-w*.53f),Pick(0xffad52,0xef7042,0xffde8b),Lit);
+            leaves[j]=m.Finish(false).transform;
+        }
+    }
+    void Save() {
+        PlayerPrefs.SetInt("pages",bits);PlayerPrefs.SetInt("locale",lang);
+        PlayerPrefs.SetInt("quiet",muted?1:0);PlayerPrefs.Save();
+    }
+    void Title() {
+        page=ScreenMode.Title;
+        MoveTo(V(-51.2f,.17f,1.7f),156,-10);
+        eye.fieldOfView=53;
+    }
+    void MoveTo(Vector3 p,float heading,float tilt) {
+        body.enabled=false;
+        walker.position=p;yaw=heading;pitch=tilt;
+        dy=0;bob=0;body.enabled=true;drag=false;
+        Look();
+        campus.Cull(eye.transform.position);
+        near=-1;stick=Vector2.zero;lookFinger=moveFinger=-1;
+    }
+    void Look() {
+        walker.rotation=Quaternion.Euler(0,yaw,0);
+        eye.transform.localRotation=Quaternion.Euler(pitch,0,0);
+        eye.transform.localPosition=V(0,1.61f+Sin(bob)*.026f,0);
+    }
+    void Begin() {
+        reset=false;
+        audioGuide.Enable(!muted);
+        year=false;campus.future.SetActive(false);
+        tutorial=Time.time+10;
+        Travel(Next<0?5:Next);
+    }
+    void Travel(int i) {
+        var e=book.entries[i];
+        if(i>=Count)year=true;
+        campus.future.SetActive(year);
+        MoveTo(e.Arrival,e.yaw,e.tilt);
+        eye.fieldOfView=64;
+        page=ScreenMode.Walk;hidden=false;
+        selected=i;
+        flash=.73f;
+        FindNear();
+    }
+    void FindNear() {
+        near=-1;
+        float best=9;
+        for(int i=0;i<(year?10:Count);i++) {
+            var e=book.entries[i];
+            Vector3 d=e.Position-eye.transform.position;
+            if(Abs(d.y)>1.46f)continue;
+            float length=d.magnitude;
+            if(length<best && length<(i==5?8.8f:i==0?6.5f:5.1f) &&
+               (!Physics.Linecast(eye.transform.position,e.Position)||Vector3.Distance(walker.position,e.Arrival)<1.2f)) {
+                near=i;best=length;
+            }
+        }
+    }
+    void Read(int i,bool fromMap=false) {
+        if(i<0||i>=cranes.Length||fromMap&&!Has(i))return;
+        focus=i;
+        previous=page;
+        page=ScreenMode.Leaf;
+        justFinished=!Has(i)&&i<Count&&Total==Count-1;
+        bits|=1<<i;Save();audioGuide.Note(i);
+    }
+    void Close() {
+        drag=false;
+        if(page==ScreenMode.Leaf&&justFinished) {
+            justFinished=false;page=ScreenMode.End;
+            audioGuide.Bell();flash=1;return;
+        }
+        if(page==ScreenMode.Leaf||page==ScreenMode.Guide)page=previous;
+        else if(page==ScreenMode.Walk)Title();
+        else page=ScreenMode.Walk;
+    }
+    void OpenMap() {
+        page=ScreenMode.Map;reset=false;
+        selected=Next>=0?Next:0;
+        drag=false;
+    }
+    void ChangeLanguage(int n){lang=n;Save();}
+    void Sound(){muted=!muted;audioGuide.Enable(!muted);Save();}
+    void Update() {
+        float t=Time.time;
+        float dt=Min(.061f,Time.deltaTime);
+        flash=MoveTowards(flash,0,dt*1.6f);
+        film.pulse=flash;
+        Shader.SetGlobalFloat("_Dusk",page==ScreenMode.Title?.36f:.13f+Total*.098f);
+        if(Input.GetKeyDown(KeyCode.L))ChangeLanguage((lang+1)%3);
+        if(Input.GetKeyDown(KeyCode.B))Sound();
+        bool confirm=Input.GetKeyDown(KeyCode.E)||Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.Space);
+        bool back=Input.GetKeyDown(KeyCode.Escape);
+        if(page==ScreenMode.Title){
+            yaw=156+Sin(t*.082f)*2.1f;pitch=-10+Sin(t*.16f)*.45f;Look();
+            if(confirm)Begin();
+        }else if(back)Close();
+        else if(page==ScreenMode.Walk) {
+            if(Input.GetKeyDown(KeyCode.M))OpenMap();
+            else if(Input.GetKeyDown(KeyCode.H))hidden=!hidden;
+            else if(Input.GetKeyDown(KeyCode.G)){previous=page;page=ScreenMode.Guide;}
+            else if(confirm&&near>=0)Read(near);
+            else Control(dt);
+        }else if(page==ScreenMode.Map) {
+            if(Input.GetKeyDown(KeyCode.M))Close();
+            else if(confirm)Travel(selected);
+            else if(Input.GetKeyDown(KeyCode.DownArrow))selected=(selected+1)%(year?10:8);
+            else if(Input.GetKeyDown(KeyCode.UpArrow))selected=(selected+(year?9:7))%(year?10:8);
+        }else if(confirm)Close();
+        if(t>nextCull){nextCull=t+.27f;campus.Cull(eye.transform.position);}
+        Atmosphere(t);
+    }
+    void Control(float dt) {
+        float x=(Input.GetKey(KeyCode.D)?1:0)-(Input.GetKey(KeyCode.A)?1:0);
+        float z=(Input.GetKey(KeyCode.W)?1:0)-(Input.GetKey(KeyCode.S)?1:0);
+        yaw+=dt*93*((Input.GetKey(KeyCode.RightArrow)?1:0)-(Input.GetKey(KeyCode.LeftArrow)?1:0));
+        pitch+=dt*69*((Input.GetKey(KeyCode.DownArrow)?1:0)-(Input.GetKey(KeyCode.UpArrow)?1:0));
+        Vector2 delta=Vector2.zero;
+        if(Input.touchCount>0){
+            for(int j=0;j<Input.touchCount;j++){
+                var touch=Input.GetTouch(j);
+                if(touch.phase==TouchPhase.Began) {
+                    if(touch.position.x<Screen.width*.39f&&touch.position.y<Screen.height*.66f){
+                        moveFinger=touch.fingerId;origin=touch.position;
+                    }else lookFinger=touch.fingerId;
+                }
+                if(touch.fingerId==moveFinger)stick=Vector2.ClampMagnitude((touch.position-origin)/(Screen.height*.14f),1);
+                if(touch.fingerId==lookFinger)delta=touch.deltaPosition;
+                if(touch.phase==TouchPhase.Ended||touch.phase==TouchPhase.Canceled) {
+                    if(touch.fingerId==moveFinger){moveFinger=-1;stick=Vector2.zero;}
+                    if(touch.fingerId==lookFinger)lookFinger=-1;
+                }
+            }
+        }else{
+            stick=Vector2.zero;
+            if(Input.GetMouseButtonDown(0)){drag=true;lastMouse=Input.mousePosition;}
+            if(!Input.GetMouseButton(0))drag=false;
+            if(drag){delta=Input.mousePosition-lastMouse;lastMouse=Input.mousePosition;}
+        }
+        yaw+=delta.x*138/Screen.height;
+        pitch=Clamp(pitch-delta.y*122/Screen.height,-78,80);
+        var dir=Vector2.ClampMagnitude(new Vector2(x,z)+stick,1);
+        float speed=(Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift))?8.4f:4.64f;
+        if(dir.sqrMagnitude>.04f){
+            bob+=dt*speed*2.4f;
+            if(Time.time>foot&&body.isGrounded){audioGuide.Footstep();foot=Time.time+1.89f/speed;}
+        }else bob=0;
+        Look();
+        dy=body.isGrounded?-4:Max(-18,dy-24*dt);
+        body.Move((walker.rotation*V(dir.x*speed,dy,dir.y*speed))*dt);
+        if(walker.position.y< -1.2f)Travel(0);
+        eye.fieldOfView=Lerp(eye.fieldOfView,Input.GetMouseButton(1)?37:64,dt*9);
+        FindNear();
+    }
+    void Atmosphere(float t) {
+        Vector3 p=eye.transform.position;
+        flock.position=V(-49+Sin(t*.071f)*48,24+3*Sin(t*.29f),22+Cos(t*.071f)*76);
+        flock.rotation=Quaternion.Euler(0,90+t*4.068f,0);
+        for(int i=0;i<cranes.Length;i++){
+            bool show=(i<Count||year)&&!Has(i)&&page!=ScreenMode.Title&&!hidden;
+            if(cranes[i].gameObject.activeSelf!=show)cranes[i].gameObject.SetActive(show);
+            if(!show)continue;
+            cranes[i].position=book.entries[i].Position+Vector3.up*(.122f*Sin(t*2+i));
+            cranes[i].rotation=Quaternion.Euler(0,t*35,6*Cos(t*2+i));
+        }
+        for(int j=0;j<leaves.Length;j++) {
+            var leaf=leaves[j];
+            float age=Repeat(t*.145f+j*.4816f,1);
+            float u=Repeat(j*7.982f-p.x+age*4,28)-14;
+            float v=Repeat(j*9.2921f-p.z,26)-13;
+            leaf.position=V(p.x+u+.41f*Cos(j+t),8-age*8,p.z+v+.4f*Sin(t+j));
+            leaf.rotation=Quaternion.Euler(t*86+j*50,j+t*50,t*132);
+            float size=Inside(leaf.position)?.14f:1;
+            leaf.localScale=Vector3.one*size;
+        }
+    }
+    bool Inside(Vector3 p)=> (p.x>-96&&p.x<0&&p.z> -49&&p.z< -6) ||
+        ((Abs(p.x+48)<45||(year&&Abs(p.x-94)<45))&&(Abs(p.z-27)<8||Abs(p.z-62)<8)) ||
+        (Abs(p.x-27)<18&&Abs(p.z-40)<21);
+}

@@ -1,1 +1,149 @@
-# bjut-history
+# 平乐园 1960　·　Pingleyuan
+
+[**Play in your browser**](https://tastyheadphones.github.io/bjut-history/) · [中文](Documentation/zh-Hans.md) · [日本語](Documentation/ja.md) · [Sources and reconstruction notes](Documentation/History.md) · [Deployment](https://github.com/TastyHeadphones/bjut-history/actions/workflows/pages.yml)
+
+![The North Building in autumn, seen from the in-game approach](Documentation/Views/yard.jpg)
+
+A first-person walk through Beijing University of Technology in its founding autumn. Cross the irrigation canal, find the paper crane above a shared desk, and climb to the classroom at the head of the stairs. Each of eight cranes adds a page to your notebook and a note to the school bell.
+
+**中文**　越过灌渠，走进一九六〇年的北京工业大学。沿途收集八只纸鹤，翻阅有出处的校园手记。地图中还可切换到次年的校园。
+
+**日本語**　用水路の橋を渡り、1960年の北京工業大学へ。八羽の折り鶴を集めながら、出典付きの手帳を読み進めます。地図から翌年の風景も訪ねられます。
+
+## Which campus?
+
+The game starts with the **four main buildings** identified at opening by [Cai Shaofu][B] and [the university’s account of the North Building][D]. All four have walkable interiors. The **1961** switch adds the eastern dormitories dated by [Xia Hongwen][C]. That lets you also explore the six-building campus remembered by [Zhang Zaiming][E].
+
+| Walk | What to look for | Evidence |
+|---|---|---|
+| Northern approach | Gravel road, bridge, simple fence opening, bicycle shelter, fields | [B][B] · [C][C] |
+| Dorm 1 | Timber bunks for eight, one table, wood-framed windows | [F][F] |
+| Dorm 2 | Curved end gallery and a room of labelled shelves | [E][E] |
+| Dining and assembly hall | Well at the northeast corner, meal counter, upstairs stage | [C][C] · [E][E] · [I][I] |
+| North Building | Teaching wings, drawing boards, reading room, open fifth-floor class | [A][A] · [D][D] · [G][G] · [K][K] |
+| Dorms 3 and 4 in 1961 | Additional dorm rooms, offices and a clinic | [C][C] · [E][E] · [F][F] |
+
+The setting follows the [university newspaper’s account of the borrowed site][H]. A [later map][J] helps orient the remaining buildings. Room arrangements, dimensions, plantings, finishes and most small objects are estimates. The model repeats room types across floors. The remote industrial skyline is scenery. A complete 1960 survey and room inventory could not be established. Each notebook page explains its uncertainties, including two accounts of the first library.
+
+Chinese dreamcore shapes the light and sound. An oversized sun sinks into haze, paper cranes hover in empty rooms and an original eight-note tune returns as a bell. The colours, collection story and sounds are artistic choices. All gallery images below are game captures.
+
+## How to play
+
+Choose 中文, 日本語 or English on the title screen. Begin on the bridge. Walk up to a folded crane and press **E** or use **Take**. Close its page to reveal the next bearing. Collect in any order. After the eighth page, hear the bell, keep walking or enter the 1961 supplement. The two extra pages are optional.
+
+| Input | Action |
+|---|---|
+| WASD · Shift | Walk · run |
+| Drag · arrow keys · hold right mouse | Look · look with keyboard · zoom |
+| E · Enter · Space | Collect, read or confirm |
+| M | Open or close the map and notebook |
+| ↑ / ↓ on map · E | Select a stop · travel there |
+| L · B · H | Change language · toggle sound · hide or restore the display |
+| G · Esc | Help · back to the previous screen or title |
+| F in browser | Full screen |
+
+On touch screens, use landscape orientation. Drag on the left to move and on the right to look. Tap the visible controls to collect, read and travel. A desktop browser with WebGL 2 is recommended. Set your preferred language in the interface. In-world writing stays in Chinese.
+
+* **Getting upstairs** — In the long buildings, the stairs are just east of the central doors. Start at the south end of each flight. Walk around the landing to climb again. In the dining hall, use the stairs along the east wall.
+* **Revisiting a page** — Select a collected number on the map and choose *Reread*. Source titles open the original Chinese publications. Choose *Go here* to return to the location.
+* **Saving** — The collection, language and sound choice persist in this browser’s local storage. *Continue* takes you to the next missing crane, or the yard after completion. *Reset collection* requires a second click. Clearing site data removes progress.
+
+## A walk in pictures
+
+### From the fields into school
+
+![Afternoon light on the lane between the teaching wing and Dorm 2](Documentation/Views/wires.jpg)
+
+| The canal bridge | A school name on a post |
+|---|---|
+| ![From the north bank](Documentation/Views/canal.jpg) | ![Entering from the bridge](Documentation/Views/gate.jpg) |
+| Four buildings in the haze | The curved galleries facing the fields |
+| ![Overhead view of the four-building scene](Documentation/Views/plan.jpg) | ![Dormitories seen from the northwest](Documentation/Views/air.jpg) |
+
+### Life between classes
+
+| Eight beds and one table | The teaching-block library interpretation |
+|---|---|
+| ![Wooden bunks and a thermos](Documentation/Views/window.jpg) | ![Reading tables with shelves by the windows](Documentation/Views/reading.jpg) |
+| The old well | A meal before dusk |
+| ![Winch and bucket](Documentation/Views/well.jpg) | ![Bowls and chopsticks in the dining hall](Documentation/Views/dining.jpg) |
+| Benches facing the stage | Central stairs |
+| ![Assembly room and microphone](Documentation/Views/stage.jpg) | ![Steps to the upper classrooms](Documentation/Views/steps.jpg) |
+| Drawing boards | East lecture wing |
+| ![T-squares and a chalkboard](Documentation/Views/studio.jpg) | ![Rows of paired seats](Documentation/Views/lecture.jpg) |
+
+### The notebook in three languages
+
+| Title in Chinese | The first paper crane |
+|---|---|
+| ![Chinese title and language switcher](Documentation/Views/title-zh.jpg) | ![Bridge and controls](Documentation/Views/start-zh.jpg) |
+| The canal entry in Chinese | The two library accounts in English |
+| ![Chinese note with references](Documentation/Views/note-zh.jpg) | ![An English page about the first library](Documentation/Views/page2.jpg) |
+| Map in Japanese | Dorm life in Japanese |
+| ![Japanese map and route](Documentation/Views/map-ja.jpg) | ![Japanese notebook](Documentation/Views/note-ja.jpg) |
+
+![Finding the last crane on the fifth floor](Documentation/Views/place7.jpg)
+
+### The following year
+
+| Six buildings in the 1961 view | Clinic interpretation in Dorm 4 |
+|---|---|
+| ![1961 from above](Documentation/Views/future-air.jpg) | ![Clinic with beds and a desk](Documentation/Views/clinic-room.jpg) |
+
+![Dusk between Dorms 3 and 4](Documentation/Views/future-eve.jpg)
+
+## Run locally
+
+The [Web player](Web/) is already built. From the repository root, run the following and open [localhost](http://127.0.0.1:8196/).
+
+```sh
+python3 -m http.server 8196 --bind 127.0.0.1 --directory Web
+```
+
+Serve the directory over HTTP. A file URL prevents normal fetching of the WebAssembly and data files. If startup stalls, check that WebGL 2 is enabled, that the four requests under `Build/` succeed, and that the host preserves the relative paths. Reload after an update. Audio starts on interaction. Private browsing and storage limits may affect saving.
+
+## Build and publish
+
+1. Install Unity **6000.7.0f1** with Web Build Support. Open this folder, let the Package Manager resolve the lockfile and open [Pingleyuan.unity](Assets/Scenes/Pingleyuan.unity). Enter Play Mode. The scene contains the bootstrap. Meshes, colliders, the interface and audio are created at runtime.
+2. Choose Web as the active build target. Use **Pingleyuan → Publish Web** or run the following with the Editor closed. Set `UNITY` to the Unity Editor executable. The export uses gzip and Unity’s decompression fallback for static hosting.
+3. Test the new export locally. Record the fingerprints only after a successful build. Commit the changed Unity files, `Web/` and `Documentation/release.json` together.
+
+```sh
+"$UNITY" -batchmode -quit -projectPath "$PWD" -buildTarget WebGL -executeMethod Publish.Web -logFile -
+python3 Tools/release.py --record
+python3 Tools/release.py
+```
+
+[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It verifies the archive, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+### Development
+
+| Path | Responsibility |
+|---|---|
+| [Archive.json](Assets/Resources/Archive.json) | Chinese, Japanese and English text in that order, sources, crane coordinates and map arrivals |
+| [Walk.cs](Assets/Scripts/Walk.cs) · [Print.cs](Assets/Scripts/Print.cs) · [Atlas.cs](Assets/Scripts/Atlas.cs) | Movement, interaction, saves, field notes and map |
+| [Campus.cs](Assets/Scripts/Campus.cs) · [Model.cs](Assets/Scripts/Model.cs) | Scene assembly, shared meshes, colliders and room visibility |
+| [Buildings.cs](Assets/Scripts/Buildings.cs) · [Fixtures.cs](Assets/Scripts/Fixtures.cs) | Architectural bays, stairs, rooms and furniture |
+| [Garden.cs](Assets/Scripts/Garden.cs) · [Yard.cs](Assets/Scripts/Yard.cs) | Fields, canal, trees, utilities and bicycles |
+| [Lightbox.cs](Assets/Scripts/Lightbox.cs) · [Film](Assets/Resources/Film) · [Soundscape.cs](Assets/Scripts/Soundscape.cs) | Atmosphere, shaders and synthesized sounds |
+| [Publish.cs](Assets/Editor/Publish.cs) · [Web template](Assets/WebGLTemplates/Autumn/index.html) | Unity Web export and responsive player |
+
+The scene was created, compiled, traversed and exported using the Unity MCP server provided by Unity CLI with `com.unity.pipeline` 1.1.0. To connect a compatible client, open the project and start `unity mcp --project-path "$PWD"` over stdio. The scene is playable without the server. For a pre-release pass, follow the [verification checklist](Documentation/History.md#verification).
+
+If you add text, regenerate the static font subsets with `uv run --with fonttools --with brotli Tools/fonts.py`, then rebuild. The helper downloads the upstream font files to temporary storage. No network connection is needed for the in-game assets after the player loads. Opening a citation visits an external website.
+
+## Credits
+
+Independent historical interpretation. Original project code is covered by the [MIT license](LICENSE). The four modified Noto subsets retain their SIL Open Font Licenses. See [Sans SC](Documentation/NotoSansSC-LICENSE.txt), [Sans JP](Documentation/NotoSansJP-LICENSE.txt), [Serif SC](Documentation/NotoSerifSC-LICENSE.txt) and [Serif JP](Documentation/NotoSerifJP-LICENSE.txt). The Unity player runtime and packages retain their respective terms. Historical photographs informed the modelling and remain with their publishers. The [source register](Documentation/History.md) explains each visual inference and credits the original materials.
+
+[A]: https://www.bjut.edu.cn/xxgk/lsyg.htm
+[B]: https://news.sina.cn/gn/2020-08-24/detail-iivhuipp0390723.d.html?vt=4
+[C]: https://www.sohu.com/a/415520032_391361
+[D]: https://news.sina.cn/gn/2020-09-30/detail-iivhuipp7297660.d.html
+[E]: https://www.sohu.com/a/455518390_391361
+[F]: https://news.sina.cn/gn/2020-12-04/detail-iiznezxs5154157.d.html
+[G]: https://www.gx211.cn/news/20101117/n285621255.html
+[H]: https://news.bjut.edu.cn/__local/F/A5/8A/FE47DC9FB5871DBDF0BCF571938_145A2141_205551.pdf?e=.pdf
+[I]: https://www.daowen.com/lilun/478398.html
+[J]: https://yanzhao.bjut.edu.cn/__local/9/F6/4E/8878E535D32606B9F317FA18CA4_DA817D46_52B76.pdf?e=.pdf
+[K]: https://www.sohu.com/a/259782391_391361
