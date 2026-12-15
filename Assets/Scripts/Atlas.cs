@@ -1,74 +1,99 @@
 using UnityEngine;
+using static UnityEngine.Mathf;
 using static Model;
 
 public partial class Walk
 {
     bool reset;
     void Atlas() {
-        float x=cx-610,y=cy-359;
-        PaperPanel(x,y,1220,718);
-        x+=39;
-        Text(x,y+20,535,70,T("平乐园   /   校园图","平楽園   /   地図","Pingleyuan   /   Map"),33,Ink,true);
+        Dim();
+        float x=cx-617,y=cy-369;
+        Shadow(x,y,1234,738);
+        Stock(x,y,1234,738,Cream);
+        Frame(x+8,y+8,1218,722,Sea);
+        x+=32;
+        Art("Plan",x,y+20,191,72,Ink);
+        Rule(x+208,y+34,47,Vermilion,2);
+        Text(x+229,y+27,305,59,T("平 乐 园    ·    校 舍 分 布","平楽園    ・    構内案内図","Pingleyuan   /   Campus map"),20,Ink,true);
         for(int i=0;i<2;i++) {
-            bool active=year==(i==1);
-            if(Button(x+504+i*93,y+34,88,44,(1960+i).ToString(),active)){
+            if(Button(x+535+i*97,y+33,88,47,(1960+i).ToString(),year==(i==1))){
                 year=i==1;
                 if(!year&&walker.position.x>52)MoveTo(book.entries[0].Arrival,184,0);
-                campus.future.SetActive(year);selected=year?8:0;
+                campus.future.SetActive(year);selected=year?8:0;reset=false;
+                FindNear();
             }
         }
-        Text(x+746,y+27,292,57,T("手记","手帳","Field notes")+"   "+Total+" / 8",25,Ink,true);
-        if(Word(x+1059,y+33,77,T("关闭","閉じる","Close"),Ink))Close();
-        Line(x,y+98,1135,Alpha(Ink,.46f));
-        float x0=x+322,z0=y+390;
-        const float unit=2.57f;
-        Color grass=Dye(0xd7d9b9),road=Dye(0xf8eccd),canal=Dye(0x83b2ac);
-        Box(x,y+119,699,461,grass);
-        void Draw(float a,float b,float w,float d,Color c)=>Box(x0+(a-w/2)*unit,z0-(b+d/2)*unit,w*unit,d*unit,c);
-        Draw(10,92,271,10,canal);Draw(3,20,7,169,road);Draw(10,5,271,7,road);
-        Draw(-48,30,5,143,road);Draw(-49,44,106,5,road);Draw(27,39,6,63,road);
-        Draw(51,35,5,66,road);Draw(-98,41,4,75,road);
-        Draw(-107,47,6,8,Muted);Draw(-17,76,21,4,Muted);
-        Draw(-48,-40,94.5f,18,Ink);Draw(-88,-19,14,25,Ink);Draw(-8,-19,14,25,Ink);
-        Draw(-48,62,80,16,Ink);Draw(-48,27,80,16,Ink);Draw(27,40,35,42,Ink);
-        if(year){Draw(94,62,80,16,Ink);Draw(94,27,80,16,Ink);}
-        void Label(float a,float b,string s)=>Text(x0+a*unit-57,z0-b*unit-17,114,34,s,14,Cream,false,Mid);
-        Label(-28,62,T("一舍","一号寮","Dorm 1"));Label(-28,27,T("二舍","二号寮","Dorm 2"));
-        Label(27,52,T("食堂","食堂","Hall"));Label(-71,-40,T("北教学楼","北教学棟","North Bldg"));
-        Text(x+610,y+507,72,47,"↑  N",18,Ink,false,Mid);
+        float l=x+776;
+        Art("Fold",l,y+41,41,28,Vermilion);
+        Text(l+53,y+29,235,52,T("手记","手帳","Field notes")+"    "+Total+" / 8",22,Ink,true);
+        if(Word(l+291,y+34,102,T("关闭   ×","閉じる  ×","Close  ×"),Ink,18))Close();
+        Line(x,y+100,1170,Sea,2);Line(x,y+105,1170,Sea);
+        float top=y+123;
+        Art(year?"East":"West",x,top,720,476);
+        Frame(x,top,720,476,Ink);
+        Frame(x-4,top-4,728,484,Sea);
+        Box(x+244,top,4,476,Alpha(Pine,.066f));Rule(x+248,top,476,Alpha(Cream,.55f));
+        Box(x+492,top,4,476,Alpha(Pine,.066f));Rule(x+496,top,476,Alpha(Cream,.55f));
+        Art("Compass",x+632,top+353,70,92);
+        void Label(float a,float b,string s,int w=80){
+            Box(x+a-w/2,top+b-13,w,26,Alpha(Cream,.92f));
+            Text(x+a-w/2,top+b-14,w,27,s,15,Ink,true,Mid);
+        }
+        Label(244,121,T("一舍","一号寮","Dorm 1"));
+        Label(244,215,T("二舍","二号寮","Dorm 2"));
+        Label(395,166,T("食堂","食堂","Hall"),67);
+        Label(127,390,T("北教学楼","北教学棟","North Bldg"),96);
+        if(year) {
+            Label(631,121,T("三舍","三号寮","Dorm 3"));Label(631,215,T("四舍","四号寮","Dorm 4"));
+        }
+        const float unit=2.65f;
+        float x0=x+324,z0=top+303;
+        float ux=x0+Clamp(walker.position.x,-115,141)*unit,uy=z0-Clamp(walker.position.z,-57,106)*unit;
         for(int j=0;j<(year?10:8);j++){
             var entry=book.entries[j];
             float a=x0+entry.x*unit,b=z0-entry.z*unit;
-            if(j==5){b-=28;a-=9;}
-            if(j==6){a+=19;b-=12;}
-            if(j==7){a+=7;b+=16;}
-            if(selected==j)Dot(a,b,23,Paper);
-            Dot(a,b,17,selected==j?Vermilion:Has(j)?Dye(0x357f73):Dye(0xb37c34));
-            Text(a-18,b-18,36,36,(j+1).ToString("00"),14,Paper,false,Mid);
-            if(Hit(a-18,b-18,36,36))selected=j;
-            float top=y+116+j*(year?44:55);
-            float h=year?42:53;
-            if(selected==j||Hover(x+735,top,403,h))Box(x+735,top,403,h,Alpha(Ink,selected==j?.116f:.059f));
-            Text(x+749,top,52,h,(j+1).ToString("00"),16,Vermilion);
-            Text(x+794,top,313,h,entry.name[lang],18,Ink);
-            if(Has(j))Dot(x+1114,top+h*.5f,6,Dye(0x357f73));
-            if(Hit(x+735,top,403,h))selected=j;
+            if(j==5){b-=19;a-=5;}
+            if(j==6){a+=19;b-=4;}
+            if(j==7)b+=19;
+            bool active=selected==j;
+            if(active||Hover(a-18,b-18,36,36))Dot(a,b,23,Vermilion);
+            Dot(a,b,20,Cream);
+            Dot(a,b,17,active?Vermilion:Has(j)?Sea:Pine);
+            Text(a-19,b-19,38,37,Number(j),15,Cream,true,Mid);
+            if(Hit(a-19,b-19,38,38))selected=j;
+            // Keep the direction arrow legible when the player stands on a stop.
+            if(Abs(ux-a)<28&&Abs(uy-b)<28)ux=a-28;
+            float row=top-5+j*(year?44:55),h=year?44:55;
+            if(active)Stock(l,row,394,h,Vermilion);
+            else if(Hover(l,row,394,h))Box(l,row,394,h,Buff);
+            Line(l,row,394,Alpha(Sea,.34f));
+            Text(l+13,row,42,h,Number(j),17,active?Cream:Vermilion,true);
+            Rule(l+52,row+9,h-18,Alpha(active?Cream:Sea,.39f));
+            Text(l+69,row,276,h,entry.name[lang],19,active?Cream:Ink,true);
+            if(Has(j))Art("Fold",l+349,row+h/2-10,29,20,active?Gold:Vermilion);
+            if(Hit(l,row,394,h)){selected=j;reset=false;}
         }
-        float ux=x0+Mathf.Clamp(walker.position.x,-118,141)*unit,uy=z0-Mathf.Clamp(walker.position.z,-67,100)*unit;
-        Dot(ux,uy,8,Paper);Dot(ux,uy,5,Dye(0x157eca));
-        Dot(x+10,y+608,5,Dye(0x157eca));Text(x+26,y+588,125,40,T("你在这里","現在地","You"),16,Ink);
-        Dot(x+158,y+608,6,Dye(0x357f73));Text(x+175,y+588,147,40,T("已收集","収集済み","Collected"),16,Ink);
-        Text(x+277,y+588,423,40,T("示意图   ·   方位参考 [C] [J]","略図   ・   位置参考 [C] [J]","Sketch plan   /   Orientation [C] [J]"),16,Muted,false,Right);
-        Text(x+738,y+556,419,51,book.entries[selected].place[lang],18,Vermilion);
-        if(Has(selected)&&Button(x+738,y+615,152,59,T("重读","再読","Reread")))Read(selected,true);
-        if(Button(x+903,y+615,235,59,T("前往此处   E","ここへ移動   E","Go here   E"),true))Travel(selected);
-        if(Word(x,y+640,169,T("回到标题","タイトルへ","Title screen"),Muted))Title();
-        if(Word(x+182,y+640,184,T("操作说明","遊び方","How to play"),Ink)){
-            previous=ScreenMode.Map;page=ScreenMode.Guide;
-        }
-        if(Word(x+400,y+640,293,reset?T("确认清空手记？","本当に消去しますか？","Confirm clearing notes?"):
+        Dot(ux,uy,14,Cream);
+        var matrix=GUI.matrix;
+        GUIUtility.RotateAroundPivot(yaw,new Vector2(ux*scale,uy*scale));
+        Art("Locate",ux-13,uy-13,26,26,Blue);
+        GUI.matrix=matrix;
+        Art("Locate",x,y+620,26,26,Blue);Text(x+33,y+612,115,40,T("你在这里","現在地","You"),16,Ink);
+        Art("Fold",x+133,y+622,30,21,Vermilion);Text(x+174,y+612,118,40,T("已收集","収集済み","Collected"),16,Ink);
+        Text(x+291,y+612,288,40,T("示意图   ·   方位参考","略図   ・   位置参考","Sketch plan   /   Orientation"),16,Muted,false,Right);
+        Footnotes(x+586,y+611,"CJ");
+        Line(x,y+659,720,Sea);
+        Line(l,y+558,394,Sea);
+        Text(l+4,y+565,387,53,book.entries[selected].place[lang],19,Vermilion,true);
+        if(Has(selected)&&Button(l,y+645,141,57,T("重读","再読","Reread")))Read(selected,true);
+        if(Button(l+156,y+645,238,57,T("前往此处   E","ここへ移動   E","Go here   E"),true))Travel(selected);
+        if(Word(x,y+669,160,T("回到标题","タイトルへ","Title screen"),Ink))Title();
+        if(Word(x+168,y+669,177,T("游园须知","遊び方","How to play"),Ink))HelpSheet();
+        if(Word(x+431,y+669,287,reset?T("确认清空手记？","本当に消去しますか？","Confirm clearing notes?"):
             T("重新收集","収集をリセット","Reset collection"),Vermilion)) {
-            if(reset){bits=0;year=false;Save();Begin();}reset=!reset;
+            if(reset){bits=0;year=false;Save();Begin();}else reset=true;
         }
+        Box(x+678,y,142,738,Alpha(Dye(0x6b442a),.19f),seam);
+        Rule(x+749,y,738,Alpha(Cream,.6f));
     }
 }

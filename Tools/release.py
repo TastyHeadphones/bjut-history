@@ -10,15 +10,23 @@ manifest = root / "Documentation" / "release.json"
 data = json.loads((root / "Assets/Resources/Archive.json").read_text(encoding="utf-8"))
 sources = {item["id"]: item for item in data["sources"]}
 assert len(data["entries"]) == 10
-assert list(sources) == list("ABCDEFGHIJKLMNO")
+assert list(sources) == list("ABCDEFGHIJKLMNOP")
 for item in sources.values():
     assert item["url"].startswith("https://") and len(item["title"]) == 3
 for record in data["entries"]:
     for key in ("name", "text", "place", "note"):
         assert len(record[key]) == 3 and all(record[key]), record
     assert 1 <= len(record["refs"]) <= 3 and set(record["refs"]) <= sources.keys()
-assert set("".join(item["refs"] for item in data["entries"]) + data["broadcastSource"]) == set(sources)
+assert set("".join(item["refs"] for item in data["entries"]) + data["broadcastSource"] + data["printSource"]) == set(sources)
 assert data["broadcastSource"] == "O"
+assert data["printSource"] == "P"
+art = root / "Assets/Resources/Ink"
+plates = {"Plate"+str(i) for i in range(10)}
+assert {p.stem for p in art.glob("Plate*.png")} == plates
+for name in plates | set("Stamp Masthead Badge Clock School Record Plan Gazette Guide Last Year Autumn Arrow Flight Fold "
+                         "Star West East Compass Locate Chart News Speaker Skip".split()):
+    p = art / (name+".png")
+    assert p.read_bytes()[:8] == bytes.fromhex("89504e470d0a1a0a") and p.with_suffix(".png.meta").is_file(), name
 clips = {"Poplars", "Canal", "Lamps", "Crickets", "FourTen", "Sparrows", "Paper", "Bowls",
          "Slate", "Yard", "Recess"}
 for surface in ("Plank", "Grass", "Gravel", "Tile", "Stair"):
@@ -62,4 +70,4 @@ else:
         if now[part] != value:
             sys.exit(f"{part} changed. Rebuild the player, then run Tools/release.py --record")
     assert now == json.loads(manifest.read_text())
-print(f"Checked WebGL files, project fingerprints, 10 trilingual notes, 6 broadcasts, {len(clips)} sounds and {len(sources)} references.")
+print(f"Checked WebGL files, project fingerprints, 10 illustrated trilingual notes, 6 broadcasts, {len(clips)} sounds and {len(sources)} references.")

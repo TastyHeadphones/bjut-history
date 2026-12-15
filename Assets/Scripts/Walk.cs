@@ -16,13 +16,13 @@ using static Model;
     public Citation[] sources;
     public Entry[] entries;
     public Broadcast[] broadcasts;
-    public string broadcastSource;
+    public string broadcastSource,printSource;
 }
 
 [RequireComponent(typeof(Campus))]
 public partial class Walk : MonoBehaviour
 {
-    enum ScreenMode { Title, Walk, Map, Leaf, End, Guide }
+    enum ScreenMode { Title, Walk, Map, Leaf, End, Guide, Board }
     ScreenMode page, previous;
     const int Count=8;
     const float TitlePitch=-14.6f;
@@ -36,7 +36,7 @@ public partial class Walk : MonoBehaviour
     Transform[] cranes, leaves;
     Transform flock;
     int lang,bits,focus,near=-1,selected;
-    bool muted,year,hidden,justFinished;
+    bool muted,year,hidden,justFinished,touchHints;
     float yaw,pitch,dy,bob,foot,nextCull,tutorial,flash;
     Vector3 lastMouse;
     bool drag;
@@ -51,7 +51,14 @@ public partial class Walk : MonoBehaviour
         get {for(int i=0;i<(year?10:Count);i++)if(!Has(i))return i;return -1;}
     }
     string T(string cn,string jp,string en)=>lang==0?cn:lang==1?jp:en;
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [System.Runtime.InteropServices.DllImport("__Internal")]
+    static extern void CampusTouch();
+#endif
     void Start() {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        CampusTouch();
+#endif
         UnityEngine.Random.InitState(196010);
         Application.targetFrameRate=60;
         book=JsonUtility.FromJson<Archive>(Resources.Load<TextAsset>("Archive").text);
@@ -182,14 +189,17 @@ public partial class Walk : MonoBehaviour
         selected=Next>=0?Next:0;
         drag=false;
     }
+    void HelpSheet(){previous=page;page=ScreenMode.Guide;drag=false;}
     void ChangeLanguage(int n){lang=n;Save();}
     void Sound(){muted=!muted;audioGuide.Enable(!muted);Save();}
     void Update() {
         float t=Time.time;
         float dt=Min(.061f,Time.deltaTime);
+        if(Input.touchCount>0)touchHints=true;
+        else if(Input.GetMouseButtonDown(0))touchHints=false;
         flash=MoveTowards(flash,0,dt*1.6f);
         film.pulse=flash;
-        Shader.SetGlobalFloat("_Dusk",page==ScreenMode.Title?.36f:.13f+Total*.098f);
+        Shader.SetGlobalFloat("_Dusk",page==ScreenMode.Title?.60f:.13f+Total*.098f);
         if(Input.GetKeyDown(KeyCode.L))ChangeLanguage((lang+1)%3);
         if(Input.GetKeyDown(KeyCode.B))Sound();
         bool confirm=Input.GetKeyDown(KeyCode.E)||Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.Space);
@@ -197,19 +207,29 @@ public partial class Walk : MonoBehaviour
         if(page==ScreenMode.Title){
             yaw=156+Sin(t*.082f)*2.1f;pitch=TitlePitch+Sin(t*.16f)*.45f;Look();
             if(confirm)Begin();
+            else if(Input.GetKeyDown(KeyCode.G))HelpSheet();
         }else if(back)Close();
         else if(page==ScreenMode.Walk) {
             if(Input.GetKeyDown(KeyCode.M))OpenMap();
             else if(Input.GetKeyDown(KeyCode.H))hidden=!hidden;
             else if(Input.GetKeyDown(KeyCode.R))audioGuide.Request();
-            else if(Input.GetKeyDown(KeyCode.G)){previous=page;page=ScreenMode.Guide;}
+            else if(Input.GetKeyDown(KeyCode.G))HelpSheet();
+            else if(Input.GetKeyDown(KeyCode.I))OpenBoard();
             else if(confirm&&near>=0)Read(near);
             else Control(dt);
         }else if(page==ScreenMode.Map) {
             if(Input.GetKeyDown(KeyCode.M))Close();
+            else if(Input.GetKeyDown(KeyCode.G))HelpSheet();
             else if(confirm)Travel(selected);
             else if(Input.GetKeyDown(KeyCode.DownArrow))selected=(selected+1)%(year?10:8);
             else if(Input.GetKeyDown(KeyCode.UpArrow))selected=(selected+(year?9:7))%(year?10:8);
+        }else if(page==ScreenMode.Board){
+            if(confirm||Input.GetKeyDown(KeyCode.I))Close();
+            else if(Input.GetKeyDown(KeyCode.LeftArrow))TurnBoard(-1);
+            else if(Input.GetKeyDown(KeyCode.RightArrow))TurnBoard(1);
+        }else if(page==ScreenMode.Guide) {
+            if(confirm||Input.GetKeyDown(KeyCode.G))Close();
+            else if(previous!=ScreenMode.Title&&Input.GetKeyDown(KeyCode.R))NextBroadcast();
         }else if(confirm)Close();
         if(t>nextCull){nextCull=t+.27f;campus.Cull(eye.transform.position);}
         audioGuide.Listen(eye.transform.position,film.indoors,year,page==ScreenMode.Walk,Total);

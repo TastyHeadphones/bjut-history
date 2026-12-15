@@ -148,6 +148,7 @@ public static class Courts
         m.Finish();
     }
     // These are original notice designs, without an invented lecture date.
+    public static readonly Vector3[] Boards={V(10.84f,0,79.376f),V(-41.44f,0,51.77f),V(34.14f,0,16.15f),V(-35.29f,0,-21.54f)};
     static void Notices(Model parent,Vector3 p,float yaw,bool arrivals) {
         var m=parent.Child(arrivals?"New arrivals":"Wall newspaper",p,yaw);
         m.Block(0,1.704f,0,4.476f,1.825f,.131f,Cedar,Wood);
@@ -161,6 +162,14 @@ public static class Courts
         }
         m.Box(0,2.256f,-.119f,3.993f,.432f,.031f,Red);
         m.Sign(arrivals?"欢 迎 新 同 学":"校 园 板 报",0,2.262f,-.148f,.307f,0xffedb9);
+        for(int k=-1;k<=1;k+=2) {
+            m.Box(k*1.576f,2.255f,-.145f,.67f,.017f,.014f,Paper);
+            m.Box(k*1.576f,2.204f,-.145f,.49f,.009f,.014f,Paper);
+            for(int j=0;j<5;j++) {
+                Vector3 Ray(float n,float r)=>V(k*1.02f+r*Sin(n*PI*.4f),2.256f+r*Cos(n*PI*.4f),-.155f);
+                m.Triangle(Ray(j,.126f),Ray(j+.5f,.054f),Ray(j+2,.126f),Paper);
+            }
+        }
         string[] labels=arrivals?new[]{"机械","电机","无线电","化工","数理"}:new[]{"制图","高数","借阅","化学","自习"};
         for(int j=-2;j<=2;j++) {
             float x=j*.793f,y=1.444f+.048f*Sin(j*6.981f);
@@ -186,10 +195,10 @@ public static class Courts
         Linen(site,V(-23.81f,0,39.82f),-3);
         Linen(site,V(-57.73f,0,49.28f),2);
         Linen(site,V(-25.08f,0,48.48f),5);
-        Notices(site,V(-35.29f,0,-21.54f),156,false);
-        Notices(site,V(10.84f,0,79.376f),152,true);
-        Notices(site,V(-41.44f,0,51.77f),8,false);
-        Notices(site,V(34.14f,0,16.15f),-14,false);
+        Notices(site,Boards[3],156,false);
+        Notices(site,Boards[0],152,true);
+        Notices(site,Boards[1],8,false);
+        Notices(site,Boards[2],-14,false);
         var m=site.Child("By the first well",V(46.8f,0,63));
         Basin(m,V(1.345f,.043f,.856f));
         Bucket(m,V(.691f,.039f,1.543f),1.12f);

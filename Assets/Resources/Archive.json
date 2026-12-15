@@ -14,9 +14,11 @@
  {"id":"L","title":["苏建华 · 教师备课","蘇建華の授業準備の記録","Su Jianhua · Preparing for class"],"url":"https://news.sina.cn/gn/2020-10-04/detail-iivhuipp7887317.d.html?wm=3049_0015"},
  {"id":"M","title":["谢莉华 · 1962年赴清华","謝莉華の入寮の記憶・清華大学","Xie Lihua · Tsinghua in 1962"],"url":"https://edu.sina.com.cn/gaokao/2017-08-31/doc-ifykkfat3193766.shtml"},
  {"id":"N","title":["北京工业大学 · 姚锦忆校园","北京工業大学・姚錦の回想","BJUT · Yao Jin on the early grounds"],"url":"https://www.bjut.edu.cn/info/1350/6037.htm"},
- {"id":"O","title":["丁文魁 · 清华广播台","丁文魁・清華大学の学内放送","Ding Wenkui · Tsinghua campus radio"],"url":"https://www.tsinghua.org.cn/info/1954/15946.htm"}
+ {"id":"O","title":["丁文魁 · 清华广播台","丁文魁・清華大学の学内放送","Ding Wenkui · Tsinghua campus radio"],"url":"https://www.tsinghua.org.cn/info/1954/15946.htm"},
+ {"id":"P","title":["罗毅 · 老旧笔记本","羅毅・昔のノート","Luo Yi · Vintage notebooks"],"url":"https://sywb.10yan.com/html/20200924/95706.html"}
 ],
 "broadcastSource":"O",
+"printSource":"P",
 "broadcasts":[
  {"clip":"Clock","caption":["同学们，请注意。现在是下午四点十分。","皆さんにお知らせします。ただいま午後四時十分です。","Attention, students. The time is ten past four."]},
  {"clip":"Drawing","caption":["上制图课的同学，请带好图板和丁字尺。","製図の授業には、製図板と丁字定規を持参してください。","For drafting class, please bring your drawing boards and T-squares."]},

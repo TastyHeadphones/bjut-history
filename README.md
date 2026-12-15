@@ -2,13 +2,31 @@
 
 [**Play in your browser**](https://tastyheadphones.github.io/bjut-history/) · [Listen to a 35-second walk](Documentation/Pingleyuan.mp3) · [中文](Documentation/zh-Hans.md) · [日本語](Documentation/ja.md) · [Sources and reconstruction notes](Documentation/History.md) · [Deployment](https://github.com/TastyHeadphones/bjut-history/actions/workflows/pages.yml)
 
-![The sun sets behind the glowing dormitory windows and the wires over the crossroads](Documentation/Views/east.jpg)
+![The Pingleyuan title in brush lettering over the North Building, with three paper cranes and the autumn moon](Documentation/Views/title-en.jpg)
 
 A first-person walk through Beijing University of Technology in its founding autumn. Cross the irrigation canal, find the paper crane above a shared desk, and climb to the classroom at the head of the stairs. Each of eight cranes adds a page to your notebook and a note to the school bell.
 
 **中文**　越过灌渠，走进一九六〇年的北京工业大学。沿途收集八只纸鹤，翻阅有出处的校园手记。地图中还可切换到次年的校园。
 
 **日本語**　用水路の橋を渡り、1960年の北京工業大学へ。八羽の折り鶴を集めながら、出典付きの手帳を読み進めます。地図から翌年の風景も訪ねられます。
+
+## A notebook stopped at 4:10
+
+The clock in the corner reads ten past four. Pick up a crane and look for the same time in the red postmark. When the windows light up at dusk, the clock still reads ten past four.
+
+![An illustrated note on the bridge with the crane postmark, original sources and a separate reconstruction note](Documentation/Views/note-zh.jpg)
+
+Each stop has a different print, from a thermos beside a bunk to the T-square on a drawing board. The stitched binding, colour inserts and folded map draw on [Luo Yi’s account of Chinese notebooks from the 1950s and 1960s][P]. The crane emblem, illustrations, tickets and stamps were designed for the game. See [the evidence behind the paper details](Documentation/History.md#paper-and-print).
+
+| The 1960 fold-out map | The 1961 supplement opens the eastern grounds |
+|---|---|
+| ![Illustrated plan with the bridge, four buildings and eight stops](Documentation/Views/map-en.jpg) | ![The same map with two new dormitories and ten stops](Documentation/Views/map61.jpg) |
+
+Press **I** or tap **News** to read the nearest wall newspaper. Try it on the bridge, then walk towards the dormitories. The first issue introduces the new school and the next covers life in the dorms. Use **←** and **→** to browse every issue from anywhere. Select a letter beneath an article to open its Chinese source. Reading the board leaves the crane in place.
+
+| The welcome board by the bridge | A table and a bookshelf in the dorms |
+|---|---|
+| ![Two notices pinned to a green board, with links to the original sources](Documentation/Views/board-zh.jpg) | ![The second issue in Japanese with a thermos and a bookcase](Documentation/Views/board-ja.jpg) |
 
 ## Which campus?
 
@@ -26,6 +44,8 @@ The game starts with the **four main buildings** identified at opening by [Cai S
 The setting follows the [university newspaper’s account of the borrowed site][H]. A [later map][J] helps orient the remaining buildings. Room arrangements, dimensions, plantings, finishes and most small objects are estimates. The model repeats room types across floors. The remote industrial skyline is scenery. A complete 1960 survey and room inventory could not be established. Each notebook page explains its uncertainties, including two accounts of the first library.
 
 ## Along the canal
+
+![The sun sets behind the glowing dormitory windows and the wires over the crossroads](Documentation/Views/east.jpg)
 
 Before you cross the bridge, turn towards the bicycle shelter. The windows of Dorm 1 break up in the water as the reeds bend. Look up through the wires for a red swallow kite. When the bell rings, return to **01 · Canal bridge** on the map. The same road now runs into violet light.
 
@@ -93,6 +113,7 @@ Choose 中文, 日本語 or English on the title screen. Begin on the bridge. Wa
 | E · Enter · Space | Collect, read or confirm |
 | M | Open or close the map and notebook |
 | ↑ / ↓ on map · E | Select a stop · travel there |
+| I · ← / → | Open or close the nearest bulletin · turn to another issue |
 | R | Play the next campus broadcast while walking |
 | L · B · H | Change language · toggle sound · hide or restore the display |
 | G · Esc | Help · back to the previous screen or title |
@@ -100,14 +121,14 @@ Choose 中文, 日本語 or English on the title screen. Begin on the bridge. Wa
 
 On touch screens, use landscape orientation. Drag on the left to move and on the right to look. Tap the visible controls to collect, read and travel. A desktop browser with WebGL 2 is recommended. Set your preferred language in the interface. In-world writing stays in Chinese.
 
-* **Listening** — Sound starts when you enter campus. Notices play automatically during the walk. Press **R**, tap *Next broadcast* in the caption, or use **? → Next broadcast** to advance. Opening the map, help or a note pauses the announcement. **L** changes the captions while speech stays in Mandarin. **B** mutes sound and keeps captions available. **H** hides all interface text, including captions.
+* **Listening** — Sound starts when you enter campus. Notices play automatically during the walk. Press **R**, tap *Next broadcast* in the caption, or use **? → Next broadcast** to advance. Opening the map, bulletin, guide or a note pauses the announcement. **L** changes the captions while speech stays in Mandarin. **B** mutes sound and keeps captions available. **H** hides all interface text, including captions.
 * **Getting upstairs** — In the long buildings, the stairs are just east of the central doors. Start at the south end of each flight. Walk around the landing to climb again. In the dining hall, use the stairs along the east wall.
 * **Revisiting a page** — Select a collected number on the map and choose *Reread*. Source titles open the original Chinese publications. Choose *Go here* to return to the location.
 * **Saving** — The collection, language and sound choice persist in this browser’s local storage. *Continue* takes you to the next missing crane, or the yard after completion. *Reset collection* requires a second click. Clearing site data removes progress.
 
 ## A walk in pictures
 
-All 48 screenshots on this page come from the game. We captured the thirteen interface views in Chrome running the WebGL build. The other views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing the two years.
+All 59 screenshots on this page come from the game. The 24 interface views were captured in Chrome running the WebGL release at 1440 × 900. The 35 scenery views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing the two years.
 
 ### From the fields into school
 
@@ -158,20 +179,30 @@ All 48 screenshots on this page come from the game. We captured the thirteen int
 | Title in Chinese | The first paper crane |
 |---|---|
 | ![Chinese title and language switcher](Documentation/Views/title-zh.jpg) | ![The note counter at the start of the bridge walk](Documentation/Views/start-zh.jpg) |
-| The canal entry in Chinese | The two library accounts in English |
-| ![Chinese note with references](Documentation/Views/note-zh.jpg) | ![An English page about the first library](Documentation/Views/page2.jpg) |
+| Japanese title | Controls and period references |
+| ![The Japanese title screen and buttons](Documentation/Views/title-ja.jpg) | ![English guide with a print of the North Building](Documentation/Views/guide-en.jpg) |
 | Map in Japanese | Dorm life in Japanese |
 | ![Japanese map and route](Documentation/Views/map-ja.jpg) | ![Japanese notebook](Documentation/Views/note-ja.jpg) |
 | A crane over the T-squares | The source for the shared worktables |
 | ![The seventh stop in English](Documentation/Views/place6.jpg) | ![The English drafting-room entry with Su Jianhua’s account](Documentation/Views/page6.jpg) |
 
-![Finding the last crane on the fifth floor](Documentation/Views/place7.jpg)
+![An English page about the two accounts of the first library](Documentation/Views/page2.jpg)
+
+| The last crane on the fifth floor | Eight cranes take flight |
+|---|---|
+| ![Finding the last crane above the desks](Documentation/Views/place7.jpg) | ![The last bell and the choice to visit 1961](Documentation/Views/ending.jpg) |
 
 ### The following year
 
 | Six buildings in the 1961 view | Clinic interpretation in Dorm 4 |
 |---|---|
 | ![1961 from above](Documentation/Views/future-air.jpg) | ![Clinic with beds and a desk](Documentation/Views/clinic-room.jpg) |
+
+![The fifth bulletin is a 1961 supplement on the eastern dormitories](Documentation/Views/board61.jpg)
+
+| Dorm 3 and the early campus | Medical care in Dorm 4 |
+|---|---|
+| ![An illustrated supplement on the two additional buildings](Documentation/Views/page8.jpg) | ![The final page and sources for the clinic](Documentation/Views/page9.jpg) |
 
 ![Dusk between Dorms 3 and 4](Documentation/Views/future-eve.jpg)
 
@@ -201,14 +232,17 @@ python3 Tools/release.py --record
 python3 Tools/release.py
 ```
 
-[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It checks the ten notes, six caption sets, 43 sound assets, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It checks the ten notes, 34 interface graphics, 16 references, six caption sets, 43 sound assets, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ### Development
 
 | Path | Responsibility |
 |---|---|
 | [Archive.json](Assets/Resources/Archive.json) | Chinese, Japanese and English notes and radio captions in that order, sources, crane coordinates and map arrivals |
-| [Walk.cs](Assets/Scripts/Walk.cs) · [Print.cs](Assets/Scripts/Print.cs) · [Atlas.cs](Assets/Scripts/Atlas.cs) | Movement, interaction, saves, field notes and map |
+| [Walk.cs](Assets/Scripts/Walk.cs) · [CampusTouch.jslib](Assets/Plugins/WebGL/CampusTouch.jslib) | Movement, saves, input and Unity Web touch callbacks |
+| [Print.cs](Assets/Scripts/Print.cs) · [Admission.cs](Assets/Scripts/Admission.cs) | Shared type, textures and ink colours, title, ticket prompts, clock and radio captions |
+| [Atlas.cs](Assets/Scripts/Atlas.cs) · [Notebook.cs](Assets/Scripts/Notebook.cs) · [Bulletin.cs](Assets/Scripts/Bulletin.cs) | Interactive maps, spreads, linked articles, guide and last bell |
+| [ink.cjs](Tools/ink.cjs) · [Ink](Assets/Resources/Ink) · [InkImporter.cs](Assets/Editor/InkImporter.cs) | Original print illustrations, brush headings, symbols and Unity texture settings |
 | [Campus.cs](Assets/Scripts/Campus.cs) · [Model.cs](Assets/Scripts/Model.cs) | Scene assembly, shared meshes, colliders and room visibility |
 | [Buildings.cs](Assets/Scripts/Buildings.cs) · [Fixtures.cs](Assets/Scripts/Fixtures.cs) | Architectural bays, stairs, rooms and furniture |
 | [Keepsakes.cs](Assets/Scripts/Keepsakes.cs) | Period props, suspended pages, clocks, banners and stage scenery |
@@ -224,6 +258,17 @@ The scene was created, compiled, traversed and exported using the Unity MCP serv
 
 If you add text, regenerate the static font subsets with `uv run --with fonttools --with brotli Tools/fonts.py`, then rebuild. The helper downloads the upstream font files to temporary storage. No network connection is needed for the in-game assets after the player loads. Opening a citation visits an external website.
 
+### Drawing the interface
+
+The game loads the finished PNGs from [Ink](Assets/Resources/Ink). To edit the illustrations, use Node.js, the [Ma Shan Zheng regular TTF](https://github.com/google/fonts/tree/main/ofl/mashanzheng) and the following commands from the project root. Substitute your path to the font. The script generates the prints locally. Reimport them in Unity and rebuild the Web player.
+
+```sh
+npm install --prefix /tmp/pingleyuan-ink --no-save --package-lock=false @resvg/resvg-js@2.6.2
+NODE_PATH=/tmp/pingleyuan-ink/node_modules node Tools/ink.cjs /path/to/MaShanZheng-Regular.ttf
+```
+
+The two map prints use 2.65 units per world metre with the origin at (324, 303) on the 720 × 476 sheet. Keep [the map overlay](Assets/Scripts/Atlas.cs) and the plan in the generator aligned when changing the grounds. Plates 0–9 follow the archive order.
+
 ### Working with the sounds
 
 The [sound bank](Assets/Resources/Sound) ships with the project. No speech service or model download is needed to build or play. The [archive](Assets/Resources/Archive.json) holds the Mandarin script and Japanese and English captions for each broadcast. Each clip has a directional horn track and a filtered stereo return. The game mixes them according to position and whether the player is inside. Crane notes and the final melody are synthesized in Unity.
@@ -238,6 +283,8 @@ uv run --python 3.12 --with numpy --with scipy --with soundfile --with sherpa-on
 ## Credits
 
 The Mandarin announcements use [Kokoro 82M v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) through [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/kokoro.html), speaker 50 at 0.97 speed. All other sounds, music and effects were composed and synthesized for the game.
+
+The lettering in the printed headings and seals uses [Ma Shan Zheng](https://fonts.google.com/specimen/Ma+Shan+Zheng) under the [SIL Open Font License](Documentation/MaShanZheng-LICENSE.txt).
 
 Independent historical interpretation. Original project code is covered by the [MIT license](LICENSE). The four modified Noto subsets retain their SIL Open Font Licenses. See [Sans SC](Documentation/NotoSansSC-LICENSE.txt), [Sans JP](Documentation/NotoSansJP-LICENSE.txt), [Serif SC](Documentation/NotoSerifSC-LICENSE.txt) and [Serif JP](Documentation/NotoSerifJP-LICENSE.txt). The Unity player runtime and packages retain their respective terms. Historical photographs informed the modelling and remain with their publishers. The [source register](Documentation/History.md) explains each visual inference and credits the original materials.
 
@@ -256,3 +303,4 @@ Independent historical interpretation. Original project code is covered by the [
 [M]: https://edu.sina.com.cn/gaokao/2017-08-31/doc-ifykkfat3193766.shtml
 [N]: https://www.bjut.edu.cn/info/1350/6037.htm
 [O]: https://www.tsinghua.org.cn/info/1954/15946.htm
+[P]: https://sywb.10yan.com/html/20200924/95706.html

@@ -3,21 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <meta name="theme-color" content="#212b2e">
+  <meta name="theme-color" content="#133e3c">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23b83e29'/%3E%3Cpath fill='%23fff1d5' d='M4 12l20 14 18-13-12 23-10 1L8 21l14 8z'/%3E%3C/svg%3E">
   <title>平乐园 1960 · Pingleyuan · 北京工业大学</title>
   <style>
-  *{box-sizing:border-box}html,body,canvas,#loading{width:100%;height:100%;margin:0;overflow:hidden;background:#1d292b;color:#fff1d6}
+  *{box-sizing:border-box}html,body,canvas,#loading{width:100%;height:100%;margin:0;overflow:hidden;background:#133e3c;color:#fff1d6}
   canvas{display:block;outline:none;touch-action:none}
-  #loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 70% 100%,#845954 0%,#374247 55%,#17282d 100%)}
+  #loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 50% 125%,#377168 0%,#143f3c 60%,#092929 100%)}
+  #loading::before{content:"";position:absolute;inset:3.5vmin;border:1px solid #ffce7e99;outline:1px solid #ffce7e70;outline-offset:4px}
+  #loading svg{width:clamp(54px,15vmin,120px);margin-bottom:4vmin}
   h1{font:400 clamp(36px,7vw,88px)/1.1 'Songti SC',STSong,serif;letter-spacing:.2em;margin:0 0 20px .2em}
-  p{font:12px/2 system-ui;letter-spacing:.26em;text-align:center}#track{margin:34px 0 6px;width:240px;height:2px;background:#f9eaca40}
-  #bar{height:100%;background:#ffd3a5;width:0;transition:width .2s}#notice{position:fixed;bottom:1rem;left:0;right:0;text-align:center}
+  p{font:12px/2 system-ui;letter-spacing:.26em;text-align:center}#track{margin:34px 0 6px;width:240px;height:5px;background:#f9eaca40}
+  #bar{height:100%;background:#ffce7e;width:0;transition:width .2s}#notice{position:fixed;bottom:1rem;left:0;right:0;text-align:center}
   </style>
 </head>
 <body>
 <canvas id="game" tabindex="0" aria-label="北京工业大学 · Pingleyuan 1960"></canvas>
-<div id="loading"><h1>平乐园</h1><p>PINGLEYUAN &nbsp;·&nbsp; 1960</p><div id="track"><div id="bar"></div></div><p id="pct">0%</p><p id="notice"></p></div>
+<div id="loading">
+<svg viewBox="0 0 140 108" aria-hidden="true">
+  <circle cx="70" cy="54" r="53" fill="none" stroke="#ffce7e"/><circle cx="70" cy="54" r="49" fill="#c53f24"/>
+  <path fill="#e39a57" d="M58 64 41 5 82 58 137 30 79 83 53 86Z"/>
+  <path fill="#fff0ca" d="M1 53 29 28 60 65 111 11 79 83 52 86 27 42Z"/>
+  <path fill="#f6c781" d="M27 42 60 65 52 86ZM52 86 111 11 79 83Z"/>
+</svg>
+<h1>平乐园</h1><p>PINGLEYUAN &nbsp;·&nbsp; 1960</p><div id="track"><div id="bar"></div></div><p id="pct">0%</p><p id="notice"></p></div>
 <script>
 const canvas=document.querySelector('#game'), loading=document.querySelector('#loading');
 const locale=navigator.language.slice(0,2), msg=(zh,ja,en)=>locale==='zh'?zh:locale==='ja'?ja:en;
@@ -29,7 +38,7 @@ loader.onload=()=>createUnityInstance(canvas,{
  dataUrl:'Build/{{{ DATA_FILENAME }}}', frameworkUrl:'Build/{{{ FRAMEWORK_FILENAME }}}', codeUrl:'Build/{{{ CODE_FILENAME }}}',
  streamingAssetsUrl:'StreamingAssets',companyName:'TastyHeadphones',productName:'Pingleyuan 1960',productVersion:'1.0',
  devicePixelRatio: Math.min(1.5,window.devicePixelRatio||1,2100/Math.max(innerWidth,innerHeight)),
- backgroundColor:'#1d292b'
+ backgroundColor:'#133e3c'
 },p=>{const n=Math.round(p*100)+'%';document.querySelector('#bar').style.width=n;document.querySelector('#pct').textContent=n})
 .then(instance=>{loading.remove();canvas.focus();
  document.addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.repeat&&!e.metaKey&&!e.ctrlKey)instance.SetFullscreen(!document.fullscreenElement?1:0)});

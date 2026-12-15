@@ -2,7 +2,7 @@
 
 [Play](https://tastyheadphones.github.io/bjut-history/) · [Gallery and controls](../README.md) · [中文](zh-Hans.md) · [日本語](ja.md)
 
-The model asks what a student could have seen when classes began in 1960. It treats photographic detail, retrospective testimony and later plans as separate kinds of evidence. The [trilingual archive](../Assets/Resources/Archive.json) supplies the clickable references in the notebook and the radio comparison in the help screen. All source titles in the interface are short descriptive labels. The original publications are in Chinese.
+The model asks what a student could have seen when classes began in 1960. It treats photographic detail, retrospective testimony and later plans as separate kinds of evidence. The [trilingual archive](../Assets/Resources/Archive.json) supplies the links in the notebook, the campus plan, the wall newspapers and the guide. All source titles in the interface are short descriptive labels. The original publications are in Chinese.
 
 ## Establishing the footprint
 
@@ -56,6 +56,12 @@ We could not verify a 1960 BJUT broadcast recording, timetable, script or loudsp
 
 The voice is [synthesized locally](../README.md#working-with-the-sounds) from the Mandarin column. The radio starts with a contact click, three tones and hiss. Its direct sound comes from the modelled horns. A delayed, darker version becomes more prominent indoors. The two distant bell patterns, the eight-note finale, the flute, the ticking mechanism, the room sounds and the five sets of footsteps are original sound design. The recorded preview follows actual play, with a map jump into Dorm 1 and brief fades at the ends.
 
+## Paper and print
+
+[Luo Yi’s 2020 report in Shiyan Evening News][P] describes a private collection of 1950s and 1960s notebooks. The report and Lü Shiyin’s photographs show decorative covers and colour plates. Some notebooks included folding inserts. These details informed the binding, illustrated leaves and creases of the game map. We have no verified example of BJUT stationery from the founding autumn.
+
+The ten prints depict the game’s interpretation of each stop. The plans use the relative positions discussed under [the campus footprint](#establishing-the-footprint), principally [C][C] and [J][J]. Their measurements come from the game. The bulletin issues reuse the cited accounts on the ten pages. The four boards, their locations, the 1961 supplement, the ticket stubs, the crane emblem and the 4:10 stamp are inventions. The Chinese lettering on the cover remains visible in all three languages.
+
 ## Source register
 
 | ID | Original or descriptive title | Use and limitations |
@@ -75,6 +81,7 @@ The voice is [synthesized locally](../README.md#working-with-the-sounds) from th
 | M | [谢莉华 · 宁波一家三代走出5个大学生，入学装备发生大变化][M] | Interview published in 2017. Xie describes her 1962 move to Tsinghua. A comparison for personal belongings only. |
 | N | [祖孙三代北工大人！来听他们的故事][N] | BJUT interview. Yao Jin entered in 1961 and recalls the scarcity of trees. A comparison for the landscape a year after opening. |
 | O | [丁文魁 · 毕业50周年忆清华生活（九）][O] | A student editor remembers radio work at Tsinghua. Period comparison for sound design only. |
+| P | [罗毅 · 老旧笔记本成收藏新宠][P] | 十堰晚报, 24 September 2020. Photographs by 吕世银. Period comparison for materials, illustrations and folding inserts. |
 
 ## Verification
 
@@ -88,7 +95,9 @@ To check a new release, run `python3 Tools/release.py` from the repository root 
 6. Visit 04 in both years. Confirm the player can approach the cart, well and crane without getting stuck at the end of the dormitory. At 09, check the link to Yao Jin’s account [N][N]. Return to the bridge at dusk, turn along the bank and check the reflections of the windows and sky.
 7. Start with sound on. Listen for the first announcement, then cross the bridge and stop on the gravel. Check for a change in footsteps and silence from the shoes when stationary. Open the map during speech and close it to resume. In Dorm 1, compare the filtered announcement with the sound outside. Visit the hall and teaching block for bowls and chalk.
 8. Try R and the *Next broadcast* button in help. Step through all six lines. Switch languages during speech and check the captions above. Mute with B, reload, check the saved setting and turn sound back on. Confirm that a new notice waits for the final bell to finish.
-9. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
+9. Press I near the bridge. Check the first issue and follow a source. Use the left and right arrows to cycle through four issues. Switch to 1961 on the map and find the fifth issue near Dorm 3. Check that reading it leaves the collection unchanged.
+10. Check all three language controls, the 4:10 clock, the guide’s O and P links, both plans and the printed images for entries 01–10. Test a landscape touch viewport. Tap through the title, ticket, guide, bulletin and map, then travel and open a note.
+11. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
 
 [A]: https://www.bjut.edu.cn/xxgk/lsyg.htm
 [B]: https://news.sina.cn/gn/2020-08-24/detail-iivhuipp0390723.d.html?vt=4
@@ -105,3 +114,4 @@ To check a new release, run `python3 Tools/release.py` from the repository root 
 [M]: https://edu.sina.com.cn/gaokao/2017-08-31/doc-ifykkfat3193766.shtml
 [N]: https://www.bjut.edu.cn/info/1350/6037.htm
 [O]: https://www.tsinghua.org.cn/info/1954/15946.htm
+[P]: https://sywb.10yan.com/html/20200924/95706.html
