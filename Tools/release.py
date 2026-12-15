@@ -9,30 +9,45 @@ root = Path(__file__).resolve().parents[1]
 manifest = root / "Documentation" / "release.json"
 data = json.loads((root / "Assets/Resources/Archive.json").read_text(encoding="utf-8"))
 sources = {item["id"]: item for item in data["sources"]}
-assert len(data["entries"]) == 10
-assert list(sources) == list("ABCDEFGHIJKLMNOP")
+assert len(data["entries"]) == 10 and len(data["recent"]) == 8
+entries = data["entries"] + data["recent"]
+diagram = json.loads((root / "Assets/Resources/Present.json").read_text(encoding="utf-8"))
+assert len(diagram["lots"]) == 58
+for locale in ("name", "jp", "en"):
+    labels = {lot[locale] for lot in diagram["lots"]}
+    assert len(labels) == 58 and all(labels)
+for lot in diagram["lots"]:
+    assert lot["n"] > 0 and lot["w"] > 0 and lot["d"] > 0
+    assert 30 < lot["x"] < 1970 and 65 < lot["y"] < 1465
+for entry in data["recent"]:
+    assert abs(entry["x"]) < 388 and abs(entry["z"]) < 277
+    assert (entry["px"]-entry["x"])**2 + (entry["pz"]-entry["z"])**2 < 7.5**2
+assert len(diagram["roads"]) >= 60
+assert list(sources) == list("ABCDEFGHIJKLMNOPQRSTUV")
 for item in sources.values():
     assert item["url"].startswith("https://") and len(item["title"]) == 3
-for record in data["entries"]:
+for record in entries:
     for key in ("name", "text", "place", "note"):
         assert len(record[key]) == 3 and all(record[key]), record
     assert 1 <= len(record["refs"]) <= 3 and set(record["refs"]) <= sources.keys()
-assert set("".join(item["refs"] for item in data["entries"]) + data["broadcastSource"] + data["printSource"]) == set(sources)
+assert set("".join(item["refs"] for item in entries) + data["broadcastSource"] + data["printSource"]) == set(sources)
 assert data["broadcastSource"] == "O"
 assert data["printSource"] == "P"
 art = root / "Assets/Resources/Ink"
-plates = {"Plate"+str(i) for i in range(10)}
+plates = {"Plate"+str(i) for i in range(len(entries))}
 assert {p.stem for p in art.glob("Plate*.png")} == plates
 for name in plates | set("Stamp Masthead Badge Clock School Record Plan Gazette Guide Last Year Autumn Arrow Flight Fold "
-                         "Star West East Compass Locate Chart News Speaker Skip".split()):
+                         "Star West East Campus24 Compass Locate Chart News Speaker Skip".split()):
     p = art / (name+".png")
     assert p.read_bytes()[:8] == bytes.fromhex("89504e470d0a1a0a") and p.with_suffix(".png.meta").is_file(), name
 clips = {"Poplars", "Canal", "Lamps", "Crickets", "FourTen", "Sparrows", "Paper", "Bowls",
-         "Slate", "Yard", "Recess"}
+         "Slate", "Yard", "Recess", "Avenue", "Keyboard"}
 for surface in ("Plank", "Grass", "Gravel", "Tile", "Stair"):
     clips.update(surface+str(n) for n in range(4))
-assert len({b["clip"] for b in data["broadcasts"]}) == len(data["broadcasts"]) == 6
-for notice in data["broadcasts"]:
+announcements = data["broadcasts"] + data["messages"]
+assert len(data["broadcasts"]) == 6 and len(data["messages"]) == 4
+assert len({b["clip"] for b in announcements}) == len(announcements)
+for notice in announcements:
     assert len(notice["caption"]) == 3 and all(notice["caption"])
     clips.update(notice["clip"]+layer for layer in ("Horn", "Return"))
 sounds = root / "Assets/Resources/Sound"
@@ -70,4 +85,4 @@ else:
         if now[part] != value:
             sys.exit(f"{part} changed. Rebuild the player, then run Tools/release.py --record")
     assert now == json.loads(manifest.read_text())
-print(f"Checked WebGL files, project fingerprints, 10 illustrated trilingual notes, 6 broadcasts, {len(clips)} sounds and {len(sources)} references.")
+print(f"Checked WebGL files, project fingerprints, 58 building entries, 18 illustrated trilingual notes, 10 broadcasts, {len(clips)} sounds and {len(sources)} references.")

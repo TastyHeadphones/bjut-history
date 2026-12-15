@@ -6,7 +6,7 @@ public static class Yard
 {
     public static readonly Vector3 Horns=V(-14.6f,7.61f,10.5f);
     const int Iron=0x393a34, Cedar=0x7b5030, Red=0xd03924, Milk=0xf9dfa7;
-    static void Bicycle(Model m,float x,float z,float angle) {
+    public static void Bicycle(Model m,float x,float z,float angle,bool shared=false) {
         var b=m.Child("Bicycle",V(x,0,z),angle);
         for(int k=-1;k<=1;k+=2) {
             var center=V(.57f*k,.382f,0);
@@ -17,6 +17,7 @@ public static class Yard
             }
         }
         var chain=V(0,.31f,0);var saddle=V(-.15f,.884f,0);var head=V(.38f,.905f,0);
+        if(shared){b.Box(.53f,.98f,0,.49f,.28f,.41f,0x30a5c9);b.Beam(chain,head,.095f,0xffb729);b.Box(-.56f,.725f,0,.62f,.124f,.119f,0xffb729);}
         b.Beam(V(-.57f,.38f,0),saddle,.031f,Iron);
         b.Beam(V(-.57f,.38f,0),chain,.04f,Iron);
         b.Beam(saddle,head,.043f,Iron);b.Beam(chain,head,.041f,Iron);

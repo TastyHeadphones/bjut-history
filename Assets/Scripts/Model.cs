@@ -13,10 +13,11 @@ public sealed class Model
     public const int Dirt=1, Wood=2, Brick=3, Tile=4, Lit=5, Grass=6, Leaf=7, Water=8,
                      Check=9, Chalk=10, Glass=11, Enamel=12, Veil=13, ShadePass=14,
                      Mote=15, PaperLeaf=16, Transom=17, Gravel=18, Masonry=19,
-                     Banner=20, Linen=21, Reed=22, AutumnLeaf=23, Pigeon=24, Pool=25, Kite=26, Ribbon=27, Lantern=28;
+                     Banner=20, Linen=21, Reed=22, AutumnLeaf=23, Pigeon=24, Pool=25, Kite=26, Ribbon=27, Lantern=28, Crown=31;
     readonly List<Vector3> verts = new(), normals = new(), hull = new();
     readonly List<Color32> colors = new();
     readonly List<Vector2> data = new();
+    readonly List<int> foliage=new();
     readonly List<int> indices = new(), panes = new(), col = new();
     public readonly GameObject root;
     readonly Material paint, glass;
@@ -43,6 +44,7 @@ public sealed class Model
     public void Quad(Vector3 a,Vector3 b,Vector3 c,Vector3 d,int color,int mat=0,float ao=1,float top=1) {
         Vector3 n=Vector3.Cross(b-a,c-a).normalized;
         var dye=Dye(color);
+        if(mat==Crown)foliage.Add(verts.Count);
         Indices(mat==Glass?panes:indices,verts.Count);
         Point(a,n,dye,mat,ao);Point(b,n,dye,mat,ao);
         Point(c,n,dye,mat,top);Point(d,n,dye,mat,top);
@@ -152,6 +154,13 @@ public sealed class Model
             if(verts.Count>=65535)mesh.indexFormat=IndexFormat.UInt32;
             mesh.SetVertices(verts);mesh.SetNormals(normals);
             mesh.SetColors(colors);mesh.SetUVs(0,data);
+            if(foliage.Count!=0) {
+                var uv=new Vector2[verts.Count];
+                foreach(int i in foliage) {
+                    uv[i]=Vector2.left;uv[i+1]=Vector2.down;uv[i+2]=Vector2.right;uv[i+3]=Vector2.up;
+                }
+                mesh.uv2=uv;
+            }
             mesh.subMeshCount=panes.Count==0?1:2;
             mesh.SetTriangles(indices,0);
             if(panes.Count!=0)mesh.SetTriangles(panes,1);

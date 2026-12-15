@@ -12,6 +12,13 @@ public partial class Walk
         int closest=0;
         var pos=walker.position;pos.y=0;
         distance=float.MaxValue;
+        if(modern) {
+            for(int j=0;j<Present.Boards.Length;j++){
+                float dist=Vector3.Distance(pos,Present.Boards[j]);
+                if(dist<distance){closest=j/2;distance=dist;}
+            }
+            return closest;
+        }
         for(int i=0;i<Courts.Boards.Length+(year?1:0);i++) {
             float d=Vector3.Distance(pos,i<Courts.Boards.Length?Courts.Boards[i]:V(94,0,44));
             if(d<distance){closest=i;distance=d;}
@@ -26,7 +33,12 @@ public partial class Walk
         int count=year?5:4;
         spread=(spread+count+direction)%count;
     }
-    string Topic()=>spread switch {
+    string Topic()=>modern?spread switch {
+        0=>T("广场与书架","広場と書架","Plaza and library"),
+        1=>T("银杏树下","銀杏の下で","Under the ginkgos"),
+        2=>T("午后的校园","午後の学内","After lunch"),
+        _=>T("湖边的回声","湖畔の残響","Echoes by the lake")
+    }:spread switch {
         0=>T("新生报到","新入生の到着","New arrivals"),
         1=>T("宿舍生活","寮生活","Dormitory life"),
         2=>T("井与食堂","井戸と食堂","Well and dining hall"),
@@ -48,8 +60,8 @@ public partial class Walk
         Rule(x+1014,y+49,30,Alpha(Cream,.58f));
         if(Word(x+1023,y+43,112,T("关闭   ×","閉じる  ×","Close  ×"),Cream,18))Close();
         for(int side=0;side<2;side++){
-            int id=Article[2*spread+side];
-            var e=book.entries[id];
+            int id=modern?2*spread+side:Article[2*spread+side];
+            var e=Entries[id];
             float a=x+49+side*552,b=y+117;
             Shadow(a,b,522,492);
             Stock(a,b,522,492,side==0?Cream:Paper);
@@ -59,7 +71,7 @@ public partial class Walk
                 Dot(pin+2,b+19,9,Alpha(Pine,.46f));Dot(pin,b+17,8,Vermilion);Dot(pin-2,b+15,2,Gold);
             }
             Text(a+20,b+36,482,54,e.name[lang],27,Ink,true,Mid);
-            Art("Plate"+id,a+136,b+94,250,162);
+            Art("Plate"+(id+(modern?10:0)),a+136,b+94,250,162);
             Frame(a+132,b+90,258,170,Sea);
             for(int j=0;j<2;j++){
                 float col=a+25+j*384;
@@ -88,12 +100,15 @@ public partial class Walk
         Art("Guide",x+62,y+42,294,83,Cream);
         Banner(x+42,y+143,331,T("平 乐 园","遊び方","How to play"),Gold);
         Art("Plate5",x+40,y+201,337,218);
-        Text(x+46,y+445,327,188,T(
+        Text(x+46,y+445,327,188,modern?T("沿着银杏大道寻找八只纸鹤。按 E 或点「拾取」收进手记。地图中可跳转、重读，或切换到六十年代。两段旅程的进度分别保存。",
+            "キャンパスに戻った八羽の鶴を E または「拾う」で集めます。地図で移動、再読、年代の切り替えができます。進行状況は別々に保存されます。",
+            "Follow the numbers to eight returning cranes. Press E or tap Take to read. Travel, reread or change eras on the map. The two collections save separately."):T(
             "跟随编号，走近纸鹤，按 E 或点「拾取」读一页手记。收集八页即可听到放学铃。地图可跳转，也能重读。切换到1961年可参观三、四号宿舍。",
             "番号をたどり、折り鶴のそばで E または「拾う」を押すと手帳が開きます。八羽集めると鐘が鳴ります。地図で移動や再読ができます。1961年に切り替えると三・四号寮も訪ねられます。",
             "Follow a number to a crane. Press E or tap Take to file its page. Gather eight to hear the bell. Use the map to travel or reread a page. Switch to 1961 there to visit Dorms 3 and 4."),19,Cream,false,TextAnchor.UpperLeft,true);
         Line(x+54,y+655,65,Gold);
-        Art("Year",x+134,y+640,103,30,Gold);
+        if(modern||year)Text(x+134,y+633,103,43,DateLabel,22,Gold,true,Mid);
+        else Art("Year",x+134,y+640,103,30,Gold);
         Dot(x+247,y+655,2,Gold);
         Art("Autumn",x+257,y+640,27,30,Gold);
         Line(x+297,y+655,65,Gold);
@@ -107,7 +122,7 @@ public partial class Walk
         }
         Pair(0,"W A S D   /   Shift",T("行走、快走 · 触屏拖动左侧","歩く・走る  タッチは左側","Walk or run   /   Left thumb to move"));
         Pair(1,"←  ↑  ↓  →",T("环顾 · 拖动鼠标或右侧触屏","視点  マウスまたは右側をドラッグ","Look   /   Drag the mouse or right thumb"));
-        Pair(2,"M   /   E",T("地图和手记  /  互动","地図と手帳  /  調べる","Map and notes   /   Interact"));
+        Pair(2,"M   /   E   /   T",T("地图  /  互动  /  切换年代（地图或标题）","地図  /  調べる  /  年代（地図か表紙）","Map  /  Interact  /  Era on map or title"));
         Pair(3,"I   /   ←  →",T("查看最近的板报  /  翻阅","近くの掲示板  /  前後の号へ","Nearest bulletin   /   Change issue"));
         Pair(4,"L   /   B   /   H",T("语言  /  声音  /  隐藏界面","言語  /  音  /  表示切替","Language   /   Sound   /   Hide interface"));
         Pair(5,"R   /   G",T("下一条广播  /  游园须知","次の放送  /  遊び方","Next broadcast   /   How to play"));
@@ -116,7 +131,7 @@ public partial class Walk
         Text(x,y+431,618,74,T("广播词为虚构，普通话合成语音配三语字幕。手记、插图与印章均为创作。时代参考见下。",
             "放送は創作で、中国語の合成音声に三言語の字幕が付きます。手帳、挿絵、印章は創作です。時代背景の参考資料はこちら。",
             "The fictional broadcasts use a synthetic Mandarin voice with trilingual captions. The notebook, illustrations and seals are original designs. Period references below."),17,Muted,false,Left,true);
-        Reference(x,y+512,622,book.broadcastSource[0],38);
+        Reference(x,y+512,622,modern?'Q':book.broadcastSource[0],38);
         Reference(x,y+550,622,book.printSource[0],38);
         if(previous!=ScreenMode.Title){
             if(Button(x+205,y+614,226,56,T("下一条广播   R","次の放送   R","Next broadcast   R"),false,17))NextBroadcast();
@@ -134,9 +149,13 @@ public partial class Walk
             Art("Flight",cx+520*a-w/2+8*Cos(t),y-123+250*a*a+13*Sin(t),w,w*.65f);
         }
         Art("Last",cx-223,y-16,446,167,Cream);
-        Banner(cx-302,y+181,604,T("一九六〇年 · 秋","放課後の鐘","The last bell"),Gold);
-        Text(cx-562,y+241,1124,61,T("风吹过空教室，八只纸鹤飞向了明年。","教室を風が抜け、八羽の鶴は来年へ飛び立った。","A breeze through an empty room. Eight cranes fly into next year."),23,Cream,true,Mid);
+        Banner(cx-302,y+181,604,T(Season(year),"放課後の鐘","The last bell"),Gold);
+        Text(cx-562,y+241,1124,61,modern?T("翻开那本遗失的手记，扉页上写着你的名字。","落とし物の手帳を開くと、最初のページに君の名前があった。","You open the lost notebook. Your name is on the first page."):T("风吹过空教室，八只纸鹤飞向了明年。","教室を風が抜け、八羽の鶴は来年へ飛び立った。","A breeze through an empty room. Eight cranes fly into next year."),23,Cream,true,Mid);
         if(Button(cx-262,y+354,247,61,T("继续漫步","散策を続ける","Keep exploring")))Close();
-        if(Button(cx+15,y+354,247,61,T("去1961年   →","1961年へ   →","Visit 1961   →"),true))Travel(8);
+        if(modern) {
+            if(Button(cx+15,y+354,247,61,T("回到1960年","1960年へ","Return to 1960"),true)){
+                SelectEra(0,false);Travel(0);
+            }
+        }else if(Button(cx+15,y+354,247,61,T("去1961年   →","1961年へ   →","Visit 1961   →"),true))Travel(8);
     }
 }

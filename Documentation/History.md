@@ -2,7 +2,7 @@
 
 [Play](https://tastyheadphones.github.io/bjut-history/) · [Gallery and controls](../README.md) · [中文](zh-Hans.md) · [日本語](ja.md)
 
-The model asks what a student could have seen when classes began in 1960. It treats photographic detail, retrospective testimony and later plans as separate kinds of evidence. The [trilingual archive](../Assets/Resources/Archive.json) supplies the links in the notebook, the campus plan, the wall newspapers and the guide. All source titles in the interface are short descriptive labels. The original publications are in Chinese.
+The model asks what a student could have seen when classes began in 1960 and how the same campus might feel in [the 2020s](#the-2020s-campus). It treats photographic detail, retrospective testimony and later plans as separate kinds of evidence. The [trilingual archive](../Assets/Resources/Archive.json) supplies the links in the notebook, the campus plan, the wall newspapers and the guide. All source titles in the interface are short descriptive labels. The original publications are in Chinese.
 
 ## Establishing the footprint
 
@@ -60,7 +60,28 @@ The voice is [synthesized locally](../README.md#working-with-the-sounds) from th
 
 [Luo Yi’s 2020 report in Shiyan Evening News][P] describes a private collection of 1950s and 1960s notebooks. The report and Lü Shiyin’s photographs show decorative covers and colour plates. Some notebooks included folding inserts. These details informed the binding, illustrated leaves and creases of the game map. We have no verified example of BJUT stationery from the founding autumn.
 
-The ten prints depict the game’s interpretation of each stop. The plans use the relative positions discussed under [the campus footprint](#establishing-the-footprint), principally [C][C] and [J][J]. Their measurements come from the game. The bulletin issues reuse the cited accounts on the ten pages. The four boards, their locations, the 1961 supplement, the ticket stubs, the crane emblem and the 4:10 stamp are inventions. The Chinese lettering on the cover remains visible in all three languages.
+The first ten prints depict the game’s interpretation of each stop. The plans use the relative positions discussed under [the campus footprint](#establishing-the-footprint), principally [C][C] and [J][J]. Their measurements come from the game. The bulletin issues reuse the cited accounts on the ten pages. The four boards, their locations, the 1961 supplement, the ticket stubs, the crane emblem and the 4:10 stamp are inventions. The Chinese lettering on the cover remains visible in all three languages.
+
+## The 2020s campus
+
+[Visit the modern walk](https://tastyheadphones.github.io/bjut-history/?era=2024) · [Screenshots and controls](../README.md#the-2020s-walk)
+
+**Why autumn 2024?** The [graduate admissions office’s post of 28 February 2024][V] links to the [Pingleyuan plan][Q]. The plan itself carries no survey date. We chose 2024 for the story. Buildings and labels on the live plan may have changed since then.
+
+**What the map covers.** The [game layout](../Assets/Resources/Present.json) approximates the positions of the buildings, streets, running tracks, western annex and lake on the university plan. With north at the top, a pixel in the 2048 × 1489 reference image corresponds to 0.4 metres in the game. This is a drawing convention. Measured site dimensions were unavailable. The 58 directory entries include 14 numbered dormitories. Attached wings and some adjoining services share an entry. Seventeen smaller outbuildings and connecting volumes help define the skyline. The directory counts places you can enter and makes no claim to be a complete inventory of structures.
+
+**What the photographs show.** The [admissions photographs][R] guided the red sides of the Science Building, the library fins, the curved glass of the gymnasium and the reflections at Moon Lake. [BJUT’s history][A] records the 2005 art school merger and the 2008 Olympic events. The [university’s account of its trees][T] places early ginkgos on the east–west avenue. The spacing, golden canopy and falling leaves are artistic choices.
+
+**Inside the doors.** [The library][S] describes the expanded Yifu Library reopening in September 2019 with over 3,600 seats. A [December 2023 report][U] describes examinations in Teaching Buildings 1 and 2 and a ground-floor meal at the Student Service Center. These accounts informed the uses of the rooms. We designed a walkable ground floor for each directory entry, including a reading room, teaching spaces, dining counters, a studio and badminton courts. The floor plans, door positions, furnishings and screen contents are interpretations. Upper floors and ancillary structures have exteriors only.
+
+**Campus radio.** The four modern messages below are original scripts, voiced in Mandarin. No recording or official timetable was used. The notebook at the lake echoes the one on the bridge. The new map, eight illustrated pages, kiosks, bicycles, sounds and evening light belong to the imagined walk.
+
+| No. | 中文 · Spoken script | 日本語 | English |
+|---|---|---|---|
+| 01 | 同学们，下午好。现在是北京时间，十六点十分。 | 皆さん、こんにちは。北京時間の午後四時十分です。 | Good afternoon. The time in Beijing is 16:10. |
+| 02 | 逸夫图书馆内，请将手机调至静音，轻声交谈。 | 逸夫図書館では携帯電話を消音にし、お静かにお願いします。 | Please silence your phones and speak softly in Yifu Library. |
+| 03 | 银杏大道上落叶较多。骑车的同学，请减速慢行。 | 銀杏並木に落ち葉が積もっています。自転車は速度を落としてください。 | Fallen leaves cover Ginkgo Avenue. Please slow down on your bikes. |
+| 04 | 失物招领。谁在月亮湖边，遗落了一本，一九六零年的手记？ | 落とし物です。月亮湖のほとりに、1960年の手帳を忘れた方はいませんか。 | Lost and found. Did someone leave a notebook from 1960 beside Moon Lake? |
 
 ## Source register
 
@@ -82,6 +103,12 @@ The ten prints depict the game’s interpretation of each stop. The plans use th
 | N | [祖孙三代北工大人！来听他们的故事][N] | BJUT interview. Yao Jin entered in 1961 and recalls the scarcity of trees. A comparison for the landscape a year after opening. |
 | O | [丁文魁 · 毕业50周年忆清华生活（九）][O] | A student editor remembers radio work at Tsinghua. Period comparison for sound design only. |
 | P | [罗毅 · 老旧笔记本成收藏新宠][P] | 十堰晚报, 24 September 2020. Photographs by 吕世银. Period comparison for materials, illustrations and folding inserts. |
+| Q | [北京工业大学平乐园校区总平面图][Q] | BJUT. Building labels and the relative locations of grounds, roads and facilities. |
+| R | [校园影像][R] | BJUT undergraduate admissions. Architectural and landscape photographs. |
+| S | [图书馆资源][S] | BJUT Library. Expansion, reopening and study places. |
+| T | [校花校树][T] | BJUT. Campus trees and the east–west avenue. |
+| U | [今天，图书馆空了][U] | The Beijing News, 23 December 2023, hosted by BJUT. Classrooms and lunch on an exam day. |
+| V | [校园地图][V] | BJUT graduate admissions, 28 February 2024. Dated link to the campus plan. |
 
 ## Verification
 
@@ -97,7 +124,9 @@ To check a new release, run `python3 Tools/release.py` from the repository root 
 8. Try R and the *Next broadcast* button in help. Step through all six lines. Switch languages during speech and check the captions above. Mute with B, reload, check the saved setting and turn sound back on. Confirm that a new notice waits for the final bell to finish.
 9. Press I near the bridge. Check the first issue and follow a source. Use the left and right arrows to cycle through four issues. Switch to 1961 on the map and find the fifth issue near Dorm 3. Check that reading it leaves the collection unchanged.
 10. Check all three language controls, the 4:10 clock, the guide’s O and P links, both plans and the printed images for entries 01–10. Test a landscape touch viewport. Tap through the title, ticket, guide, bulletin and map, then travel and open a note.
-11. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
+11. Start at the [2020s title](https://tastyheadphones.github.io/bjut-history/?era=2024). Open Buildings on the map, search for the library in each language and travel to its entrance. Walk forward into the reading room. Check the other directory entrances and return to Field notes.
+12. Visit the eight modern stops. Check the broadcasts, illustrated pages, kiosk links and ending. Return to the bridge and check the earlier notes. Reload and reset the modern collection. Verify that the earlier collection remains.
+13. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
 
 [A]: https://www.bjut.edu.cn/xxgk/lsyg.htm
 [B]: https://news.sina.cn/gn/2020-08-24/detail-iivhuipp0390723.d.html?vt=4
@@ -115,3 +144,9 @@ To check a new release, run `python3 Tools/release.py` from the repository root 
 [N]: https://www.bjut.edu.cn/info/1350/6037.htm
 [O]: https://www.tsinghua.org.cn/info/1954/15946.htm
 [P]: https://sywb.10yan.com/html/20200924/95706.html
+[Q]: https://www.bjut.edu.cn/dxwh/gddt1.htm
+[R]: https://admissions.bjut.edu.cn/xysh/bgdyx/xydt.htm
+[S]: https://lib.bjut.edu.cn/zy.htm
+[T]: https://www.bjut.edu.cn/dxwh/xhxs.htm
+[U]: https://www.bjut.edu.cn/info/1352/7849.htm
+[V]: https://yanzhao.bjut.edu.cn/info/1021/1178.htm

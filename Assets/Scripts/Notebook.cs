@@ -27,7 +27,7 @@ public partial class Walk
         GUI.matrix=matrix;
     }
     void Page() {
-        var e=book.entries[focus];
+        var e=Entries[focus];
         Dim(.59f);
         float x=cx-585,y=cy-344;
         const float w=1170,h=688;
@@ -59,7 +59,7 @@ public partial class Walk
         Shadow(l+5,y+184,482,323);
         Box(l+4,y+182,482,323,Dye(0xfff9e4));
         Frame(l+4,y+182,482,323,Alpha(Muted,.5f));
-        Art("Plate"+focus,l+16,y+194,458,297);
+        Art("Plate"+(focus+(modern?10:0)),l+16,y+194,458,297);
         Dust(l+16,y+194,458,297,.067f);
         for(int i=0;i<2;i++){
             float tx=l+40+i*410,ty=y+201;

@@ -1,0 +1,128 @@
+using UnityEngine;
+using System.Collections.Generic;
+using static UnityEngine.Mathf;
+using static Model;
+
+// Each diagram point is shared with the illustrated inset in Tools/present.cjs.
+// This is a walking scale, not a claim about a surveyed distance.
+[System.Serializable] public class Footprint {
+    public float x,y,w,d;
+    public Vector3 Origin=>Present.At(x,y);
+    public float Width=>w*Present.Unit;
+    public float Depth=>d*Present.Unit;
+}
+[System.Serializable] public sealed class Lot : Footprint {
+    public string kind,name,jp,en;
+    public int n;
+    public Footprint[] wings;
+    public float Clear=>kind switch {
+        "library"=>6.75f, "arena"=>15, "business"=>13.6f, "theatre" or "swim" or "court"=>8.4f, _=>4.35f
+    };
+    public float Edge(Vector3 p) {
+        var r=p-Origin;
+        float u=Abs(r.x)*2/Width,v=Abs(r.z)*2/Depth;
+        return kind=="arena"?(1-Sqrt(u*u+v*v))*Depth*.5f:Min((1-u)*Width,(1-v)*Depth)*.5f;
+    }
+}
+[System.Serializable] public sealed class Lane {
+    public float x,y,a,b,w;
+    public Vector3 Start=>Present.At(x,y);
+    public Vector3 End=>Present.At(a,b);
+}
+[System.Serializable] public sealed partial class Present {
+    public const float Unit=.4f;
+    const int White=0xece9da,Stone=0xacaeaa,Steel=0x354451,Jade=0x248990,Scarlet=0xbc3936,
+        Amber=0xffd889,Ice=0xc2f6ff,Screen=0x276891,Concrete=0xccc9c4,Patio=0xc5b8a6,Facade=29,Mirror=30;
+    public Lot[] lots;
+    public Lane[] roads;
+    public Footprint[] aux;
+    public static Vector3 At(float x,float y)=>V((x-1000)*Unit,0,(765-y)*Unit);
+    public static readonly Vector3 Lake=At(1468,1054);
+    public static readonly Vector3[] Boards={At(686,1261),At(717,934),At(808,640),At(565,382),
+        At(766,237),At(1375,926),At(1502,1086),At(1217,1389)};
+    readonly List<GameObject> rooms=new();
+    public GameObject root {get;private set;}
+    public Lot RoomAt(Vector3 p,float margin=0) {
+        foreach(var lot in lots)if(p.y<lot.Clear+.3f&&lot.Edge(p)>-margin)return lot;
+        return null;
+    }
+    public void Cull(Vector3 p) {
+        for(int i=0;i<lots.Length;i++) {
+            bool open=lots[i].Edge(p)>-24;
+            if(open!=rooms[i].activeSelf)rooms[i].SetActive(open);
+        }
+    }
+    public bool Paved(Vector3 p) {
+        p.y=0;
+        foreach(var road in roads) {
+            var u=road.End-road.Start;
+            var r=p-road.Start;
+            if((r-u*Clamp01(Vector3.Dot(u,r)/u.sqrMagnitude)).magnitude<road.w*Unit*.5f+.8f)return true;
+        }
+        return p.x> -178&&p.x< -105&&p.z< -166 || (p-Lake).magnitude<18;
+    }
+    public void Build(Model parent) {
+        var old=Random.state;Random.InitState(202410);
+        var site=parent.Child("Pingleyuan • 2020s",Vector3.zero);
+        root=site.root;
+        var m=site.Child("Autumn campus",Vector3.zero);
+        m.Box(0,-.22f,0,855,.44f,610,0x809758,Dirt);
+        for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)
+            m.Barrier(i*284,-.22f,j*203,284,.44f,203);
+        for(int k=-1;k<=1;k+=2) {
+            for(int j=-1;j<=1;j+=2){
+                m.Barrier(388*k,4,140*j,1,8,280);
+                m.Barrier(197*j,4,280*k,394,8,1);
+            }
+            for(int j=0;j<43;j++) {
+                float height=R(19,69),a=-415+20*j;
+                m.Box(a,height/2,k*R(292,333),R(13,23),height,19,0xc4bdb6,Facade);
+                m.Box(k*R(399,430),height/2,a,22,height,R(13,21),0xc5c3c1,Facade);
+            }
+        }
+        void Plaza(float x,float y,float w,float d,int dye) {
+            var p=At(x,y);m.Box(p.x,.01f,p.z,w*Unit,.014f,d*Unit,dye,Tile);
+        }
+        Plaza(673,1302,183,204,Patio);
+        Plaza(674,999,190,104,Concrete);
+        Plaza(676,712,139,61,Concrete);
+        Plaza(754,451,128,100,Patio);
+        Plaza(1375,941,123,56,Patio);
+        Plaza(751,240,117,28,Concrete);
+        Plaza(1208,1368,288,107,Concrete);
+        Plaza(521,455,268,98,Concrete);
+        int idx=0;
+        foreach(var road in roads) {
+            var axis=road.End-road.Start;
+            var u=Vector3.Cross(Vector3.up,axis.normalized);
+            float w=road.w*Unit,level=.023f+.00008f*idx++;
+            var p=(road.Start+road.End)/2;
+            m.Cuboid(p+Vector3.up*level,u*w,V(0,.013f,0),axis+axis.normalized*(w*.46f),w>6?0x646c76:0xa79f91,Pool);
+            if(w<6)continue;
+            for(int k=-1;k<=1;k+=2) {
+                m.Cuboid(p+u*(w*.5f+.05f)*k+Vector3.up*.049f,u*.28f,V(0,.099f,0),axis,Stone);
+                m.Cuboid(p+u*(w*.5f-.25f)*k+Vector3.up*.04f,u*.095f,V(0,.003f,0),axis,White);
+            }
+            for(float d=1;d<axis.magnitude-2;d+=5.4f)
+                m.Cuboid(road.Start+Vector3.up*.039f+axis.normalized*d,u*.104f,V(0,.004f,0),axis.normalized*2.2f,0xe5be77);
+        }
+        foreach(var a in aux)Wing(m,a,4.65f,0xc9bbae);
+        for(int i=0;i<lots.Length;i++) {
+            var lot=lots[i];
+            var building=site.Child(lot.name,lot.Origin);
+            var room=building.Child(lot.name+" · interior",Vector3.zero);
+            if(lot.kind=="arena")Arena(building,room,lot);
+            else Shell(building,room,lot);
+            rooms.Add(room.Finish());building.Finish();
+        }
+        m.root.layer=Garden.WaterLayer; // Omit the underside of the terrain in the reflection.
+        m.Finish(false);
+        Landscape(site);Sports(site);FurnishGrounds(site);
+        Random.state=old;
+    }
+    static void Wing(Model site,Footprint wing,float h,int c) {
+        Vector3 p=wing.Origin;
+        site.Block(p.x,h/2,p.z,wing.Width,h,wing.Depth,c,Facade);
+        site.Box(p.x,h,p.z,wing.Width+.28f,.25f,wing.Depth+.26f,Stone);
+    }
+}

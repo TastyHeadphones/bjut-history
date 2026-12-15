@@ -7,9 +7,11 @@ using static UnityEngine.Mathf;
 public sealed class Soundscape
 {
     readonly List<AudioSource> channels=new();
-    readonly AudioSource wind,canal,lamps,flute,insects,horn,echo,bell,birds,room,feet,cranes;
-    readonly AudioClip[] notes=new AudioClip[10], calls=new AudioClip[2], details=new AudioClip[3];
-    readonly AudioClip[] direct,returns;
+    readonly AudioSource wind,canal,lamps,flute,insects,horn,echo,bell,birds,room,feet,cranes,avenue;
+    readonly AudioClip[] notes=new AudioClip[10], calls=new AudioClip[2], details=new AudioClip[4];
+    AudioClip[] direct,returns;
+    readonly AudioClip[] past,oldEcho,today,newEcho;
+    Present modern;
     readonly AudioClip ending;
     enum Ground { Plank, Gravel, Grass, Tile, Stair }
     readonly AudioClip[,] steps=new AudioClip[5,4];
@@ -21,7 +23,7 @@ public sealed class Soundscape
     float Between(float low,float high)=>Lerp(low,high,(float)random.NextDouble());
 
     static AudioClip Load(string name)=>Resources.Load<AudioClip>("Sound/"+name);
-    public Soundscape(GameObject ear,Transform site,Broadcast[] lines) {
+    public Soundscape(GameObject ear,Transform site,Broadcast[] lines,Broadcast[] second) {
         AudioSource Channel(GameObject obj) {
             var s=obj.AddComponent<AudioSource>();
             s.playOnAwake=false;
@@ -49,7 +51,14 @@ public sealed class Soundscape
         birds=Point("Across the bank",new Vector3(-26,9,79),.86f);
         birds.clip=Load("Sparrows");
         room=Channel(ear);feet=Channel(ear);cranes=Channel(ear);
-        direct=new AudioClip[lines.Length];returns=new AudioClip[lines.Length];
+        avenue=Loop("Avenue");
+        direct=past=new AudioClip[lines.Length];returns=oldEcho=new AudioClip[lines.Length];
+        today=new AudioClip[second.Length];newEcho=new AudioClip[second.Length];
+        for(int i=0;i<second.Length;i++){
+            today[i]=Load(second[i].clip+"Horn");
+            newEcho[i]=Load(second[i].clip+"Return");
+        }
+        details[3]=Load("Keyboard");
         for(int i=0;i<lines.Length;i++){
             direct[i]=Load(lines[i].clip+"Horn");
             returns[i]=Load(lines[i].clip+"Return");
@@ -61,6 +70,17 @@ public sealed class Soundscape
         ending=Score(notes);
     }
 
+    public void Era(Present plan) {
+        if(modern==plan)return;
+        modern=plan;
+        bool now=plan!=null;
+        direct=now?today:past;returns=now?newEcho:oldEcho;
+        horn.Stop();echo.Stop();room.Stop();bell.Stop();birds.Stop();cranes.Stop();
+        requested=paused=false;playing=lastRoom=-1;next=0;airIn=1.4f;endingFor=0;
+        horn.transform.position=now?Present.At(798,657)+Vector3.up*5:Yard.Horns;
+        bell.transform.position=now?Present.At(564,358)+Vector3.up*13:new Vector3(-48,13,-29);
+        birds.transform.position=now?Present.Lake+Vector3.up*7:new Vector3(-26,9,79);
+    }
     public void Begin(bool on) {
         Stop();
         active=true;Enable(on);
@@ -123,14 +143,16 @@ public sealed class Soundscape
     public void Listen(Vector3 p,float covered,bool year,bool walking,int collected) {
         if(!active)return;
         float dt=Time.unscaledDeltaTime;
-        inside=MoveTowards(inside,Gallery(p,year)?1:covered,dt*1.45f);
+        inside=MoveTowards(inside,modern==null&&Gallery(p,year)?1:covered,dt*1.45f);
         endingFor=Max(0,endingFor-dt);
         Programme(walking,dt);
         float level=endingFor>0?.33f:!walking?.56f:playing>=0?.65f:1;
         duck=MoveTowards(duck,level,dt*1.52f);
         float outside=1-inside;
         float bank=1-SmoothStep(0,1,(Abs(p.z-Garden.CanalZ)-5)/19);
+        if(modern!=null)bank=1-SmoothStep(0,1,(Vector3.Distance(p,Present.Lake)-13)/22);
         float late=SmoothStep(0,1,(collected-2)/6f);
+        avenue.volume=modern!=null?duck*(.051f+outside*.47f):0;
         wind.volume=duck*(.13f+.77f*outside);
         canal.volume=duck*bank*outside*.83f;
         insects.volume=duck*late*outside*.83f;
@@ -140,12 +162,14 @@ public sealed class Soundscape
 
         float yard=1-Clamp01(Vector3.Distance(p,bell.transform.position)/168);
         bell.volume=(.47f+yard*.47f)*(1-inside*.57f)*(playing>=0?.26f:1);
-        float near=1-Clamp01(Vector3.Distance(p,Yard.Horns)/146);
+        float near=1-Clamp01(Vector3.Distance(p,horn.transform.position)/146);
         float fade=requested?0:1;
         horn.volume=MoveTowards(horn.volume,fade*(.47f+.28f*near)*(1-.78f*inside),dt*6);
         echo.volume=MoveTowards(echo.volume,fade*(.38f-.15f*near+.26f*inside),dt*6);
 
         int here=inside<.55f?-1:p.z<0?1:Hall(p)?2:0;
+        if(modern!=null&&here>=0)here=modern.RoomAt(p)?.kind switch {
+            "dining"=>2,"studio" or "lab"=>3,"class" or "court" or "arena"=>1,_=>0};
         if(here!=lastRoom) {
             lastRoom=here;detailIn=Between(1.46f,3.26f);
             if(here>=0)room.clip=details[here];
@@ -159,7 +183,8 @@ public sealed class Soundscape
 
     public void Footstep(Vector3 p,float covered,bool year,bool run) {
         Ground surface;
-        if(covered>.44f || Gallery(p,year)){
+        if(modern!=null)surface=covered>.44f?Ground.Tile:modern.Paved(p)?Ground.Gravel:Ground.Grass;
+        else if(covered>.44f || Gallery(p,year)){
             float x=Hall(p)?41.65f:p.x>0?96.88f:-45.12f;
             float z=Hall(p)?40:p.z<0?-40:p.z>44?62:27;
             bool stair=Abs(p.x-x)<1.24f && Abs(p.z-z)<5.1f;

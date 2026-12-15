@@ -5,11 +5,23 @@ using static Model;
 public partial class Walk
 {
     string SoundLabel=>muted?T("声音  关","音  オフ","Sound off"):T("声音  开","音  オン","Sound on");
-    string Season(bool late)=>late?T("一九六一年 · 秋","一九六一年・秋","Autumn 1961"):
+    string Season(bool late)=>modern?T("二〇二四年 · 秋","二〇二四年・秋","Autumn 2024"):late?T("一九六一年 · 秋","一九六一年・秋","Autumn 1961"):
         T("一九六〇年 · 秋","一九六〇年・秋","Autumn 1960");
     static string Number(int i)=>(i+1).ToString("00");
     void Perforate(float x,float y,int count,Color c) {
         for(int j=0;j<count;j++)Rule(x,y+8*j,4,c);
+    }
+    void EraTabs(float x,float y,bool title) {
+        var w=title?290:267;
+        if(title) {Shadow(x,y,w,52);Stock(x,y,w,52,Pine);Frame(x+3,y+3,w-6,46,Gold);}
+        for(int i=0;i<3;i++) {
+            float a=x+5+i*(w-10)/3f,b=(w-10)/3f;
+            bool active=Era==i;
+            Box(a,y+6,b,40,active?(i==2?Sea:Vermilion):Hover(a,y+6,b,40)?Sea:Pine);
+            Text(a,y+4,b,43,i==2?Decade:(1960+i).ToString(),i==2&&lang<2?15:18,active?Cream:Gold,true,Mid);
+            if(active)Line(a+5,y+43,b-10,Gold,2);
+            if(Hit(a,y+3,b,46)&&!active)SelectEra(i,title);
+        }
     }
     void Cover() {
         Box(0,0,width*.8f,height,Alpha(Pine,.95f),wash);
@@ -20,7 +32,7 @@ public partial class Walk
         float x=width*.063f,y=cy-254;
         Art("Badge",x,57,70,70,Cream);
         Art("School",x+88,54,232,44,Cream);
-        Text(x+92,99,445,25,T("B E I J I N G    ·    1 9 6 0","北京工業大学    ・    北京","BEIJING UNIVERSITY OF TECHNOLOGY"),14,Gold);
+        Text(x+92,99,445,25,T("B E I J I N G    ·    "+DateLabel,"北京工業大学    ・    北京","BEIJING UNIVERSITY OF TECHNOLOGY"),14,Gold);
         float tabs=width-360;
         Shadow(tabs,62,290,55);
         Stock(tabs,62,290,55,Cream);
@@ -30,6 +42,7 @@ public partial class Walk
             Text(a,66,93,45,j==0?"中文":j==1?"日本語":"English",17,j==lang?Cream:Ink,true,Mid,false,j==0);
             if(Hit(a,65,93,49))ChangeLanguage(j);
         }
+        EraTabs(tabs,129,true);
         float t=Time.time;
         for(int j=0;j<3;j++) {
             float w=j==0?105:j==1?57:33;
@@ -37,12 +50,14 @@ public partial class Walk
             Art("Flight",a,b,w,w*.65f);
         }
         Art("Masthead",x-9,y-3,603,275);
-        string title=T("北  京     ·     一 九 六 〇 年 秋","平 楽 園     ・     一 九 六 〇 年 秋","P I N G L E Y U A N      /      1 9 6 0");
+        string title=modern?T("北  京     ·     二 〇 二 四 年 秋","平 楽 園     ・     二 〇 二 四 年 秋","P I N G L E Y U A N      /      2 0 2 4"):
+            year?T("北  京     ·     一 九 六 一 年 秋","平 楽 園     ・     一 九 六 一 年 秋","P I N G L E Y U A N      /      1 9 6 1"):
+            T("北  京     ·     一 九 六 〇 年 秋","平 楽 園     ・     一 九 六 〇 年 秋","P I N G L E Y U A N      /      1 9 6 0");
         Text(x+7,y+285,490,45,title,lang==2?24:26,Gold,true);
-        Text(x+6,y+343,640,54,T("收起八只纸鹤，让放学铃再响一次。","八羽の折り鶴を集め、もう一度、放課後の鐘を。","Gather eight paper cranes to hear the last bell."),22,Cream,true);
+        Text(x+6,y+343,640,54,modern?T("钟还停在四点十分。找回散落的八只纸鹤。","時計は四時十分のまま。八羽の折り鶴を探そう。","Still four ten. Find the eight cranes that came back."):year?T("走进三、四号宿舍，找两张散页。","三・四号寮に残る二枚のページを探そう。","Two loose pages wait in Dorms 3 and 4."):T("收起八只纸鹤，让放学铃再响一次。","八羽の折り鶴を集め、もう一度、放課後の鐘を。","Gather eight paper cranes to hear the last bell."),22,Cream,true);
         float l=x+6,bottom=y+432;
         Shadow(l,bottom,282,69);
-        Stock(l,bottom,282,69,Hover(l,bottom,282,69)?Red:Vermilion);
+        Stock(l,bottom,282,69,Hover(l,bottom,282,69)?Red:modern?Sea:Vermilion);
         Frame(l+5,bottom+5,272,59,Cream);
         Perforate(l+219,bottom+8,7,Gold);
         Text(l+4,bottom-1,215,69,Total>0?T("继续寻访","散策を続ける","Continue"):
@@ -65,7 +80,7 @@ public partial class Walk
         Shadow(x,y,294,85);Stock(x,y,294,85,Cream);
         Frame(x+4,y+4,286,77,Sea);
         Art("Clock",x+11,y+9,67,67);
-        Text(x+88,y+5,147,39,T("平乐园","平楽園","Pingleyuan")+"  "+(year?"1961":"1960"),17,Ink,true);
+        Text(x+88,y+5,147,39,T("平乐园","平楽園","Pingleyuan")+"  "+DateLabel,17,Ink,true);
         Text(x+215,y+5,64,39,Total+" / 8",17,Vermilion,true,Right);
         Line(x+89,y+44,190,Alpha(Sea,.61f));
         for(int i=0;i<8;i++)Art("Fold",x+88+i*24,y+52,22,17,Has(i)?Vermilion:Alpha(Sea,.35f));
@@ -87,8 +102,8 @@ public partial class Walk
         Dot(cx,cy,3.7f,Alpha(Ink,.68f));Dot(cx,cy,2,Cream);
         int next=Next,notice=audioGuide.Caption;
         if(next>=0&&near!=next) {
-            Vector3 dir=book.entries[next].Position-eye.transform.position;
-            Vector3 pt=eye.WorldToScreenPoint(book.entries[next].Position);
+            Vector3 dir=Entries[next].Position-eye.transform.position;
+            Vector3 pt=eye.WorldToScreenPoint(Entries[next].Position);
             float a=Clamp(pt.x/scale,50,width-50);
             float b=Clamp(height-pt.y/scale,149,height-177);
             if(pt.z<0){a=Vector3.Dot(dir,walker.right)<0?48:width-48;b=cy;}
@@ -103,7 +118,7 @@ public partial class Walk
             if(Button(cx-135,103,270,45,T("阅读校园板报   I","掲示板を読む   I","Read the board   I"),false,17))OpenBoard();
         }
         if(near>=0) {
-            var e=book.entries[near];
+            var e=Entries[near];
             x=cx-294;y=height-126;
             Shadow(x,y,588,90);Stock(x,y,588,90,Cream);Stock(x,y,81,90,Vermilion);
             Frame(x+4,y+4,73,82,Cream);
@@ -115,7 +130,7 @@ public partial class Walk
             if(Button(x+436,y+18,134,53,Has(near)?T("重读   E","再読   E","Read   E"):T("拾取   E","拾う   E","Take   E")))Read(near);
         }else if(next>=0) {
             Box(cx-225,height-93,450,52,Alpha(Pine,.88f));
-            Text(cx-225,height-93,450,52,T("下一站   ","次の場所   ","Next    ")+Number(next)+"    /    "+book.entries[next].place[lang],18,Cream,true,Mid);
+            Text(cx-225,height-93,450,52,T("下一站   ","次の場所   ","Next    ")+Number(next)+"    /    "+Entries[next].place[lang],18,Cream,true,Mid);
         }
         if(notice>=0) {
             x=cx-405;y=height-(near>=0?235:202);
@@ -131,7 +146,7 @@ public partial class Walk
             Text(x+554,y+5,205,31,T("下一条  R","次の放送  R","Next broadcast  R"),15,Gold,false,Right);
             Art("Skip",x+767,y+14,17,15,Gold);
             if(Hit(x+554,y,244,41))audioGuide.Request();
-            Text(x+102,y+32,682,54,book.broadcasts[notice].caption[lang],19,Cream,false,Left,true);
+            Text(x+102,y+32,682,54,Programmes[notice].caption[lang],19,Cream,false,Left,true);
         }else if(Time.time<tutorial) {
             Box(cx-267,29,528,49,Alpha(Pine,.86f));
             Text(cx-267,29,528,49,(touchHints||Application.isMobilePlatform)?T("左侧滑动行走   ·   右侧拖动转向","左で移動   ·   右で視点を操作","Drag left to walk   /   Drag right to look"):

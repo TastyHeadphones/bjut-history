@@ -1,16 +1,64 @@
-# 平乐园 1960　·　Pingleyuan
+# 平乐园　·　Pingleyuan　1960 / 1961 / 2024
 
-[**Play in your browser**](https://tastyheadphones.github.io/bjut-history/) · [Listen to a 35-second walk](Documentation/Pingleyuan.mp3) · [中文](Documentation/zh-Hans.md) · [日本語](Documentation/ja.md) · [Sources and reconstruction notes](Documentation/History.md) · [Deployment](https://github.com/TastyHeadphones/bjut-history/actions/workflows/pages.yml)
+[**Play the 2020s**](https://tastyheadphones.github.io/bjut-history/?era=2024) · [1960](https://tastyheadphones.github.io/bjut-history/?era=1960) · [1961](https://tastyheadphones.github.io/bjut-history/?era=1961) · [Listen to a 35-second walk](Documentation/Pingleyuan.mp3) · [中文](Documentation/zh-Hans.md) · [日本語](Documentation/ja.md) · [Sources and reconstruction notes](Documentation/History.md) · [Deployment](https://github.com/TastyHeadphones/bjut-history/actions/workflows/pages.yml)
 
-![The Pingleyuan title in brush lettering over the North Building, with three paper cranes and the autumn moon](Documentation/Views/title-en.jpg)
+![The Science Building rises behind the cranes on the 2024 title screen](Documentation/Views/modern-title.jpg)
 
-A first-person walk through Beijing University of Technology in its founding autumn. Cross the irrigation canal, find the paper crane above a shared desk, and climb to the classroom at the head of the stairs. Each of eight cranes adds a page to your notebook and a note to the school bell.
+Walk through Beijing University of Technology in its founding autumn and again six decades later. In 1960 a paper crane floats above a shared desk. In 2024 the clock still says 4:10 and a voice on the campus radio is asking about a lost notebook. Each walk has eight cranes to find and a bell to hear. Two more pages wait in 1961.
 
-**中文**　越过灌渠，走进一九六〇年的北京工业大学。沿途收集八只纸鹤，翻阅有出处的校园手记。地图中还可切换到次年的校园。
+**中文**　越过灌渠，走进一九六〇年的北京工业大学。沿途收集八只纸鹤，翻阅有出处的校园手记。地图中还可切换到次年的校园。再回到[2020年代](https://tastyheadphones.github.io/bjut-history/?era=2024)，沿着银杏大道走到月亮湖，寻找另外八只纸鹤。
 
-**日本語**　用水路の橋を渡り、1960年の北京工業大学へ。八羽の折り鶴を集めながら、出典付きの手帳を読み進めます。地図から翌年の風景も訪ねられます。
+**日本語**　用水路の橋を渡り、1960年の北京工業大学へ。八羽の折り鶴を集めながら、出典付きの手帳を読み進めます。地図から翌年の風景も訪ねられます。[2020年代](https://tastyheadphones.github.io/bjut-history/?era=2024)の銀杏並木と月亮湖には、また別の八羽が待っています。
+
+## The 2020s walk
+
+Select **2020s** on the title screen or open the map with **M**. This walk takes place in an imagined autumn of 2024. The [university plan][Q], [2024 map listing][V] and [admissions photographs][R] guided the layout. The plan is undated and its online version may change. The building directory contains **58 destinations**, including 14 numbered dormitories. Each has a walkable ground floor. Upper storeys are exterior models. The [reconstruction notes](Documentation/History.md#the-2020s-campus) explain the grouping of wings, service buildings and inferred interiors.
+
+| Follow the eight cranes | Find a building |
+|---|---|
+| ![The new fold-out campus map with eight numbered stops and running tracks](Documentation/Views/modern-map.jpg) | ![Building directory with search, pages and highlighted destination](Documentation/Views/modern-index.jpg) |
+
+For a detour, choose **Buildings** at the bottom of the modern map. Search for a name in Chinese, Japanese or English, click a footprint, or browse with the arrows. **Go to entrance** puts you outside the front door. Walk forward to enter. Selecting **Field notes** restores the crane route.
+
+### From South Gate to Ginkgo Avenue
+
+The [Science Building][R] faces Rixin Square. Head north to [Yifu Library][S], which reopened after expansion in September 2019. Compare the long rows of reading lights with the borrowed shelving in the first walk.
+
+| Rixin Square | The first print |
+|---|---|
+| ![The Science Building and digital bulletin at the first crane](Documentation/Views/modern-square.jpg) | ![The red tower in the Chinese notebook](Documentation/Views/modern-first.jpg) |
+| Yifu Library | Campus radio |
+| ![Reading tables and laptop screens beneath long lines of lights](Documentation/Views/modern-library.jpg) | ![A reminder to silence phones, captioned in Japanese](Documentation/Views/modern-radio.jpg) |
+
+![Bicycles and falling leaves along Ginkgo Avenue](Documentation/Views/modern-ginkgo.jpg)
+
+The [university tree][T] gives this east–west avenue its name. Listen for a bicycle bell. Press **R** for the next of four new Mandarin broadcasts. The messages, including the call about the notebook, are fictional. They use the same synthetic voice as the earlier programmes with a cleaner chime and less filtering.
+
+### A lecture, lunch and the last shuttle
+
+[An exam-day report][U] links the teaching buildings with a ground-floor dining room. Follow the next two cranes there, then cross the playing fields to Art and Design. The studio, screens and menus are interpretations.
+
+| Teaching Building 1 | Student Service Center |
+|---|---|
+| ![Projected slide and desks in an empty classroom](Documentation/Views/modern-classroom.jpg) | ![Meal trays and illuminated counters](Documentation/Views/modern-hall.jpg) |
+| Art and Design | The afternoon bulletin |
+| ![Computers facing a projection screen](Documentation/Views/modern-studio.jpg) | ![Two illustrated articles with sources](Documentation/Views/modern-boards.jpg) |
+
+![Evening reflections of the eastern buildings at Moon Lake](Documentation/Views/modern-lake.jpg)
+
+The last crane hangs outside the [Olympic Gymnasium][A]. Walk through the glass entrance and look up at the clock. After the bell, keep exploring or return to the bridge in 1960.
+
+| Moon Lake in the notebook | The curved façade |
+|---|---|
+| ![Moon Lake print with its evidence note](Documentation/Views/modern-page.jpg) | ![A sunset behind the glass front of the Olympic Gymnasium](Documentation/Views/modern-venue.jpg) |
+| Under the roof | The last bell |
+| ![The scoreboard at 16:10 above the badminton courts](Documentation/Views/modern-court.jpg) | ![Cranes circling the title at the end of the modern route](Documentation/Views/modern-ending.jpg) |
 
 ## A notebook stopped at 4:10
+
+| The founding autumn | The next two dormitories | The return to Pingleyuan |
+|---|---|---|
+| ![The 1960 title over the North Building](Documentation/Views/title-en.jpg) | ![The 1961 title facing the eastern dorms](Documentation/Views/title61.jpg) | ![The Chinese title screen for the 2020s walk](Documentation/Views/modern-title-zh.jpg) |
 
 The clock in the corner reads ten past four. Pick up a crane and look for the same time in the red postmark. When the windows light up at dusk, the clock still reads ten past four.
 
@@ -28,7 +76,7 @@ Press **I** or tap **News** to read the nearest wall newspaper. Try it on the br
 |---|---|
 | ![Two notices pinned to a green board, with links to the original sources](Documentation/Views/board-zh.jpg) | ![The second issue in Japanese with a thermos and a bookcase](Documentation/Views/board-ja.jpg) |
 
-## Which campus?
+## Which campus in 1960?
 
 The game starts with the **four main buildings** identified at opening by [Cai Shaofu][B] and [the university’s account of the North Building][D]. All four have walkable interiors. The **1961** switch adds the eastern dormitories dated by [Xia Hongwen][C]. That lets you also explore the six-building campus remembered by [Zhang Zaiming][E].
 
@@ -83,7 +131,7 @@ The stopped clocks, drifting paper, oversized sun, stage painting and music are 
 
 Stay on the bridge for a few seconds. A switch clicks, three notes drift over the canal and a voice gives the time. After the last bell, keep walking. The sky has changed, but the announcer still says four ten.
 
-[Listen in stereo · 35 seconds · MP3](Documentation/Pingleyuan.mp3) · [Read all six notices](Documentation/History.md#campus-radio)
+[Listen in stereo · 35 seconds · MP3](Documentation/Pingleyuan.mp3) · [Read the six early notices](Documentation/History.md#campus-radio)
 
 | In the recording | What to listen for |
 |---|---|
@@ -96,7 +144,7 @@ This is a capture of the WebGL player with short fades at the ends. In the game,
 
 ![A lost notebook announced on campus radio, with English captions](Documentation/Views/radio-en.jpg)
 
-We wrote six original notices and synthesized them in Mandarin. [Ding Wenkui’s account of Tsinghua campus radio][O] gives a Beijing comparison for the period. The announcements draw on [BJUT memories of drafting classes and evening study][D] and [Xia Hongwen’s account of winter provisions][C]. The timing, words and equipment are imagined. See the [sources and sound notes](Documentation/History.md#campus-radio).
+We wrote six notices for the early campus and synthesized them in Mandarin. [Ding Wenkui’s account of Tsinghua campus radio][O] gives a Beijing comparison for the period. The announcements draw on [BJUT memories of drafting classes and evening study][D] and [Xia Hongwen’s account of winter provisions][C]. The timing, words and equipment are imagined. See the [sources and sound notes](Documentation/History.md#campus-radio).
 
 | On the bridge · 中文 | In the dorm · 日本語 |
 |---|---|
@@ -104,7 +152,7 @@ We wrote six original notices and synthesized them in Mandarin. [Ding Wenkui’s
 
 ## How to play
 
-Choose 中文, 日本語 or English on the title screen. Begin on the bridge. Walk up to a folded crane and press **E** or use **Take**. Close its page to reveal the next bearing. Collect in any order. After the eighth page, hear the bell, keep walking or enter the 1961 supplement. The two extra pages are optional.
+Choose 中文, 日本語 or English and an era on the title screen. The 1960 walk begins on the bridge. The 2020s walk begins in Rixin Square. Walk up to a folded crane and press **E** or use **Take**. Close its page to reveal the next bearing. Collect in any order. After the eighth page, hear the bell and keep walking or change eras. The two extra pages are optional.
 
 | Input | Action |
 |---|---|
@@ -112,6 +160,8 @@ Choose 中文, 日本語 or English on the title screen. Begin on the bridge. Wa
 | Drag · arrow keys · hold right mouse | Look · look with keyboard · zoom |
 | E · Enter · Space | Collect, read or confirm |
 | M | Open or close the map and notebook |
+| T on title or map | Cycle through 1960, 1961 and the 2020s |
+| Buildings on the 2020s map | Type a name, select a result and press Enter to visit. Esc returns to the map |
 | ↑ / ↓ on map · E | Select a stop · travel there |
 | I · ← / → | Open or close the nearest bulletin · turn to another issue |
 | R | Play the next campus broadcast while walking |
@@ -122,13 +172,13 @@ Choose 中文, 日本語 or English on the title screen. Begin on the bridge. Wa
 On touch screens, use landscape orientation. Drag on the left to move and on the right to look. Tap the visible controls to collect, read and travel. A desktop browser with WebGL 2 is recommended. Set your preferred language in the interface. In-world writing stays in Chinese.
 
 * **Listening** — Sound starts when you enter campus. Notices play automatically during the walk. Press **R**, tap *Next broadcast* in the caption, or use **? → Next broadcast** to advance. Opening the map, bulletin, guide or a note pauses the announcement. **L** changes the captions while speech stays in Mandarin. **B** mutes sound and keeps captions available. **H** hides all interface text, including captions.
-* **Getting upstairs** — In the long buildings, the stairs are just east of the central doors. Start at the south end of each flight. Walk around the landing to climb again. In the dining hall, use the stairs along the east wall.
+* **Getting upstairs** — In the 1960 and 1961 long buildings, the stairs are just east of the central doors. Start at the south end of each flight. Walk around the landing to climb again. In the dining hall, use the stairs along the east wall.
 * **Revisiting a page** — Select a collected number on the map and choose *Reread*. Source titles open the original Chinese publications. Choose *Go here* to return to the location.
-* **Saving** — The collection, language and sound choice persist in this browser’s local storage. *Continue* takes you to the next missing crane, or the yard after completion. *Reset collection* requires a second click. Clearing site data removes progress.
+* **Saving** — The browser remembers your era, language, sound setting and cranes. The 1960 and 1961 pages share a collection. The 2020s pages save separately. *Reset collection* needs a second click and clears only the current collection. Clearing site data removes both.
 
 ## A walk in pictures
 
-All 59 screenshots on this page come from the game. The 24 interface views were captured in Chrome running the WebGL release at 1440 × 900. The 35 scenery views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing the two years.
+All 78 screenshots come from the game. The interface and 2020s scenes were captured in Chrome at 1440 × 900. The 35 earlier scenery views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing 1960 and 1961.
 
 ### From the fields into school
 
@@ -232,7 +282,7 @@ python3 Tools/release.py --record
 python3 Tools/release.py
 ```
 
-[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It checks the ten notes, 34 interface graphics, 16 references, six caption sets, 43 sound assets, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It checks the 58 directory entries, 18 notes, 43 interface graphics, 22 references, 10 caption sets, 53 sound assets, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ### Development
 
@@ -243,6 +293,8 @@ python3 Tools/release.py
 | [Print.cs](Assets/Scripts/Print.cs) · [Admission.cs](Assets/Scripts/Admission.cs) | Shared type, textures and ink colours, title, ticket prompts, clock and radio captions |
 | [Atlas.cs](Assets/Scripts/Atlas.cs) · [Notebook.cs](Assets/Scripts/Notebook.cs) · [Bulletin.cs](Assets/Scripts/Bulletin.cs) | Interactive maps, spreads, linked articles, guide and last bell |
 | [ink.cjs](Tools/ink.cjs) · [Ink](Assets/Resources/Ink) · [InkImporter.cs](Assets/Editor/InkImporter.cs) | Original print illustrations, brush headings, symbols and Unity texture settings |
+| [Present.json](Assets/Resources/Present.json) · [Present.cs](Assets/Scripts/Present.cs) · [Directory.cs](Assets/Scripts/Directory.cs) | Modern plan, trilingual building search, travel and collision geometry |
+| [Skyline.cs](Assets/Scripts/Skyline.cs) · [Commons.cs](Assets/Scripts/Commons.cs) · [Avenue.cs](Assets/Scripts/Avenue.cs) | Contemporary façades, interiors, trees, sport and Moon Lake |
 | [Campus.cs](Assets/Scripts/Campus.cs) · [Model.cs](Assets/Scripts/Model.cs) | Scene assembly, shared meshes, colliders and room visibility |
 | [Buildings.cs](Assets/Scripts/Buildings.cs) · [Fixtures.cs](Assets/Scripts/Fixtures.cs) | Architectural bays, stairs, rooms and furniture |
 | [Keepsakes.cs](Assets/Scripts/Keepsakes.cs) | Period props, suspended pages, clocks, banners and stage scenery |
@@ -265,11 +317,14 @@ The game loads the finished PNGs from [Ink](Assets/Resources/Ink). To edit the i
 ```sh
 npm install --prefix /tmp/pingleyuan-ink --no-save --package-lock=false @resvg/resvg-js@2.6.2
 NODE_PATH=/tmp/pingleyuan-ink/node_modules node Tools/ink.cjs /path/to/MaShanZheng-Regular.ttf
+NODE_PATH=/tmp/pingleyuan-ink/node_modules node Tools/present.cjs
 ```
 
-The two map prints use 2.65 units per world metre with the origin at (324, 303) on the 720 × 476 sheet. Keep [the map overlay](Assets/Scripts/Atlas.cs) and the plan in the generator aligned when changing the grounds. Plates 0–9 follow the archive order.
+The 1960 and 1961 map prints use 2.65 units per world metre with the origin at (324, 303) on the 720 × 476 sheet. Keep [the map overlay](Assets/Scripts/Atlas.cs) and the plan in the generator aligned when changing the grounds. Plates 0–9 follow the earlier archive. Plates 10–17 follow the modern entries. [The modern generator](Tools/present.cjs) shares its geometry with the scene through Present.json. For a point (x, y) on the reference plan the world coordinates are X = 0.4 × (x − 1000) and Z = 0.4 × (765 − y). The modern sheet centres the origin at (360, 238) and uses 0.85 units per world metre.
 
 ### Working with the sounds
+
+For the modern traffic, bike bell and keyboard run `uv run --python 3.12 --with numpy --with scipy --with soundfile Tools/present_audio.py`. To render the four modern announcements too, add `--with sherpa-onnx` before the script path and `--model "$MODEL"` after it. The first walk uses the commands below.
 
 The [sound bank](Assets/Resources/Sound) ships with the project. No speech service or model download is needed to build or play. The [archive](Assets/Resources/Archive.json) holds the Mandarin script and Japanese and English captions for each broadcast. Each clip has a directional horn track and a filtered stereo return. The game mixes them according to position and whether the player is inside. Crane notes and the final melody are synthesized in Unity.
 
@@ -282,7 +337,7 @@ uv run --python 3.12 --with numpy --with scipy --with soundfile --with sherpa-on
 
 ## Credits
 
-The Mandarin announcements use [Kokoro 82M v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) through [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/kokoro.html), speaker 50 at 0.97 speed. All other sounds, music and effects were composed and synthesized for the game.
+The Mandarin announcements use [Kokoro 82M v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) through [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/kokoro.html), speaker 50 at 0.97 speed in the earlier years and 1.02 in the 2020s. All other sounds, music and effects were composed and synthesized for the game.
 
 The lettering in the printed headings and seals uses [Ma Shan Zheng](https://fonts.google.com/specimen/Ma+Shan+Zheng) under the [SIL Open Font License](Documentation/MaShanZheng-LICENSE.txt).
 
@@ -304,3 +359,9 @@ Independent historical interpretation. Original project code is covered by the [
 [N]: https://www.bjut.edu.cn/info/1350/6037.htm
 [O]: https://www.tsinghua.org.cn/info/1954/15946.htm
 [P]: https://sywb.10yan.com/html/20200924/95706.html
+[Q]: https://www.bjut.edu.cn/dxwh/gddt1.htm
+[R]: https://admissions.bjut.edu.cn/xysh/bgdyx/xydt.htm
+[S]: https://lib.bjut.edu.cn/zy.htm
+[T]: https://www.bjut.edu.cn/dxwh/xhxs.htm
+[U]: https://www.bjut.edu.cn/info/1352/7849.htm
+[V]: https://yanzhao.bjut.edu.cn/info/1021/1178.htm

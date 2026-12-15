@@ -8,7 +8,7 @@ here = pathlib.Path(__file__).resolve().parents[1]
 out = here / 'Assets/Resources'
 chars = string.printable + '·〈〉「」〇一二三四五六七八九十。—…，、：／　（）・【】'
 chars += ''.join(p.read_text() for p in (here/'Assets/Scripts').glob('*.cs'))
-chars += (out/'Archive.json').read_text()
+chars += (out/'Archive.json').read_text() + (out/'Present.json').read_text()
 for kind, weight in [('Serif', 650), ('Sans', 500)]:
     for language in ['SC', 'JP']:
         name = f'Noto{kind}{language}'

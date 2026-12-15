@@ -14,8 +14,8 @@ using static Model;
 [Serializable] public class Broadcast { public string clip;public string[] caption; }
 [Serializable] public class Archive {
     public Citation[] sources;
-    public Entry[] entries;
-    public Broadcast[] broadcasts;
+    public Entry[] entries,recent;
+    public Broadcast[] broadcasts,messages;
     public string broadcastSource,printSource;
 }
 
@@ -42,10 +42,17 @@ public partial class Walk : MonoBehaviour
     bool drag;
     int lookFinger=-1, moveFinger=-1;
     Vector2 origin,stick;
+    bool modern;
+    int Era=>modern?2:year?1:0;
+    int Offset=>modern?10:0;
+    Entry[] Entries=>modern?book.recent:book.entries;
+    Broadcast[] Programmes=>modern?book.messages:book.broadcasts;
+    string DateLabel=>modern?"2024":year?"1961":"1960";
+    string Decade=>T("2020年代","2020年代","2020s");
     int Total {
         get {int n=0;for(int i=0;i<Count;i++)if(Has(i))n++;return n;}
     }
-    bool Has(int i)=>(bits&(1<<i))!=0;
+    bool Has(int i)=>(bits&(1<<(Offset+i)))!=0;
     bool Done=>Total==Count;
     int Next {
         get {for(int i=0;i<(year?10:Count);i++)if(!Has(i))return i;return -1;}
@@ -81,13 +88,40 @@ public partial class Walk : MonoBehaviour
         film.campus=campus;
         campus.Build(film);
         FoldPaper();
-        audioGuide=new Soundscape(eye.gameObject,campus.site.root.transform,book.broadcasts);
-        Title();
+        audioGuide=new Soundscape(eye.gameObject,campus.site.root.transform,book.broadcasts,book.messages);
+        int start=Clamp(PlayerPrefs.GetInt("period",0),0,2);
+        string url=Application.absoluteURL??"";
+        int q=url.IndexOf('?');
+        if(q>=0)foreach(var field in url.Substring(q+1).Split('#')[0].Split('&')){
+            if(field=="era=1960")start=0;
+            if(field=="era=1961")start=1;
+            if(field=="era=2024"||field=="era=2020s")start=2;
+        }
+        SelectEra(start,true);
+    }
+    // A single scene and controller share the two independent collections.
+    void SelectEra(int era,bool title) {
+        SetDirectory(false);
+        modern=era==2;year=era==1;
+        if(PlayerPrefs.GetInt("period",0)!=era){
+            PlayerPrefs.SetInt("period",era);PlayerPrefs.Save();
+        }
+        campus.SetEra(modern,year);
+        audioGuide.Era(modern?campus.now:null);
+        reset=false;justFinished=false;
+        for(int i=0;i<cranes.Length;i++){
+            cranes[i].gameObject.SetActive(false);
+            if(i<Entries.Length)cranes[i].position=Entries[i].Position;
+        }
+        if(title){Title();return;}
+        int target=year?(Has(8)&&!Has(9)?9:8):Max(0,Next);
+        Travel(target);
+        page=ScreenMode.Map;
     }
     void FoldPaper() {
-        cranes=new Transform[book.entries.Length];
+        cranes=new Transform[Entries.Length];
         for(int i=0;i<cranes.Length;i++){
-            var m=campus.site.Child("Fold "+(i+1),book.entries[i].Position);
+            var m=campus.site.Child("Fold "+(i+1),Entries[i].Position);
             for(int k=-1;k<=1;k+=2) {
                 m.Triangle(V(-.18f,0,0),V(.15f,.022f,0),V(-.08f,.21f,k*.305f),0xffeba9,Lit);
                 m.Triangle(V(-.17f,.02f,0),V(.19f,.04f,0),V(.06f,-.079f,.035f*k),0xed965e,Lit);
@@ -118,7 +152,9 @@ public partial class Walk : MonoBehaviour
     void Title() {
         page=ScreenMode.Title;
         audioGuide.Stop();
-        MoveTo(V(-51.2f,.17f,1.7f),156,TitlePitch);
+        if(modern)MoveTo(Present.At(691,1395)+Vector3.up*.16f,-27,-15);
+        else if(year)MoveTo(V(120,.19f,-3),333,TitlePitch);
+        else MoveTo(V(-51.2f,.17f,1.7f),156,TitlePitch);
         eye.fieldOfView=53;
     }
     void MoveTo(Vector3 p,float heading,float tilt) {
@@ -137,13 +173,13 @@ public partial class Walk : MonoBehaviour
     void Begin() {
         reset=false;
         audioGuide.Begin(!muted);
-        year=false;campus.future.SetActive(false);
+        campus.SetEra(modern,year);
         tutorial=Time.time+10;
-        Travel(Next<0?5:Next);
+        Travel(year&&!Has(8)?8:year&&!Has(9)?9:Next<0?(modern?0:5):Next);
     }
     void Travel(int i) {
-        var e=book.entries[i];
-        if(i>=Count)year=true;
+        var e=Entries[i];
+        if(!modern&&i>=Count){year=true;PlayerPrefs.SetInt("period",1);}
         campus.future.SetActive(year);
         MoveTo(e.Arrival,e.yaw,e.tilt);
         eye.fieldOfView=64;
@@ -156,23 +192,23 @@ public partial class Walk : MonoBehaviour
         near=-1;
         float best=9;
         for(int i=0;i<(year?10:Count);i++) {
-            var e=book.entries[i];
+            var e=Entries[i];
             Vector3 d=e.Position-eye.transform.position;
             if(Abs(d.y)>1.46f)continue;
             float length=d.magnitude;
-            if(length<best && length<(i==5?8.8f:i==0?6.5f:5.1f) &&
+            if(length<best && length<(modern?7.5f:i==5?8.8f:i==0?6.5f:5.1f) &&
                (!Physics.Linecast(eye.transform.position,e.Position)||Vector3.Distance(walker.position,e.Arrival)<1.2f)) {
                 near=i;best=length;
             }
         }
     }
     void Read(int i,bool fromMap=false) {
-        if(i<0||i>=cranes.Length||fromMap&&!Has(i))return;
+        if(i<0||i>=Entries.Length||fromMap&&!Has(i))return;
         focus=i;
         previous=page;
         page=ScreenMode.Leaf;
         justFinished=!Has(i)&&i<Count&&Total==Count-1;
-        bits|=1<<i;Save();audioGuide.Note(i);
+        bits|=1<<(Offset+i);Save();audioGuide.Note(i);
     }
     void Close() {
         drag=false;
@@ -185,6 +221,7 @@ public partial class Walk : MonoBehaviour
         else page=ScreenMode.Walk;
     }
     void OpenMap() {
+        SetDirectory(false);
         page=ScreenMode.Map;reset=false;
         selected=Next>=0?Next:0;
         drag=false;
@@ -199,16 +236,23 @@ public partial class Walk : MonoBehaviour
         else if(Input.GetMouseButtonDown(0))touchHints=false;
         flash=MoveTowards(flash,0,dt*1.6f);
         film.pulse=flash;
-        Shader.SetGlobalFloat("_Dusk",page==ScreenMode.Title?.60f:.13f+Total*.098f);
+        Shader.SetGlobalFloat("_Dusk",page==ScreenMode.Title?(modern?.64f:.60f):(modern?.21f:.13f)+Total*(modern?.096f:.098f));
+        if(page==ScreenMode.Map&&directory&&typing){
+            BrowseLots();
+            audioGuide.Listen(eye.transform.position,film.indoors,year,false,Total);
+            Atmosphere(t);return;
+        }
         if(Input.GetKeyDown(KeyCode.L))ChangeLanguage((lang+1)%3);
         if(Input.GetKeyDown(KeyCode.B))Sound();
         bool confirm=Input.GetKeyDown(KeyCode.E)||Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.Space);
         bool back=Input.GetKeyDown(KeyCode.Escape);
         if(page==ScreenMode.Title){
-            yaw=156+Sin(t*.082f)*2.1f;pitch=TitlePitch+Sin(t*.16f)*.45f;Look();
-            if(confirm)Begin();
+            yaw=(modern?-27:year?333:156)+Sin(t*.082f)*2.1f;pitch=TitlePitch+Sin(t*.16f)*.45f;Look();
+            if(Input.GetKeyDown(KeyCode.T))SelectEra((Era+1)%3,true);
+            else if(confirm)Begin();
             else if(Input.GetKeyDown(KeyCode.G))HelpSheet();
-        }else if(back)Close();
+        }else if(page==ScreenMode.Map&&directory)BrowseLots();
+        else if(back)Close();
         else if(page==ScreenMode.Walk) {
             if(Input.GetKeyDown(KeyCode.M))OpenMap();
             else if(Input.GetKeyDown(KeyCode.H))hidden=!hidden;
@@ -220,6 +264,7 @@ public partial class Walk : MonoBehaviour
         }else if(page==ScreenMode.Map) {
             if(Input.GetKeyDown(KeyCode.M))Close();
             else if(Input.GetKeyDown(KeyCode.G))HelpSheet();
+            else if(Input.GetKeyDown(KeyCode.T))SelectEra((Era+1)%3,false);
             else if(confirm)Travel(selected);
             else if(Input.GetKeyDown(KeyCode.DownArrow))selected=(selected+1)%(year?10:8);
             else if(Input.GetKeyDown(KeyCode.UpArrow))selected=(selected+(year?9:7))%(year?10:8);
@@ -265,7 +310,8 @@ public partial class Walk : MonoBehaviour
         yaw+=delta.x*138/Screen.height;
         pitch=Clamp(pitch-delta.y*122/Screen.height,-78,80);
         var dir=Vector2.ClampMagnitude(new Vector2(x,z)+stick,1);
-        float speed=(Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift))?8.4f:4.64f;
+        bool sprint=Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift);
+        float speed=sprint?(modern?13.2f:8.4f):4.64f;
         Look();
         var start=walker.position;
         dy=body.isGrounded?-4:Max(-18,dy-24*dt);
@@ -292,15 +338,16 @@ public partial class Walk : MonoBehaviour
     }
     void Atmosphere(float t) {
         Vector3 p=eye.transform.position;
-        flock.position=V(-37+Sin(t*.071f)*48,24+3*Sin(t*.29f),22+Cos(t*.071f)*76);
+        flock.position=(modern?V(p.x,4,p.z):Vector3.zero)+V(-37+Sin(t*.071f)*48,24+3*Sin(t*.29f),22+Cos(t*.071f)*76);
         flock.rotation=Quaternion.Euler(0,90+t*4.068f,0);
         for(int i=0;i<cranes.Length;i++){
-            bool show=(i<Count||year)&&!Has(i)&&page!=ScreenMode.Title&&!hidden;
+            bool show=i<Entries.Length&&(i<Count||year)&&!Has(i)&&page!=ScreenMode.Title&&!hidden;
             if(cranes[i].gameObject.activeSelf!=show)cranes[i].gameObject.SetActive(show);
             if(!show)continue;
-            cranes[i].position=book.entries[i].Position+Vector3.up*(.122f*Sin(t*2+i));
+            cranes[i].position=Entries[i].Position+Vector3.up*(.122f*Sin(t*2+i));
             cranes[i].rotation=Quaternion.Euler(0,t*35,6*Cos(t*2+i));
         }
+        bool shelter=modern&&campus.now.RoomAt(p)!=null;
         for(int j=0;j<leaves.Length;j++) {
             var leaf=leaves[j];
             float age=Repeat(t*.145f+j*.4816f,1);
@@ -308,7 +355,7 @@ public partial class Walk : MonoBehaviour
             float v=Repeat(j*9.2921f-p.z,26)-13;
             leaf.position=V(p.x+u+.41f*Cos(j+t),8-age*8,p.z+v+.4f*Sin(t+j));
             leaf.rotation=Quaternion.Euler(t*86+j*50,j+t*50,t*132);
-            float size=Inside(leaf.position)?.14f:1;
+            float size=(modern?shelter:Inside(leaf.position))?.14f:1;
             leaf.localScale=Vector3.one*size;
         }
     }

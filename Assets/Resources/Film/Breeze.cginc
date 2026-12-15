@@ -3,7 +3,7 @@
 void breeze(inout float4 vertex,float3 p,float2 material) {
     float k=material.x;
     float influence=material.y;
-    if((k>5.5 && k<7.5) || (k>21.5 && k<23.5)) {
+    if(k>30.5 || (k>5.5 && k<7.5) || (k>21.5 && k<23.5)) {
         float sweep=sin(_Time.y*1.53+.46*p.x-.36*p.z)+.34*sin(_Time.y*3.11+p.z*1.4);
         float wild=sin(p.x*6.6+p.y*2.2+_Time.y*2.71);
         float weight=k>22.5?1:saturate((influence-.13)*1.3);

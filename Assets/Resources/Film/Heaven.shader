@@ -9,7 +9,7 @@ Shader "Pingleyuan/Heaven" {
  #include "UnityCG.cginc"
  sampler2D _NoiseTex;
  float4 _Sol;
- float _Dusk;
+ float _Dusk,_Modern;
  struct v2f { float4 pos:SV_POSITION; float3 dir:TEXCOORD0; };
  v2f vert(float4 pos:POSITION) { v2f o; o.pos=UnityObjectToClipPos(pos);o.dir=pos.xyz;return o; }
  float billows(float2 st) {
@@ -27,6 +27,8 @@ Shader "Pingleyuan/Heaven" {
     float3 upper=lerp(float3(.024,.332,.529),float3(.154,.091,.364),t);
     float3 mid=lerp(float3(.246,.672,.777),float3(.553,.34,.625),t);
     float3 lower=lerp(float3(1,.843,.66),float3(1.07,.55,.344),t);
+    mid=lerp(mid,float3(.366,.593,.876)+t*float3(.162,-.18,.023),_Modern*.72);
+    upper=lerp(upper,float3(.036,.147,.396),_Modern*.67);
     float3 c=lerp(lower,mid,smoothstep(.006,.412,y));
     c=lerp(c,upper,smoothstep(.3,.87,y));
     // Warm band under the high, blue-green air.

@@ -57,7 +57,8 @@ public sealed class Lightbox : MonoBehaviour
     // The canal is the lowest surface in the scene. A second, reflected
     // view can omit its water layer and keep the ordinary near plane.
     void CanalView(Vector3 p,bool changed) {
-        float range=Mathf.Abs(p.z-Garden.CanalZ);
+        float range=campus.modern?Vector3.Distance(p,Present.Lake)*.59f:Mathf.Abs(p.z-Garden.CanalZ);
+        float plane=campus.modern?.082f:Garden.Waterline;
         float blend=Mathf.Clamp01((24-range)/7)*Mathf.Clamp01((9-p.y)/5)*(1-indoors);
         Shader.SetGlobalFloat("_Bank",blend);
         if(blend<=0)return;
@@ -79,7 +80,7 @@ public sealed class Lightbox : MonoBehaviour
         reflection.fieldOfView=lastFov=eye.fieldOfView;
         reflection.aspect=lastAspect=eye.aspect;
         Vector3 Flip(Vector3 d)=>V(d.x,-d.y,d.z);
-        reflection.transform.SetPositionAndRotation(V(p.x,2*Garden.Waterline-p.y,p.z),
+        reflection.transform.SetPositionAndRotation(V(p.x,2*plane-p.y,p.z),
             Quaternion.LookRotation(Flip(transform.forward),-Flip(transform.up)));
         var projection=reflection.projectionMatrix;
         Shader.SetGlobalMatrix("_RippleVP",projection*reflection.worldToCameraMatrix);
@@ -121,7 +122,12 @@ public sealed class Lightbox : MonoBehaviour
         }
         float wing=p.x< -48?-88.25f:-7.75f;
         float bx=p.x>25?94:-48,bz=p.z>44?62:27;
-        if(Within(-48,-40,47.25f,9,18.3f))Room(-48,-40,47.25f,9,Buildings.Storey,2.13f);
+        if(campus.modern) {
+            var lot=campus.now.RoomAt(p,.68f);
+            if(lot!=null)Room(lot.Origin.x,lot.Origin.z,lot.Width/2,lot.Depth/2,lot.Clear,2.96f);
+            else indoors=0;
+        }
+        else if(Within(-48,-40,47.25f,9,18.3f))Room(-48,-40,47.25f,9,Buildings.Storey,2.13f);
         else if(Within(wing,-18.75f,7,12.25f,14.6f))Room(wing,-18.75f,7,12.25f,Buildings.Storey,2.22f,true);
         else if(Within(27,40,17.5f,21,9.28f))Room(27,40,17.5f,21,4.64f,2.53f,true);
         else if(Within(bx,bz,40.25f,8,18.3f) && (bx<0||campus.future.activeSelf))
