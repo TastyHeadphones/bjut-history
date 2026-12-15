@@ -5,7 +5,7 @@ using static UnityEngine.Mathf;
 public class Soundscape
 {
     const int Rate=22050;
-    readonly AudioSource music, effects;
+    readonly AudioSource music, interior, effects;
     readonly AudioClip step, ending;
     readonly AudioClip[] notes=new AudioClip[10];
     static AudioClip Sound(string name,float seconds,System.Func<float,float> synth) {
@@ -34,6 +34,28 @@ public class Soundscape
             return (a-b)*(.29f+.155f*Sin(t*1.1f))+bird+.048f*chime+.015f*(Sin(922*t)+Sin(923*t)+.61f*Sin(1382.3f*t));
         });
         music.loop=true;
+        // A quiet room tone. Each note emerges twice through a pair of
+        // slightly detuned loudspeakers. Loop endpoints share the same hum.
+        interior=go.AddComponent<AudioSource>();
+        float hiss=0;
+        float[] bells={440,587.33f,493.88f,369.99f,293.66f};
+        float[] strikes={1.4f,2.12f,3.58f,5.04f,12.9f};
+        interior.clip=Sound("Across the empty hall",19,t=>{
+            float line=2*PI*50*t;
+            hiss=Lerp(hiss,Random.value-.5f,.15f);
+            float bed=.008f*Sin(line*2)+.004f*Sin(line*3)+.024f*hiss;
+            float ring=0;
+            for(int j=0;j<strikes.Length;j++) {
+                float u=t-strikes[j];
+                if(u<0||u>5)continue;
+                float note=bells[j];
+                ring+=Tone(u*.65f,note/.65f)+.45f*Tone((u-.175f)*.47f,note/.469f)
+                     +.28f*Tone((u-.416f)*.38f,note/.381f);
+            }
+            return bed+.054f*ring;
+        });
+        interior.loop=true;
+        interior.volume=0;
         float[] tune={293.66f,369.99f,440,493.88f,587.33f,739.99f,659.25f,587.33f,440,293.66f};
         for(int i=0;i<tune.Length;i++)notes[i]=Sound("Paper "+i,2.41f,t=>.29f*Tone(t,tune[i])+.099f*Tone(t-.31f,tune[i]));
         ending=Sound("School bell",7.5f,t=>{
@@ -47,8 +69,13 @@ public class Soundscape
         });
     }
     public void Enable(bool on) {
-        music.mute=effects.mute=!on;
+        music.mute=effects.mute=interior.mute=!on;
         if(on&&!music.isPlaying)music.Play();
+        if(on&&!interior.isPlaying)interior.Play();
+    }
+    public void RoomTone(float inside) {
+        interior.volume=Mathf.MoveTowards(interior.volume,inside,Time.deltaTime*.92f);
+        music.volume=1-.85f*interior.volume;
     }
     public void Footstep()=>effects.PlayOneShot(step,.63f);
     public void Note(int i)=>effects.PlayOneShot(notes[i]);

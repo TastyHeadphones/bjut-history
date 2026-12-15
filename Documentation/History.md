@@ -9,7 +9,7 @@ The model asks what a student could have seen when classes began in 1960. It tre
 | Question | Evidence and modelling decision |
 |---|---|
 | Where was the school? | [H][H] describes buildings borrowed from a planned chemical school near 潘道庙村 at what became Pingleyuan. It separates this site from proposed campuses. The model depicts the teaching site. The off-site preparation office in Sanlitun appears in [BJUT’s 65th anniversary photo history](https://peking.bjd.com.cn/content/s68e8657fe4b02424b0c1548b.html). |
-| Four buildings or six? | [B][B] explicitly names Dorm 1, Dorm 2, the dining hall and the North Building. [D][D] also counts four. [C][C] dates Dorms 3 and 4 to 1961. [F][F] dates the four dorms collectively to 1960–61. [E][E] and [Su Jianhua’s recollection](https://news.sina.cn/gn/2020-10-04/detail-iivhuipp7887317.d.html?wm=3049_0015) describe six together. The map adds the two eastern buildings in a second view. This is a chronology choice, with no claim about the day each building opened. |
+| Four buildings or six? | [B][B] explicitly names Dorm 1, Dorm 2, the dining hall and the North Building. [D][D] also counts four. [C][C] dates Dorms 3 and 4 to 1961. [F][F] dates the four dorms collectively to 1960–61. [E][E] and [Su Jianhua’s recollection][L] describe six together. The map adds the two eastern buildings in a second view. This is a chronology choice, with no claim about the day each building opened. |
 | Where was the entrance? | [B][B] describes a fence opening east of Dorm 1. [C][C] also recalls a point west of it, a bicycle shelter, a canal and a bridge. The model uses the eastern opening. The bridge design, card on the post and path widths are conjectural. [K][K] documents the name board at the teaching building. |
 | How was the site arranged? | [J][J] puts the first two dorms north of the U-shaped teaching block, one behind the other. [C][C] locates the old dining hall at the later student centre. [I][I] recalls a crossroads with the dining building to its northeast around 1963. We use these relationships with north at the top. Building lengths, plot boundaries, grades, fields and distances are illustrative. |
 | What happened to other structures? | The temporary convenience shed west of the dorms follows [B][B]. Its partitions are inferred. The water point follows [C][C]. Surrounding agricultural land follows [C][C] and [H][H]. The sports grounds, workshop and water boiler described in a later memory [I][I] are not established as opening-year buildings. [C][C] places the pool and southern laboratory later. Industrial silhouettes follow the backdrop of [E][E], with fictional positions and shapes. |
@@ -17,11 +17,13 @@ The model asks what a student could have seen when classes began in 1960. It tre
 ## What the rooms mean
 
 * **North Building.** The early exterior image in [D][D] shows a tall centre, returning wings, a regular bay rhythm and saplings. An interior photograph shows a board, open doorway, individual tables, sheets and long rulers. Qiu Yinfu describes class-specific rooms, large end rooms and an unenclosed top-floor teaching space. The continuous ramp beneath each flight, double-loaded corridors, replicated bays, wings with paired seats and blackboard layout adapt that evidence for exploration. The radio desks allude to [A][A] and improvised teaching equipment in [B][B]. Their designs, formulas and placement are illustrative.
-* **Dormitories.** The five-storey elevation, four-storey curved end and mullions take cues from the photograph captioned late August 1960 in [E][E]. The other blocks reuse that vocabulary. The timber bunks, eight places and long table follow [F][F]. Paint, quilts, thermos flasks, shelf contents, exact furniture and room assignments are invented.
+* **Preparation room.** Su Jianhua joined the university in 1960 and helped arrange teaching. He recalls six communal tables constructed from two-drawer desks, and glassware bought for general chemistry [L][L]. Each in-game table uses two desks. The exact number of units per table, the room on the west side of the North Building, the labels, the bottle shapes and the mix of teaching materials are inferred. The room represents teachers preparing classes on campus. The earlier off-site planning office is a separate place.
+* **Dormitories.** The five-storey elevation, four-storey curved end and mullions take cues from the photograph captioned late August 1960 in [E][E]. The other blocks reuse that vocabulary. The timber bunks, eight places, long table and newspaper packed into leaky wooden window frames follow [F][F]. [Xie Lihua][M] remembers bringing bedding, an enamel basin and towels to Tsinghua in Beijing in 1962. We use that later, different campus only as a period comparison. The blanket checks, strapped cases, thermos decoration and placement of personal belongings are imagined.
 * **Library.** [G][G] places the 1960 collection on the North Building’s ground floor. [E][E] contains a Dorm 2 borrowing-room photograph, without an exact date for the interior, and [I][I] recalls that dorm location later. Books appear in both buildings so the player can compare accounts. It is unknown whether they served readers concurrently. Shelf labels and books stacked on top follow [E][E].
-* **Food and assembly.** The shared function and simple meals follow [E][E]. Two levels use the later description [I][I] by analogy. Service bays, tables, upstairs platform, benches, curtains and microphone are artistic placements. The model makes no claim about a specific performance or room capacity.
+* **Food and assembly.** The shared function and simple meals follow [E][E]. Two levels use the later description [I][I] by analogy. The numbered counters, ticket slips, painted notices, bowls and chopsticks, benches, stage, footlights, red curtains, microphone and sun over a painted mountain range are staged details. The model makes no claim about a specific performance or room capacity.
 * **Later dorms.** [F][F] associates the first two floors of Dorm 4 with a clinic and general administration and the upper levels with lodging. [E][E] also names Dorm 4. [I][I] recalls a clinic in Dorm 3. The game follows the first two sources. The 1961 view dates the shells. Staff transfers and individual occupancies have no precise date here.
-* **Dream sequences.** The paper cranes, wind, melody, school bell, accelerated dusk, oversized sun and empty campus are fiction. Warm ochre plaster, green lower walls, red signs, textile colours, lighting, trees, bicycles and overhead wires are period-inspired design choices. The historical photographs are monochrome.
+* **Finishes and lettering.** The photographs used for the early interiors are monochrome. The green wall paint, two-tone tiles, chalk smudges, wood grain, lamp styles, curtains and plants are artistic choices. The notices, room signs, blackboard exercises and calendars were created for the game. October sets the scene without identifying a particular class day.
+* **Dream sequences.** Each clock reads 4:10 while the light changes around it. A sheaf of exercises hangs in the stairwell and pages float in the dormitory corridors and hall. The cranes, lamp hum, distant notes, school bell, accelerated dusk, oversized sun and empty campus are fiction. The light shafts approximate the window bays for atmosphere. They do not model a surveyed solar position.
 
 ## Source register
 
@@ -38,6 +40,8 @@ The model asks what a student could have seen when classes began in 1960. It tre
 | I | [大学生活往事][I] | Reposted early student account, referring to approximately 1963. Lower-confidence comparative detail. |
 | J | [北京工业大学校园图][J] | Later university admissions map PDF. Relative orientation only. |
 | K | [我爱你，北工大，生日快乐！][K] | University photo retrospective with a caption about the teaching-building name board. |
+| L | [苏建华 · 一段渊源成就三十年无悔追求][L] | Founding academic affairs staff member. First-semester teaching, chemistry supplies and shared desks. See the passage beginning with the preparations for classes. |
+| M | [谢莉华 · 宁波一家三代走出5个大学生，入学装备发生大变化][M] | Interview published in 2017. Xie describes her 1962 move to Tsinghua. A comparison for personal belongings only. |
 
 ## Verification
 
@@ -47,7 +51,8 @@ To check a new release, run `python3 Tools/release.py` from the repository root 
 2. Open the map, jump to Dorm 1 and read the second page. Switch to English, follow the remaining six entries and check the final bell screen.
 3. Walk through each entrance. Check four stair flights in each five-storey building, one flight in the hall, and both teaching wings. Try entering the library via the southern side of the second dorm corridor.
 4. Visit 1961. Check that the extra two stops are visible, that the tally stays at eight, and that the 1960 view removes the eastern pair. Reload, confirm that the collection remains, then test rereading and the two-step reset.
-5. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
+5. Check that note 02 links to M and note 07 links to L. Walk west from the drafting room past the stairwell and reading room. Confirm six shared tables under three pendant lamps. Toggle sound with B inside and outside.
+6. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
 
 [A]: https://www.bjut.edu.cn/xxgk/lsyg.htm
 [B]: https://news.sina.cn/gn/2020-08-24/detail-iivhuipp0390723.d.html?vt=4
@@ -60,3 +65,5 @@ To check a new release, run `python3 Tools/release.py` from the repository root 
 [I]: https://www.daowen.com/lilun/478398.html
 [J]: https://yanzhao.bjut.edu.cn/__local/9/F6/4E/8878E535D32606B9F317FA18CA4_DA817D46_52B76.pdf?e=.pdf
 [K]: https://www.sohu.com/a/259782391_391361
+[L]: https://news.sina.cn/gn/2020-10-04/detail-iivhuipp7887317.d.html?wm=3049_0015
+[M]: https://edu.sina.com.cn/gaokao/2017-08-31/doc-ifykkfat3193766.shtml

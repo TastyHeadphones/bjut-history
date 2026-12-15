@@ -1,34 +1,63 @@
 Shader "Pingleyuan/Afterimage" {
  Properties { _MainTex("Scene", 2D)="white"{} }
- SubShader { Pass { Cull Off ZWrite Off ZTest Always
- CGPROGRAM
- #pragma vertex vert_img
- #pragma fragment frag
+ SubShader {
+ Cull Off ZWrite Off ZTest Always
+ CGINCLUDE
  #include "UnityCG.cginc"
- sampler2D _MainTex;
+ sampler2D _MainTex, _Bloom, _Mist;
  float4 _MainTex_TexelSize;
- float _Pulse;
- float4 frag(v2f_img i):SV_Target {
-  float2 p=i.uv-.5;
-  float r=dot(p,p);
-  float2 h=p*(.0028+_Pulse*.012)*r;
-  float3 c=tex2D(_MainTex,i.uv).rgb;
-  c.r=tex2D(_MainTex,i.uv+h).r;
-  c.b=tex2D(_MainTex,i.uv-h).b;
-  float3 glow=0;
-  [unroll] for(int j=0;j<8;j++){
-    float2 xy=float2(cos(j*2.4),sin(j*2.4))*_MainTex_TexelSize.xy*(3+j*1.44);
-    float3 a=tex2D(_MainTex,i.uv+xy).rgb;
-    glow+=a*smoothstep(.68,1.0,dot(a,float3(.28,.62,.1)));
-  }
-  c+=glow*.018;
-  c=c*(1.06-.55*r)+float3(.024,.025,.039);
-  c=lerp(c,c*c*(3.-2.*c),.23);
-  float f=frac(52.982*frac(dot(i.uv*_ScreenParams.xy+floor(_Time.y*18),float2(.06711056,.00583715))));
-  c+=(f-.5)*.042;
-  c+=_Pulse*float3(.48,.39,.25);
-  return float4(c,1);
+ float _Pulse, _Inside;
+ half3 sampleCross(float2 uv, float span) {
+   float2 h=_MainTex_TexelSize.xy*span;
+   return (tex2D(_MainTex,uv+h).rgb+tex2D(_MainTex,uv-h).rgb+
+           tex2D(_MainTex,uv+float2(h.x,-h.y)).rgb+tex2D(_MainTex,uv+float2(-h.x,h.y)).rgb)*.25;
+ }
+ half4 extract(v2f_img i):SV_Target {
+   half3 c=sampleCross(i.uv,.82);
+   float l=dot(c,half3(.36,.54,.1));
+   return half4(c*smoothstep(.50,.945,l),1);
+ }
+ half4 diffuse(v2f_img i):SV_Target {
+   half3 c=sampleCross(i.uv,1.42)*.55+sampleCross(i.uv,.51)*.45;
+   return half4(c,1);
+ }
+ half4 develop(v2f_img i):SV_Target {
+   float2 p=i.uv-.5;
+   float r=dot(p,p);
+   float2 h=p*(.0033+_Pulse*.012)*r;
+   float3 c=tex2D(_MainTex,i.uv).rgb;
+   c.r=tex2D(_MainTex,i.uv+h).r;
+   c.b=tex2D(_MainTex,i.uv-h).b;
+   half3 halo=tex2D(_Bloom,i.uv).rgb*.24+tex2D(_Mist,i.uv).rgb*.53;
+   float l=dot(c,half3(.26,.6,.14));
+   c=lerp(c,c*c*(3.-2.*c),.26);
+   c=c*half3(1.043,1.006,.935)+half3(.022,.033,.054);
+   c+=_Inside*lerp(half3(-.018,.013,.016),half3(.05,.009,-.028),l);
+   c+=halo*half3(1.15,.87,.62)*(.4+_Inside*.91)*(1-saturate(l*.88));
+   c*=1.04-r*(.65+.19*_Inside);
+   float f=frac(52.982*frac(dot(i.uv*_ScreenParams.xy+floor(_Time.y*18),float2(.06711056,.00583715))));
+   c+=(f-.5)*(.038+_Inside*.018);
+   c+=_Pulse*float3(.48,.39,.25);
+   return half4(c,1);
  }
  ENDCG
- } }
+ Pass {
+   CGPROGRAM
+   #pragma vertex vert_img
+   #pragma fragment extract
+   ENDCG
+ }
+ Pass {
+   CGPROGRAM
+   #pragma vertex vert_img
+   #pragma fragment diffuse
+   ENDCG
+ }
+ Pass {
+   CGPROGRAM
+   #pragma vertex vert_img
+   #pragma fragment develop
+   ENDCG
+ }
+ }
 }

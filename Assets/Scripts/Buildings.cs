@@ -50,7 +50,12 @@ public static class Buildings
         PaintedWall(m,(door+.61f+b)/2,z,b-door-.61f,.14f,h);
         m.Block(door,(2.32f+h)/2,z,1.24f,h-2.32f,.14f,Plaster);
         m.Box(door,2.34f,z,1.36f,.13f,.23f,Frame,Wood);
-        m.Box(door,2.65f,z,1.33f,.42f,.16f,0x416160);
+        m.Box(door,2.65f,z,1.33f,.42f,.16f,Sin(door+z)<0?0xd29754:0x80aea2,Transom);
+        for(int j=-1;j<=1;j++)m.Box(door+j*.527f,2.65f,z,.049f,.455f,.206f,Frame,Wood);
+        for(int j=-1;j<=1;j+=2)m.Box(door,2.65f+j*.229f,z,1.369f,.063f,.211f,Oak,Wood);
+        m.Box(door+.895f,1.657f,z,.33f,.469f,.18f,0xe6d5ac);
+        m.Box(door+.895f,1.808f,z,.28f,.055f,.188f,0xa33527);
+        for(int j=0;j<5;j++)m.Box(door+.895f,1.704f-j*.05f,z,.21f,.009f,.187f,0x715d4a);
         foreach(int k in new[]{-1,1})
             m.Box(door+.622f*k,1.17f,z,.083f,2.34f,.21f,Oak,Wood);
         m.Box(door-.56f,1.14f,z+side*.57f,.075f,2.28f,1.1f,0x865741,Wood);
@@ -182,7 +187,11 @@ public static class Buildings
                     if(!(school&&f==4&&sign==-1&&k<0))PaintedWall(m,5.25f*sign,k*(depth/4+.83f),.125f,depth/2-1.66f,Storey);
                 }
             }
-            for(int j=-5;j<=5;j++)Fixtures.Light(m,j*7,3.21f,0);
+            for(int j=-5;j<=5;j++) {
+                if(j%2==0)Fixtures.Light(m,j*7,3.21f,0);
+                else Keepsakes.LightOver(m,j*7,3.2f,0);
+            }
+            Keepsakes.Landing(m,f,school);
             m.Sign((f+1)+" 层",5.17f,1.88f,2.87f,.55f,0x903728,90);
             if(school&&f==4) {
                 Fixtures.Board(m,-5.02f,-4.31f,-90,5.2f,"高 等 数 学");
@@ -246,6 +255,7 @@ public static class Buildings
         var wing=shell.Child(k==1?"East lecture wing":"West lecture wing",V(k*40.25f,0,21.25f));
         for(int f=0;f<4;f++){
             var m=wing.Child("Studio "+(f+1),V(0,f*Storey,0));
+            m.Dust(V(0,1.76f,0),V(13.25f,2.94f,23.7f),387);
             Slab(m,-7,7,0,24.5f,0,false);
             for(int j=-2;j<=1;j++)Window(m,j*3.5f+1.75f,12.25f,3.5f,Storey,Plaster);
             m.Barrier(0,1.8f,12.25f,14,3.6f,.32f);
@@ -254,6 +264,13 @@ public static class Buildings
                 for(int j=-3;j<=3;j++)Window(row,j*3.5f,0,3.5f,Storey,Plaster,false,2.22f);
                 row.Barrier(0,1.8f,0,24.5f,3.6f,.32f);
                 row.Finish();
+            }
+            for(int j=-3;j<=3;j++) {
+                for(int s=-1;s<=1;s+=2) {
+                    var drapes=m.Child("Lecture curtains",V(6.664f*s,0,j*3.5f),90*s);
+                    Keepsakes.Curtains(drapes,0,0,2.22f,0x5d867c);
+                    drapes.Finish();
+                }
             }
             Fixtures.Board(m,0,11.97f,0,7.5f,"机 械 制 图");
             for(int r=-4;r<=4;r++)for(int j=-3;j<=3;j++)
@@ -269,6 +286,7 @@ public static class Buildings
         const float h=4.64f;
         for(int f=0;f<=1;f++) {
             var m=hall.Child(f==0?"Dining room":"Assembly",V(0,h*f,0));
+            m.Dust(V(0,1.98f,0),V(33.5f,3.71f,41),1268);
             Slab(m,-17.5f,17.5f,0,42,14.65f,f==1);
             Stair(m,14.65f,0,0,h,f==1,f==0);
             for(int k=-1;k<=1;k+=2) {
@@ -289,13 +307,19 @@ public static class Buildings
                 }
             }
             if(f==0) Fixtures.Supper(m);else Fixtures.Stage(m);
+            for(int k=-1;k<=1;k+=2) {
+                var drapes=m.Child("Hall curtains",V(17.155f*k,0,0),90*k);
+                for(int a=-6;a<=5;a++)if(f>0||a< -1||a>0)
+                    Keepsakes.Curtains(drapes,(a+.5f)*3.5f,0,2.53f,0x8b5449,4.07f);
+                drapes.Finish();
+            }
             m.Finish();
         }
         Entrance(hall,0,-21,-1,"学 生 食 堂",true);
         Entrance(hall,0,21,1,"食　堂",false);
         Roof(hall,35,42,h*2);
         for(int j=-1;j<=1;j++){
-            hall.Tube(V(j*3,9,14),V(j*3,13,14),.48f,.35f,0x965e49,Brick,12);
+            hall.Tube(V(j*3,9.28f,14),V(j*3,13,14),.48f,.35f,0x965e49,Brick,12);
             hall.Tube(V(j*3,12.8f,14),V(j*3,13.23f,14),.52f,.51f,0x594e41);
         }
         hall.Finish();

@@ -2,7 +2,7 @@
 
 [**Play in your browser**](https://tastyheadphones.github.io/bjut-history/) · [中文](Documentation/zh-Hans.md) · [日本語](Documentation/ja.md) · [Sources and reconstruction notes](Documentation/History.md) · [Deployment](https://github.com/TastyHeadphones/bjut-history/actions/workflows/pages.yml)
 
-![The North Building in autumn, seen from the in-game approach](Documentation/Views/yard.jpg)
+![Late orange light, drifting dust and the clock at 4:10 in a drafting room](Documentation/Views/after.jpg)
 
 A first-person walk through Beijing University of Technology in its founding autumn. Cross the irrigation canal, find the paper crane above a shared desk, and climb to the classroom at the head of the stairs. Each of eight cranes adds a page to your notebook and a note to the school bell.
 
@@ -17,15 +17,29 @@ The game starts with the **four main buildings** identified at opening by [Cai S
 | Walk | What to look for | Evidence |
 |---|---|---|
 | Northern approach | Gravel road, bridge, simple fence opening, bicycle shelter, fields | [B][B] · [C][C] |
-| Dorm 1 | Timber bunks for eight, one table, wood-framed windows | [F][F] |
+| Dorm 1 | Timber bunks for eight, one table, newspaper in the window joints | [F][F] · [M][M] (period comparison) |
 | Dorm 2 | Curved end gallery and a room of labelled shelves | [E][E] |
 | Dining and assembly hall | Well at the northeast corner, meal counter, upstairs stage | [C][C] · [E][E] · [I][I] |
-| North Building | Teaching wings, drawing boards, reading room, open fifth-floor class | [A][A] · [D][D] · [G][G] · [K][K] |
+| North Building | Teaching wings, drawing boards, reading room, shared preparation room, open fifth-floor class | [A][A] · [D][D] · [G][G] · [K][K] · [L][L] |
 | Dorms 3 and 4 in 1961 | Additional dorm rooms, offices and a clinic | [C][C] · [E][E] · [F][F] |
 
 The setting follows the [university newspaper’s account of the borrowed site][H]. A [later map][J] helps orient the remaining buildings. Room arrangements, dimensions, plantings, finishes and most small objects are estimates. The model repeats room types across floors. The remote industrial skyline is scenery. A complete 1960 survey and room inventory could not be established. Each notebook page explains its uncertainties, including two accounts of the first library.
 
-Chinese dreamcore shapes the light and sound. An oversized sun sinks into haze, paper cranes hover in empty rooms and an original eight-note tune returns as a bell. The colours, collection story and sounds are artistic choices. All gallery images below are game captures.
+## Four ten in the afternoon
+
+The light changes with each crane you collect. The clocks stay at 4:10. Step inside and the wind gives way to the hum of the lamps and a tune that echoes down the corridor. Exercise sheets drift above the stairs. By the eighth crane the sun has turned the north windows orange.
+
+![Light through the transoms and loose paper in a dormitory corridor](Documentation/Views/hallway.jpg)
+
+For a short detour, travel to **07 · The drafting board**. Turn right as you leave the classroom. Walk west, skirting the foot of the central stairs. Pass the reading room on your right and look for the red **备课室** sign. [Su Jianhua][L] recalls teachers sharing six worktables assembled from two-drawer desks. The table count comes from his account. The location and the way the bottles and books are laid out are our interpretation.
+
+![Paired worktables, stoppered bottles and exercise books in the shared preparation room](Documentation/Views/prep.jpg)
+
+Back at **02 · A table for eight**, look along the edge of the window. [Fu Lianzhen][F] describes packing newspaper into the cracks. The enamel basin and towels take their cue from [Xie Lihua’s memories of packing for Tsinghua in 1962][M]. Her story gives a glimpse of Beijing student life at the time. The checked quilts, potted plants, wall calendar and exact room arrangement are imagined.
+
+![A notebook, hanging towels, folded quilts and a flask beside the dormitory window](Documentation/Views/journal.jpg)
+
+The stopped clocks, drifting paper, oversized sun, stage painting and music are Chinese dreamcore touches. The [reconstruction notes](Documentation/History.md#what-the-rooms-mean) distinguish archival evidence from the choices made for the game.
 
 ## How to play
 
@@ -50,27 +64,35 @@ On touch screens, use landscape orientation. Drag on the left to move and on the
 
 ## A walk in pictures
 
+These 33 images come from the game. The interface views are from Chrome running the WebGL build. The other views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing the two years.
+
 ### From the fields into school
 
-![Afternoon light on the lane between the teaching wing and Dorm 2](Documentation/Views/wires.jpg)
+![The North Building in autumn, seen from the in-game approach](Documentation/Views/yard.jpg)
 
 | The canal bridge | A school name on a post |
 |---|---|
 | ![From the north bank](Documentation/Views/canal.jpg) | ![Entering from the bridge](Documentation/Views/gate.jpg) |
-| Four buildings in the haze | The curved galleries facing the fields |
+| The four buildings in 1960 | The curved galleries facing the fields |
 | ![Overhead view of the four-building scene](Documentation/Views/plan.jpg) | ![Dormitories seen from the northwest](Documentation/Views/air.jpg) |
+
+![Sunset and illuminated windows on the lane between the teaching wing and Dorm 2](Documentation/Views/wires.jpg)
 
 ### Life between classes
 
 | Eight beds and one table | The teaching-block library interpretation |
 |---|---|
-| ![Wooden bunks and a thermos](Documentation/Views/window.jpg) | ![Reading tables with shelves by the windows](Documentation/Views/reading.jpg) |
+| ![Wooden bunks, a pendant light and checked bedding](Documentation/Views/window.jpg) | ![Reading tables with shelves by the windows](Documentation/Views/reading.jpg) |
+| Paper slips in the Dorm 2 library | Radio instruments beside the drawing boards |
+| ![Shelf tabs, notebooks and a curtain at the end of the stacks](Documentation/Views/books.jpg) | ![Tuning dials, aerials and a chalk-dusted board](Documentation/Views/radios.jpg) |
 | The old well | A meal before dusk |
 | ![Winch and bucket](Documentation/Views/well.jpg) | ![Bowls and chopsticks in the dining hall](Documentation/Views/dining.jpg) |
 | Benches facing the stage | Central stairs |
 | ![Assembly room and microphone](Documentation/Views/stage.jpg) | ![Steps to the upper classrooms](Documentation/Views/steps.jpg) |
 | Drawing boards | East lecture wing |
 | ![T-squares and a chalkboard](Documentation/Views/studio.jpg) | ![Rows of paired seats](Documentation/Views/lecture.jpg) |
+
+![The serving windows at the dining hall](Documentation/Views/line.jpg)
 
 ### The notebook in three languages
 
@@ -81,6 +103,8 @@ On touch screens, use landscape orientation. Drag on the left to move and on the
 | ![Chinese note with references](Documentation/Views/note-zh.jpg) | ![An English page about the first library](Documentation/Views/page2.jpg) |
 | Map in Japanese | Dorm life in Japanese |
 | ![Japanese map and route](Documentation/Views/map-ja.jpg) | ![Japanese notebook](Documentation/Views/note-ja.jpg) |
+| A crane over the T-squares | The source for the shared worktables |
+| ![The seventh stop in English](Documentation/Views/place6.jpg) | ![The English drafting-room entry with Su Jianhua’s account](Documentation/Views/page6.jpg) |
 
 ![Finding the last crane on the fifth floor](Documentation/Views/place7.jpg)
 
@@ -124,7 +148,9 @@ python3 Tools/release.py
 | [Walk.cs](Assets/Scripts/Walk.cs) · [Print.cs](Assets/Scripts/Print.cs) · [Atlas.cs](Assets/Scripts/Atlas.cs) | Movement, interaction, saves, field notes and map |
 | [Campus.cs](Assets/Scripts/Campus.cs) · [Model.cs](Assets/Scripts/Model.cs) | Scene assembly, shared meshes, colliders and room visibility |
 | [Buildings.cs](Assets/Scripts/Buildings.cs) · [Fixtures.cs](Assets/Scripts/Fixtures.cs) | Architectural bays, stairs, rooms and furniture |
+| [Keepsakes.cs](Assets/Scripts/Keepsakes.cs) | Period props, suspended pages, clocks, banners and stage scenery |
 | [Garden.cs](Assets/Scripts/Garden.cs) · [Yard.cs](Assets/Scripts/Yard.cs) | Fields, canal, trees, utilities and bicycles |
+| [Rooms.cginc](Assets/Resources/Film/Rooms.cginc) | Window patterns, light shafts, floor reflections and lamp pools |
 | [Lightbox.cs](Assets/Scripts/Lightbox.cs) · [Film](Assets/Resources/Film) · [Soundscape.cs](Assets/Scripts/Soundscape.cs) | Atmosphere, shaders and synthesized sounds |
 | [Publish.cs](Assets/Editor/Publish.cs) · [Web template](Assets/WebGLTemplates/Autumn/index.html) | Unity Web export and responsive player |
 
@@ -147,3 +173,5 @@ Independent historical interpretation. Original project code is covered by the [
 [I]: https://www.daowen.com/lilun/478398.html
 [J]: https://yanzhao.bjut.edu.cn/__local/9/F6/4E/8878E535D32606B9F317FA18CA4_DA817D46_52B76.pdf?e=.pdf
 [K]: https://www.sohu.com/a/259782391_391361
+[L]: https://news.sina.cn/gn/2020-10-04/detail-iivhuipp7887317.d.html?wm=3049_0015
+[M]: https://edu.sina.com.cn/gaokao/2017-08-31/doc-ifykkfat3193766.shtml

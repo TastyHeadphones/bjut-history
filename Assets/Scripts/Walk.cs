@@ -64,6 +64,7 @@ public partial class Walk : MonoBehaviour
         film=eye.gameObject.AddComponent<Lightbox>();
         film.Expose();
         campus=GetComponent<Campus>();
+        film.campus=campus;
         campus.Build(film);
         FoldPaper();
         audioGuide=new Soundscape(eye.gameObject);
@@ -180,6 +181,7 @@ public partial class Walk : MonoBehaviour
         float dt=Min(.061f,Time.deltaTime);
         flash=MoveTowards(flash,0,dt*1.6f);
         film.pulse=flash;
+        audioGuide.RoomTone(film.indoors);
         Shader.SetGlobalFloat("_Dusk",page==ScreenMode.Title?.36f:.13f+Total*.098f);
         if(Input.GetKeyDown(KeyCode.L))ChangeLanguage((lang+1)%3);
         if(Input.GetKeyDown(KeyCode.B))Sound();

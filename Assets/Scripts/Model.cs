@@ -10,7 +10,9 @@ public sealed class Model
     public static Color32 Dye(int c) => new Color32((byte)(c>>16),(byte)(c>>8),(byte)c,255);
     public static int Pick(params int[] colors) => colors[Random.Range(0,colors.Length)];
     public static float R(float low,float high) => Random.Range(low,high);
-    public const int Dirt=1, Wood=2, Brick=3, Tile=4, Lit=5, Grass=6, Leaf=7, Water=8, Glass=11;
+    public const int Dirt=1, Wood=2, Brick=3, Tile=4, Lit=5, Grass=6, Leaf=7, Water=8,
+                     Check=9, Chalk=10, Glass=11, Enamel=12, Veil=13, ShadePass=14,
+                     Mote=15, PaperLeaf=16, Transom=17;
     readonly List<Vector3> verts = new(), normals = new(), hull = new();
     readonly List<Color32> colors = new();
     readonly List<Vector2> data = new();
@@ -43,6 +45,27 @@ public sealed class Model
         Indices(mat==Glass?panes:indices,verts.Count);
         Point(a,n,dye,mat,ao);Point(b,n,dye,mat,ao);
         Point(c,n,dye,mat,top);Point(d,n,dye,mat,top);
+    }
+    // A soft contact shadow, packed into the same transparent pass as glass.
+    public void Shade(float x,float y,float z,float w,float d,float strength=.64f) {
+        Indices(panes,verts.Count);
+        void Corner(float u,float v) {
+            Point(V(x+(u-.5f)*w,y+.007f,z+(v-.5f)*d),Vector3.up,new Color(u,v,0,1),ShadePass,strength);
+        }
+        Corner(0,0);Corner(0,1);Corner(1,1);Corner(1,0);
+    }
+    public void Dust(Vector3 centre,Vector3 size,int count) {
+        var random=Random.state;
+        for(int j=0;j<count;j++) {
+            var p=centre+Vector3.Scale(size,V(R(-.5f,.5f),R(-.5f,.5f),R(-.5f,.5f)));
+            Indices(panes,verts.Count);
+            float radius=R(.008f,.028f);
+            void Corner(float u,float v) {
+                Point(p,Vector3.up,new Color(u,v,0,1),Mote,radius);
+            }
+            Corner(0,0);Corner(0,1);Corner(1,1);Corner(1,0);
+        }
+        Random.state=random;
     }
     public void Triangle(Vector3 a,Vector3 b,Vector3 c,int color,int mat=0,float ao=1) {
         Vector3 n=Vector3.Cross(b-a,c-a).normalized;
