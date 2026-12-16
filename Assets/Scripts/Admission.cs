@@ -129,7 +129,8 @@ public partial class Walk
             Text(a-31,b+27,62,27,CeilToInt(dir.magnitude)+" m",15,Cream,false,Mid);
         }
         ClosestBoard(out float distance);
-        if(distance<6.3f) {
+        var room=modern?campus.now.RoomAt(eye.transform.position):null;
+        if(distance<6.3f&&room==null) {
             if(Button(cx-135,103,270,45,T("阅读校园板报   I","掲示板を読む   I","Read the board   I"),false,17))OpenBoard();
         }
         if(near>=0) {
@@ -143,6 +144,11 @@ public partial class Walk
             Text(x+109,y+7,316,30,e.place[lang],16,Vermilion);
             Text(x+108,y+32,328,49,e.name[lang],24,Ink,true);
             if(Button(x+436,y+18,134,53,Has(near)?T("重读   E","再読   E","Read   E"):T("拾取   E","拾う   E","Take   E")))Read(near);
+        }else if(AtElevator(room)) {
+            bool inside=room.AtDoors(walker.position).z>.18f;
+            string call=inside?T("走出电梯   W     /     选择楼层   E","降りる   W     /     階を選ぶ   E","Walk out   W     /     Select floor   E"):
+                T("进入电梯   E","エレベーターに乗る   E","Board elevator   E");
+            if(Button(cx-212,height-104,424,58,call,true,20))CallCar(room);
         }else if(Receiver()) {
             var dial=audioGuide.oldSignal?T("调回 2024 年广播   E","2024年の放送に戻す   E","Tune back to 2024   E"):
                 T("收听 1960 年广播   E","1960年の放送を聴く   E","Tune in to 1960   E");

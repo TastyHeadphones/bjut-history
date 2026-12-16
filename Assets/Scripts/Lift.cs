@@ -22,7 +22,7 @@ public partial class Walk
         };
         if(i==0)return b.kind switch {
             "dining"=>T("食堂","食堂","Canteen"),
-            "library"=>T("阅览区","閲覧席","Reading room"),
+            "library"=>T("报告厅与多媒体","講堂・メディア","Hall / multimedia"),
             "arena" or "court"=>T("羽毛球场","コート","Badminton"),
             "business"=>T("中庭","吹き抜け","Atrium"),
             "class"=>T("教室","教室","Classroom"),
@@ -31,7 +31,7 @@ public partial class Walk
             _=>T("入口大厅","玄関ホール","Entrance hall")
         };
         return b.kind switch {
-            "library"=>i==1?T("社科与古籍","社会科学・古典籍","Social sciences"):i==2?
+            "library"=>i==4?T("开架阅览区","開架閲覧室","Open stacks"):i==1?T("社科与古籍","社会科学・古典籍","Social sciences"):i==2?
                 T("科技与期刊","科学・雑誌","Science / journals"):T("外文与影音","洋書・視聴覚室","Books / media"),
             "tower" when i==b.n-1=>T("最后一课","最後の授業","The last lesson"),
             "dorm"=>i%2==1&&b.X>7.5f?T("宿舍与洗衣房","居室・洗濯室","Rooms / laundry"):T("学生宿舍","学生寮","Student rooms"),
@@ -83,6 +83,7 @@ public partial class Walk
         Text(x+9,y,54,58,(f+1)+"F",21,Gold,true,Mid);
         Text(x+68,y,153,58,b.Wing?Zone(b):Use(b,f),16,Cream,false,Left,true);
         if(Button(x+226,y+3,134,52,Floors,true,18))OpenFloors(b,f);
+        if(b.HasCar&&!AtElevator(b)&&Button(x+136,y+65,228,50,ElevatorLabel+"   K",false,17))CallCar(b);
     }
     void LiftSheet() {
         Dim(.61f);
@@ -100,12 +101,12 @@ public partial class Walk
         Text(x+39,y+267,296,58,Use(lift,floor),22,Gold,true,Mid,true);
         Text(x+46,y+339,278,159,b.annex?
             T("校园图标出了轮廓。名称、用途与室内陈设均为想象。","構内図の輪郭を参考にした、架空の名称と用途、内装です。","The plan shows the outline. Its name, purpose and furnishings are imagined."):
-            b.kind=="library"?T("楼层用途参考馆方平面图。通道和书架为推想。","各階の用途は図書館の案内を、廊下と書棚は想像をもとにしました。","Uses follow the library plans. The aisles and furnishings are imagined."):
+            b.kind=="library"?T("一至四层参考馆方布局。中庭与五层参考设计说明。电梯与路线为推想。","1〜4階は図書館の案内、吹き抜けと5階は設計資料を参考にしました。動線は創作です。","Levels 1–4 follow the library plans. The atrium and 5F draw on the design account. Lift routes are imagined."):
             T("校园图仅作方位参考。层数、房间与路线为游戏设计。","構内図は位置の参考です。階数、部屋、動線は創作です。","The campus plan guides the footprints. Floor counts, rooms and routes are imagined."),18,Cream,false,Left,true);
         Line(x+46,y+517,282,Gold);
         Text(x+46,y+544,125,43,T("出处","資料","Sources"),16,Gold,true);
         Stock(x+186,y+543,142,45,Paper);
-        Footnotes(x+191,y+544,b.kind=="library"?"QW":b.kind=="dorm"?"QX":"QR");
+        Footnotes(x+191,y+544,b.kind=="library"?"WY":b.kind=="arena"?"RZ":b.kind=="dorm"?"QX":"QR");
         float l=x+389;
         Text(l,y+26,452,63,T(b.name,b.jp,b.en),26,Ink,true,Left,true);
         if(Word(l+473,y+35,117,T("返回   ×","戻る   ×","Back   ×"),Ink))page=returnTo;

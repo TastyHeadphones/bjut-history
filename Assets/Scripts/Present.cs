@@ -52,7 +52,7 @@ using static Model;
     }
     public GameObject root {get;private set;}
     public Lot RoomAt(Vector3 p,float margin=0) {
-        foreach(var lot in sections)if(p.y<lot.Roof+.3f&&lot.Edge(p)>0)return lot;
+        foreach(var lot in sections)if(p.y<lot.Roof+.3f&&(lot.Edge(p)>0||lot.OnDeck(p)))return lot;
         if(margin>0)foreach(var lot in places)if(lot.Edge(p)>-margin)return lot;
         return null;
     }
@@ -127,10 +127,9 @@ using static Model;
                 lot.parts.Add(wing);sections.Add(wing);
                 var outside=site.Child(lot.name+" "+wing.part,wing.Origin);
                 float h=wing.Roof;
-                outside.Box(0,h/2,0,wing.Width-.08f,h,wing.Depth-.08f,Wall(lot),Facade);
                 outside.Box(0,h,0,wing.Width+.17f,.25f,wing.Depth+.17f,Stone);
-                Elevation(outside,wing);
-                wing.skin=outside.Finish();
+                Outside(outside,wing);
+                outside.Finish();
                 // Perimeter walls keep the court closed while the wing is unloaded.
                 for(int k=-1;k<=1;k+=2) {
                     building.Barrier((wing.Origin-lot.Origin).x+k*(wing.Width/2-.08f),h/2,(wing.Origin-lot.Origin).z,.14f,h,wing.Depth);

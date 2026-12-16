@@ -78,16 +78,21 @@ The [plan][Q] supplies the main road alignments. The camera follows a fictional 
 
 The time of day advances with the cranes even though the clocks still read 16:10. The swallow kites, strings of lanterns, pavilion and floating lights at Moon Lake belong to that story. They do not document a campus event.
 
-**Inside the doors.** [The library][S] describes the expanded Yifu Library reopening in September 2019 with over 3,600 seats. A [December 2023 report][U] describes examinations in Teaching Buildings 1 and 2 and a ground-floor meal at the Student Service Center. These accounts informed the uses of the rooms. The simulation contains 318 levels in the main blocks, 248 across the attached wings and 17 single-storey annex interiors. The total of 583 counts a wing on each floor separately. These are playable spaces in the model. Actual floor counts, staircases, gallery heights and service connections are unverified unless specified below.
+**Inside the doors.** [The library][S] describes the expanded Yifu Library reopening in September 2019 with over 3,600 seats. A [December 2023 report][U] describes examinations in Teaching Buildings 1 and 2 and a ground-floor meal at the Student Service Center. These accounts informed the uses of the rooms. The simulation contains 319 levels in the main blocks, 248 across the attached wings and 17 single-storey annex interiors. The total of 584 counts a wing on each floor separately. These are playable spaces in the model. Actual floor counts, staircases, gallery heights and service connections are unverified unless specified below.
 
 | Space | Documented detail | Interpretation |
 |---|---|---|
-| Yifu Library | [The library’s four plans][W] show multimedia and meeting space on 1F, social sciences and rare books on 2F, science and periodicals on 3F, and foreign-language books, seminars and audiovisual rooms on 4F. | The upper floors follow those subject groupings. We kept the reading desks downstairs for the existing crane stop. The distribution of shelves, cases, aisles, desks and doors is our own. |
+| Yifu Library | [BJUT’s floor diagrams][W] locate multimedia and meeting rooms on 1F, social sciences and rare books on 2F, science and periodicals on 3F and foreign-language collections, seminars and audiovisual rooms on 4F. [WAU’s design account][Y] describes open reading areas on 2F–5F around a top-lit atrium. | Five above-ground levels are playable. The 5F collection layout, desk counts, dimensions and lift placement are estimates. The basement is outside the walk. |
 | Student rooms | [The admissions booklet][X] gives a bed length of 2 m and width of 0.9 m. | These dimensions guided the mattresses. Loft frames, bedding, drying lines, desks and laundry bays are imagined. |
-| Gymnasium and atrium | [The photographs][R] and [university history][A] informed the glass exterior, sports use and patterned atrium. | The three raised viewing rings, seating colours, lanterns and accessible gallery routes belong to the game. |
+| Economics and Management | The interior photograph labelled 经管楼内 in [the admissions gallery][R] shows a diamond floor pattern, pale galleries, dark rails with red caps and glazed timber doorways. | The model repeats this arrangement around a rectangular court. The room spacing and upper offices are imagined. |
+| Olympic Gymnasium | [Beijing’s project record][Z] identifies a four-level main hall, glazed envelope, sports flooring and a steel roof with five cable rings and 56 radial ties per ring. See also [BJUT’s exterior views][R] and [Olympic history][A]. | The model uses those counts at game scale. The seats, three viewing rings, court positions and scoreboard are illustrative. The partial basement is omitted. |
 | Science Building | The [campus gallery][R] shows its exterior. | The fourteenth-floor class, two eras on one blackboard and cranes flying towards a stopped clock are a dream sequence. |
 
-The 52 stairwells connect 246 pairs of adjacent levels. The floor guide can take a visitor to every floor, including the six main buildings with tall halls or galleries and the attached wings. The guide is a travel shortcut. Its routes have no wayfinding value outside the game. Rooms repeat within buildings, with different fixtures for teaching, study, housing, dining and service spaces.
+**Inside and outside.** In the [library’s photographs](https://lib.bjut.edu.cn/tsggk/bgjs/bgfm.htm) and [second gallery](https://lib.bjut.edu.cn/tsggk/bgjs/bgfm/1.htm), look for the illuminated bookshelves, reading lamps, pale timber and study partitions. [WAU][Y] shows why the circulation changes between the old and new parts of the building. The game simplifies these changes into a broad stair and stacked galleries. [A 2026 BJUT library tour](https://fgx-hc.bjut.edu.cn/info/1074/1923.htm) confirms five floors above ground and one below. We used this later source only to cross-check the number of floors.
+
+The game draws each façade and the corresponding interior windows from the same storey heights and bay widths. In the dormitories, the corridor runs behind the rooms. An opening on the south side gives access to each clear balcony. At the west end of Dorm 09, an attached wing occupies that space, so the last room has a window. The game has 545 accessible balconies. The geometry, furnishings and room counts are reconstructions.
+
+**Vertical travel.** The [library plans][W] show lift locations. We could not verify a campus-wide inventory. For playability, each of the 58 multistorey main buildings and 43 wings gets one elevator, serving 567 stops in total. The car designs, shaft positions, travel times and routes are game choices. The 17 single-storey annexes have no lift. The 52 switchback stairwells connect 247 pairs of adjacent floors, with a second route between 1F and 2F in the library. The floor guide also offers instant travel. Use campus signage for real-world directions.
 
 **The old frequency.** In Campus Radio and the last classroom, E tunes the receiver to the six fictional 1960 messages [transcribed above](#campus-radio), beginning with the notebook found on the bridge. The colour change and station switch are part of the story. They leave the player's collection and era unchanged.
 
@@ -148,6 +153,8 @@ The [textures bundled in the player](../Assets/Resources/Daylight) come from [Po
 | V | [校园地图][V] | BJUT graduate admissions, 28 February 2024. Dated link to the campus plan. |
 | W | [本部校区逸夫图书馆布局][W] | BJUT Library. Four published floor diagrams with room and collection labels. |
 | X | [平乐园校区学生社区服务中心致2020级新生的一封信][X] | BJUT undergraduate admissions booklet, housing section. Mattress dimensions. |
+| Y | [聚焦与放松：北工大逸夫图书馆室内设计][Y] | WAU, published in 有方, 29 March 2022. Atrium section, stair photographs, floor finishes and open reading areas. |
+| Z | [北京市建筑业新技术应用示范工程验收证书（北京工业大学体育馆）][Z] | Beijing municipal construction authority. Hall levels, roof geometry, curtain walls and floor finishes. |
 
 ## Verification
 
@@ -163,13 +170,15 @@ To check a new release, run `python3 Tools/release.py` from the repository root 
 8. Try R and the *Next broadcast* button in help. Step through all six lines. Switch languages during speech and check the captions above. Mute with B, reload, check the saved setting and turn sound back on. Confirm that a new notice waits for the final bell to finish.
 9. Press I near the bridge. Check the first issue and follow a source. Use the left and right arrows to cycle through four issues. Switch to 1961 on the map and find the fifth issue near Dorm 3. Check that reading it leaves the collection unchanged.
 10. Check all three language controls, the 4:10 clock, the guide’s O and P links, both plans and the printed images for entries 01–10. Test a landscape touch viewport. Tap through the title, ticket, guide, bulletin and map, then travel and open a note.
-11. Start at the [2020s title](https://tastyheadphones.github.io/bjut-history/?era=2024). Open Buildings on the map, search for the library in each language and travel to its entrance. Walk forward into the reading room. Check the other directory entrances and return to Field notes.
+11. Start at the [2020s title](https://tastyheadphones.github.io/bjut-history/?era=2024). Open Buildings on the map, search for the library in each language and travel to its entrance. Walk forward into the multimedia hall. Check the other directory entrances and return to Field notes.
 12. Visit the eight modern stops. Check the broadcasts, illustrated pages, kiosk links and ending. Return to the bridge and check the earlier notes. Reload and reset the modern collection. Verify that the earlier collection remains.
-13. Open Floors for Teaching Building 1. Visit a wing, switch to the main block and walk a flight in both directions. Visit all four library levels, followed by the gym viewing rings, an apartment and the atrium.
+13. Open Floors for Teaching Building 1. Visit a wing, switch to the main block and walk a flight in both directions. Visit all five above-ground library levels, followed by the gym viewing rings, an apartment and the atrium.
 14. Select 74 in Buildings. Check the entry and the radio counter. Tune to 1960 with E, check R and the captions, and walk out. Confirm that the modern programme returns. Repeat in the Science Building on 14F. Verify the same route on a touch viewport.
 15. With fresh site data, open 2024 and check that Realistic is selected. Press C in the square and in a room. Confirm that the viewpoint and crane count stay fixed. Repeat in both archive years and use the style buttons on touch. Verify the saved choice after reloading a link without a style parameter.
 16. In Realistic, approach the library from the street, walk inside and come back out. Check that the doors slide clear on both sides. Compare the shadows on Ginkgo Avenue, the reflections at Moon Lake and the lit rooms at dusk with Dreamcore.
-17. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
+17. In the library press K, then E. Select 5F and confirm. Check the moving indicator, closed doors during travel, arrival chime, reopened doors and walking control. Return to 1F using the touch panel. Repeat in a wing. Check that Esc on the floor selector exits without a trip.
+18. In a fresh Play session with Pingleyuan loaded, run `unity command script eval --file Tools/CheckInteriors.cs --timeout 120`. The [traversal check](../Tools/CheckInteriors.cs) uses the player controller and the streamed collision meshes. It checks the 584 map arrivals, all 567 elevator stops, 498 straight approach corridors, 247 stair connections in both directions, 545 balcony returns and the library’s broad stair. It returns to the title.
+19. Check the Actions deployment and confirm that the live page, loader, data, JavaScript framework and WebAssembly match the local export.
 
 [A]: https://www.bjut.edu.cn/xxgk/lsyg.htm
 [B]: https://news.sina.cn/gn/2020-08-24/detail-iivhuipp0390723.d.html?vt=4
@@ -195,3 +204,5 @@ To check a new release, run `python3 Tools/release.py` from the repository root 
 [V]: https://yanzhao.bjut.edu.cn/info/1021/1178.htm
 [W]: https://lib.bjut.edu.cn/info/1224/1019.htm
 [X]: https://admissions.bjut.edu.cn/__local/E/1D/AC/45BBBC67A5B47880356ABE9412C_5E69634F_2E7D22.pdf?e=.pdf#page=13
+[Y]: https://www.archiposition.com/items/20220329102746
+[Z]: https://zjw.beijing.gov.cn/bjjs/kjcxytg/jzyxjsyysfgc/ysgs/743807707/index.shtml

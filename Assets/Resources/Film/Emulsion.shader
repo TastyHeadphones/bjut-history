@@ -66,6 +66,9 @@ Shader "Pingleyuan/Emulsion" {
     half3 base=i.tint.rgb;
     float k=i.mat.x;
     float occlusion=i.mat.y;
+    // Match the projected windows to the modelled openings inside this lot.
+    if(k>28.5&&k<30.5&&i.crown.x>.5)
+      uv=float2(0,.89)+i.crown*lerp(float2(3.14,3.46),float2(1.51,1.73),step(29.5,k));
     if(_Real>.5)return daylight(p,n,ray,dist,uv,grain,broad,i.tint.rgb,i.mat,i.crown,SHADOW_ATTENUATION(i),i.pos.xy);
     if(k>30.5 && k<31.5){
       float r=length(i.crown);

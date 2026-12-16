@@ -3,6 +3,33 @@
 // the two halves in the dormitories and the long teaching block.
 float _Inside;
 float4 _Plan, _Section;
+float4 _Bays, _Court;
+// Match the window bands of the occupied floor, including solid returns,
+// the residence doors and the glazed bays on the south wall.
+float modernPane(float2 q,float side,float edge) {
+    float halfWidth=_Plan.z;
+    float x=q.x, h=_Section.y;
+    float span=2*halfWidth, u=x+halfWidth;
+    float curtain=_Court.z;
+    if(abs(x)>halfWidth)return 0;
+    if(side<0 && _Bays.x>.5) {
+        if(_Bays.x<1.5)curtain=1;
+        else if(_Bays.x<2.5) {
+            if(x<_Bays.z||x>_Court.w)return 0;
+            float a=abs(frac((x-_Bays.z)/_Bays.w)-.5)*_Bays.w;
+            return smoothstep(-edge,edge,min(min(1.68-a,abs(a-.57)-.033),min(q.y-.08,2.55-q.y)));
+        } else if(abs(x)<_Bays.y) {
+            curtain=1;span=2*_Bays.y;u=x+_Bays.y;
+        } else if(_Bays.x<3.5)return 0;
+        else {span=halfWidth-_Bays.y;u=abs(x)-_Bays.y;}
+    }
+    float pitch=span/max(1,round(span/lerp(3.14,1.56,curtain)));
+    float bay=abs(frac(u/pitch)-.5)*pitch;
+    float pane=lerp(.34*pitch,.5*pitch-.035,curtain);
+    float vertical=min(q.y,h-q.y)-lerp(h*.187,.092,curtain);
+    float bar=lerp(abs(bay-pitch*.1133)-.024,abs(q.y-h*.5)-.03,curtain);
+    return smoothstep(-edge,edge,min(bar,min(pane-bay,vertical)));
+}
 float3 roomSpace(float3 p) {
     float2 horizontal=p.xz-_Plan.xy;
     horizontal=lerp(horizontal,horizontal.yx,_Section.w);
@@ -56,7 +83,7 @@ half3 exposeRoom(float3 world, float3 n, float3 ray, float distanceToEye, half3 
     }
     float2 cast=float2(x+depth*slant,p.y+depth*slope);
     float edge=.017+max(0,depth)*.009;
-    float through=paneMask(cast,gap,top,edge);
+    float through=_Modern>.5?modernPane(cast,side,edge):paneMask(cast,gap,top,edge);
     float lateral=1;
     if(_Section.w<.5 && _Modern<.5) {
         // Cut the projection at partitions. Keep a little reflected light
@@ -155,6 +182,16 @@ half3 exposeRoom(float3 world, float3 n, float3 ray, float distanceToEye, half3 
         float3 natural=base*daylight*ao*cavity;
         if(k>3.5&&k<4.5&&n.y>.95)natural+=skylight*(.097*strip+.064*spill)*saturate(1-abs(ray.y));
         tint=lerp(natural,tint,.167);
+    }
+    if(_Modern>.5 && _Court.x>.5) {
+        // Yifu's long roof lantern washes the inner galleries in daylight.
+        // Project its north-south ribs through the opening onto the steps.
+        float2 delta=abs(float2(p.x,p.z+2))-float2(6.4,10.8);
+        float drop=max(0,_Court.y-world.y);
+        float wash=exp2(-.17*length(max(delta,0))-.028*drop);
+        float ribs=smoothstep(.06,.17,abs(frac(p.x/1.263+.5)-.5));
+        float shaft=(1-smoothstep(-.26,.32,max(delta.x,delta.y)))*ribs;
+        tint+=base*float3(.95,.878,.741)*(.41*wash+.28*shaft*lambert)*(1-.73*_Dusk)*ao;
     }
     if(abs(k-5)<.45)tint=base*(1.26-_Modern*.191);
     half3 c=lerp(original,tint,room);

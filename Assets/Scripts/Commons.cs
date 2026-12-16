@@ -61,18 +61,20 @@ public sealed partial class Present
     }
     static void InsideRoom(Model m,Lot lot) {
         float x=lot.Width/2,z=lot.Depth/2,h=lot.Clear;
-        bool cafe=lot.kind=="dining",lib=lot.kind=="library",pc=lot.kind=="studio"||lot.kind=="lab";
-        int accent=lot.kind=="studio"?0xd35b37:lib?0x218f81:cafe?0xce6a28:Screen;
+        if(lot.kind=="library")return;
+        bool cafe=lot.kind=="dining",pc=lot.kind=="studio"||lot.kind=="lab";
+        int accent=lot.kind=="studio"?0xd35b37:cafe?0xce6a28:Screen;
         for(int k=-1;k<=1;k+=2){
             m.Box(k*(x-.24f),1.45f,0,.066f,.14f,2*z-.44f,accent);
             m.Box(k*(x-.235f),.18f,0,.068f,.17f,2*z-.42f,Steel);
         }
         m.Box(0,.66f,z-.27f,2*x-.48f,1.12f,.18f,0xb29472,Wood);
         for(float a=-x+2.5f;a<x-.8f;a+=4.65f) {
-            m.Box(a,h-.25f,0,.118f,.22f,2*z-.34f,Stone);
+            if(!lot.Core(a,-z+4.1f,.4f))m.Box(a,h-.25f,0,.118f,.22f,2*z-.34f,Stone);
             for(float b=-z+2.5f;b<z-.7f;b+=4.46f) {
+                if(lot.Core(a,b,1.41f))continue;
                 m.Box(a,h-.39f,b,.56f,.123f,2.84f,Steel);
-                m.Box(a,h-.47f,b,.49f,.086f,2.75f,lib?0xfff4c9:Ice,Lit);
+                m.Box(a,h-.47f,b,.49f,.086f,2.75f,Ice,Lit);
             }
         }
         if(x>11&&z>8)for(int k=-1;k<=1;k+=2)for(float b=-z+4;b<z-1;b+=9.22f) {
@@ -82,6 +84,7 @@ public sealed partial class Present
         }
         m.Dust(V(0,h*.42f,-z+2),V(x*1.52f,h*.68f,3),48);
         if(lot.kind=="business") {
+            Offices(m,lot);
             // Open four-storey gallery around a diamond of red and grey tile.
             for(int k=0;k<4;k++) {
                 float a=5.13f-k*1.08f;
@@ -126,23 +129,11 @@ public sealed partial class Present
             m.Box(0,h-.713f,-.3f,.56f,.253f,.403f,White);
             m.Box(0,h-.47f,-.3f,.073f,.51f,.076f,Steel);
         }
-        if(lib) {
-            for(int k=-1;k<=1;k+=2) {
-                for(int i=0;i<5;i++)Stacks(m,k*(2.88f+3.28f*i),z-1.45f);
-                for(int i=0;i<5;i++)for(int j=0;j<3;j++)Stacks(m,k*(7.7f+3.39f*j),-23+i*11.8f);
-                for(int j=-2;j<=2;j++) {
-                    float a=k*4.32f,b=j*13;
-                    m.Box(a,3.49f,b,.98f,.73f,.1f,Jade);
-                    m.Box(a,5.05f,b,.018f,2.86f,.028f,Steel);
-                    m.Sign("A 0"+(j+3),a,3.48f,b-.061f,.32f,White);
-                }
-            }
-        }
-        if(cafe||lib||pc||lot.kind=="class"||lot.kind=="theatre") {
-            int type=cafe?1:lib?3:pc?2:0;
+        if(cafe||pc||lot.kind=="class"||lot.kind=="theatre") {
+            int type=cafe?1:pc?2:0;
             for(int k=-1;k<=1;k+=2)
-            for(float a=2.57f;a<Min(lib?6.7f:11.8f,x-1.2f);a+=3.27f)
-            for(float b=-z+2.74f;b<z-(cafe?3.67f:2.46f);b+=lib?4.25f:cafe?3.52f:2.61f)
+            for(float a=2.57f;a<Min(11.8f,x-1.2f);a+=3.27f)
+            for(float b=-z+2.74f;b<z-(cafe?3.67f:2.46f);b+=cafe?3.52f:2.61f)
                 if(!lot.Core(a*k,b,1.2f))Desk(m,a*k,b,type);
             return;
         }

@@ -24,13 +24,13 @@ Press **C** to change the view where you stand. On a phone, choose a style on th
 
 The 2020s start in Realistic. The two earlier years start in Dreamcore. Choosing a style saves it for all three eras in this browser. A link containing `style=realistic` or `style=dreamcore` overrides that preference for the visit.
 
-Try **M → Buildings → 02**. Step back to see the library's stone fins and reflections. Walk towards the entrance and the two glass doors slide apart. Inside, sunlight crosses the reading room tiles under rows of fluorescent lights.
+Try **M → Buildings → 02**. Step back to see the library's stone fins and reflections. Walk towards the entrance and the two glass doors slide apart. The multimedia desks flank a broad stair to 2F. Look up through the skylight, then turn right for the service desk.
 
 | Yifu Library from the forecourt | Through the open doors |
 |---|---|
 | ![Stone fins over the closed glass entrance of Yifu Library](Documentation/Views/realistic-closed.jpg) | ![The sliding doors have opened to reveal rows of study desks and bookshelves](Documentation/Views/realistic-open.jpg) |
-| Library reading room | Classroom |
-| ![Wooden reading desks, computers and bookshelves in cool fluorescent light](Documentation/Views/realistic-library.jpg) | ![Light across notebooks and floor tiles below a projection screen](Documentation/Views/realistic-classroom.jpg) |
+| Library multimedia hall | Classroom |
+| ![Computers flanking the stair in the Yifu Library atrium](Documentation/Views/realistic-library.jpg) | ![Light across notebooks and floor tiles below a projection screen](Documentation/Views/realistic-classroom.jpg) |
 | Student Dorm 05 | Ginkgo Bookshop |
 | ![Dormitory balconies over the glazed lobby and its metal door tracks](Documentation/Views/realistic-dorm.jpg) | ![Ginkgo leaves above the bookshop and striped awning](Documentation/Views/realistic-shop.jpg) |
 
@@ -74,9 +74,25 @@ To find these façades, open **M → Buildings**, type the number, choose **Go t
 
 ### Inside the 2020s campus
 
+![Daylight through the library skylight over the broad stair and the book wall](Documentation/Views/interior-atrium.jpg)
+
+**Start at Yifu Library, building 02.** Walk through the glass doors and up the broad stair. Turn at the book wall to see the galleries around the atrium. The [library plans][W], [room photographs](https://lib.bjut.edu.cn/tsggk/bgjs/bgfm.htm) and [WAU’s design account][Y] guided the reconstruction.
+
+#### Ride an elevator
+
+Press **K** inside a multistorey building to reach the elevator on your floor. The doors also open when you walk up. Press **E** to board, choose a floor with **↑ ↓** and press **E** to ride. Wait for the chime and walk out with **W**. On touch screens, tap **Elevator**, **Board elevator**, the floor and **Go to**. Use **Esc** at the floor selector to leave without travelling.
+
+| The elevator beside the library entrance | Selecting the fifth-floor stacks |
+|---|---|
+| ![Open lift doors, handrails and BJUT nameplate](Documentation/Views/interior-elevator.jpg) | ![Cabin controls and a view through the façade from 1F](Documentation/Views/interior-cabin.jpg) |
+
+The game has **101 elevators serving 567 stops**, one car in each multistorey main building and wing. These are playable routes. The [reconstruction notes](Documentation/History.md#the-2020s-campus) explain where shaft positions, room layouts and furniture were estimated. The 17 single-storey annexes have no elevator.
+
+#### Up to the last classroom
+
 ![Red lanterns and a flight of paper cranes between the desks of the last classroom](Documentation/Views/interior-last.jpg)
 
-**Start with 01, the Science Building.** Select **14 F → Go to floor**. There are computers behind you and wooden drawing boards ahead. Follow the cranes towards the clock. The blackboard asks you to bring the notebook back tomorrow. On one side the year is 1960, on the other it is 2024.
+**Visit 01, the Science Building.** Select **14 F → Go to floor**. There are computers behind you and wooden drawing boards ahead. Follow the cranes towards the clock. The blackboard asks you to bring the notebook back tomorrow. On one side the year is 1960, on the other it is 2024.
 
 | The last lesson on 14F | Teaching Building 1, Wing A |
 |---|---|
@@ -84,31 +100,37 @@ To find these façades, open **M → Buildings**, type the number, choose **Go t
 | A turn on the stairs | Study desks in the wing |
 | ![Sunlight through the switchback stairwell](Documentation/Views/interior-stairs.jpg) | ![Long window wall alongside the desks in the teaching wing](Documentation/Views/interior-wing.jpg) |
 
-Press **V** indoors, or tap **Floors** under the map button. Use **↑ ↓** to choose a floor, **← →** to move between wings and **E** to travel. On a touch screen, tap the arrows, floor and travel button. In 52 buildings you can also take the stairs. Follow the red handrail up the left flight, turn at the half landing and walk back along the other flight. Use the guide for the remaining tall halls, galleries and wings.
+Press **V** indoors, or tap **Floors** under the map button. Use **↑ ↓** to choose a floor, **← →** to move between wings and **E** to travel. On a touch screen, tap the arrows, floor and travel button. In 52 buildings you can also take the stairs. Follow the red handrail up the left flight, turn at the half landing and walk back along the other flight. The guide remains available for instant travel, including between wings.
 
 #### A room left open
 
 ![The long tiled corridor outside room 201](Documentation/Views/interior-corridor.jpg)
 
-Search **45** for the first student apartment and choose **2F**. Walk to the first open door on the left. The [student housing guide][X] gave us the mattress dimensions. The open laptops, flasks, folded quilts and shirts on the drying rail are imagined.
+Search **45** for the first student apartment and choose **2F**. Walk to the first open door on the left. Go between the beds and through the opening to the balcony. The windows, doors and balcony slabs follow the room spacing. The [student housing guide][X] gave us the mattress dimensions. The open laptops, flasks, folded quilts and shirts on the drying rail are imagined.
 
 | The doorway | Desks below the loft beds |
 |---|---|
-| ![Room 201 seen from the corridor through the open door](Documentation/Views/interior-door.jpg) | ![Two glowing laptop screens and red and green flasks](Documentation/Views/interior-table.jpg) |
+| ![Room 201 seen from the corridor through the open door](Documentation/Views/interior-door.jpg) | ![Desk and ladder below an upper bunk](Documentation/Views/interior-table.jpg) |
 | The room at four ten | Chinese floor guide |
-| ![Light behind the clothes drying between the beds](Documentation/Views/interior-bunk.jpg) | ![The residence and laundry on the second floor in Chinese](Documentation/Views/interior-zhguide.jpg) |
+| ![Daylight through the balcony doors between the loft beds](Documentation/Views/interior-bunk.jpg) | ![The residence and laundry on the second floor in Chinese](Documentation/Views/interior-zhguide.jpg) |
 
 #### Shelves and studios
 
-![Long perspective through the third-floor science collection at Yifu Library](Documentation/Views/interior-stacks.jpg)
+![Third-floor reading tables beside the library atrium](Documentation/Views/interior-stacks.jpg)
 
-In **02**, Yifu Library, the upper floors follow [the library’s diagrams][W]. Visit the rare book cases on 2F, periodicals on 3F and media room on 4F. The special collections are off the central aisle. At **05**, Art and Design, go upstairs from the computer studio and look for the same sun painted in two colours.
+In **02**, visit the rare book cases on 2F, periodicals on 3F and the media room on 4F. The [four published diagrams][W] guide these uses. The open stacks on 5F follow [the architect’s account][Y]. The basement is outside the walk. At **05**, Art and Design, go upstairs from the computer studio and look for the same sun painted in two colours.
 
 | Japanese library guide | Art and Design |
 |---|---|
-| ![Japanese labels for the four floors of Yifu Library](Documentation/Views/interior-jplib.jpg) | ![Easels, paint pots and two rows of painted suns](Documentation/Views/interior-paints.jpg) |
+| ![Japanese floor guide for five levels at Yifu Library](Documentation/Views/interior-jplib.jpg) | ![Easels, paint pots and two rows of painted suns](Documentation/Views/interior-paints.jpg) |
 | Above the Student Service Center canteen | Economics and Management |
-| ![Trays and bowls on otherwise empty tables](Documentation/Views/interior-dine.jpg) | ![Lanterns suspended between the upper atrium galleries](Documentation/Views/interior-lanterns.jpg) |
+| ![Trays and bowls on otherwise empty tables](Documentation/Views/interior-dine.jpg) | ![Glazed timber doors and red-capped rails around the Economics and Management atrium](Documentation/Views/interior-lanterns.jpg) |
+
+At **09**, compare the red diamond in the Economics and Management atrium with the [admissions photograph labelled 经管楼内][R]. At **06**, take the elevator to the Olympic Gymnasium’s viewing ring. Look up to see the five cable rings and radial ties described in the [city’s project record][Z].
+
+| From the second-floor balcony of Dorm 01 | The gym’s roof from 3F |
+|---|---|
+| ![The courtyard and adjacent balconies viewed from a dorm room](Documentation/Views/interior-balcony.jpg) | ![A radial roof structure above the sports hall clock](Documentation/Views/interior-roof.jpg) |
 
 ![Looking down from the third-floor viewing ring at the Olympic Gymnasium](Documentation/Views/interior-seating.jpg)
 
@@ -136,7 +158,7 @@ The [Science Building][R] faces Rixin Square. Head north to [Yifu Library][S], w
 |---|---|
 | ![The Science Building and digital bulletin at the first crane](Documentation/Views/modern-square.jpg) | ![The red tower in the Chinese notebook](Documentation/Views/modern-first.jpg) |
 | Yifu Library | Campus radio |
-| ![Reading tables and laptop screens beneath long lines of lights](Documentation/Views/modern-library.jpg) | ![A reminder to silence phones, captioned in Japanese](Documentation/Views/modern-radio.jpg) |
+| ![Multimedia desks beside tall library windows in Dreamcore](Documentation/Views/modern-library.jpg) | ![A reminder to silence phones, captioned in Japanese](Documentation/Views/modern-radio.jpg) |
 
 ![The red cycle lanes and yellow trees of Ginkgo Avenue](Documentation/Views/modern-ginkgo.jpg)
 
@@ -289,6 +311,7 @@ Choose 中文, 日本語 or English and an era on the title screen. The 1960 wal
 | T on title or map | Cycle through 1960, 1961 and the 2020s |
 | Buildings on the 2020s map | Type a name or number. Enter visits the entrance, Tab opens Floors and Esc returns to the map |
 | ↑ / ↓ on map · E | Select a stop · travel there |
+| K · E · ↑ ↓ · E · W | Reach the elevator, board, choose a floor, ride and walk out |
 | V · ↑ ↓ · ← → · E | Open Floors indoors, select a level, switch wings and travel |
 | E in Campus Radio or Science Building 14F | Tune between the two eras |
 | I · ← / → | Open or close the nearest bulletin · turn to another issue |
@@ -307,7 +330,7 @@ On touch screens, use landscape orientation. Drag on the left to move and on the
 
 ## A walk in pictures
 
-All 130 screenshots come from the game. The interface and 2020s scenes were captured in Chrome at 1440 × 900. The 35 earlier scenery views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing 1960 and 1961.
+All 135 screenshots come from the game. The interface and 2020s scenes were captured in Chrome at 1440 × 900. The 35 earlier scenery views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing 1960 and 1961.
 
 ### From the fields into school
 
@@ -411,7 +434,7 @@ python3 Tools/release.py --record
 python3 Tools/release.py
 ```
 
-[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It checks the 75 directory entries, 43 wings, 583 floor destinations, 18 notes, 43 interface graphics, 24 references, 10 caption sets, 53 sound assets, 11 photographic sky and surface textures, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It checks the 75 directory entries, 43 wings, 584 floor destinations, 101 elevators and their 567 stops, 18 notes, 43 interface graphics, 26 references, 10 caption sets, 53 sound assets, 11 photographic sky and surface textures, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ### Development
 
@@ -426,6 +449,9 @@ python3 Tools/release.py
 | [Skyline.cs](Assets/Scripts/Skyline.cs) · [Elevations.cs](Assets/Scripts/Elevations.cs) · [Commons.cs](Assets/Scripts/Commons.cs) | Landmark façades, roof structures, balconies, entrances and interiors |
 | [Street.cs](Assets/Scripts/Street.cs) · [Avenue.cs](Assets/Scripts/Avenue.cs) | Roads, crossings, approaches, gates, athletics and Moon Lake |
 | [Plantings.cs](Assets/Scripts/Plantings.cs) · [Evening.cs](Assets/Scripts/Evening.cs) | Tree canopies, planting beds, lake pavilion, lantern strings, banners and swallow kites |
+| [Windows.cs](Assets/Scripts/Windows.cs) · [Yifu.cs](Assets/Scripts/Yifu.cs) | Shared window bays, balcony openings, skylight and library galleries |
+| [Elevator.cs](Assets/Scripts/Elevator.cs) · [Ride.cs](Assets/Scripts/Ride.cs) | Shaft cutouts, sliding doors, cabin motion and floor selector |
+| [CheckInteriors.cs](Tools/CheckInteriors.cs) | [Play mode checks](Documentation/History.md#verification) for arrivals, elevator trips, corridors, stairs and balconies |
 | [Levels.cs](Assets/Scripts/Levels.cs) · [Lift.cs](Assets/Scripts/Lift.cs) | Floor streaming, staircase geometry, arrival positions and the trilingual guide |
 | [Passages.cs](Assets/Scripts/Passages.cs) · [AfterClass.cs](Assets/Scripts/AfterClass.cs) · [StillLife.cs](Assets/Scripts/StillLife.cs) | Window bays, landings, student rooms and fixtures |
 | [Galleries.cs](Assets/Scripts/Galleries.cs) · [Annexes.cs](Assets/Scripts/Annexes.cs) | Library, upper galleries, last classroom, wings and ancillary interiors |
@@ -504,3 +530,5 @@ Independent historical interpretation. Original project code is covered by the [
 [V]: https://yanzhao.bjut.edu.cn/info/1021/1178.htm
 [W]: https://lib.bjut.edu.cn/info/1224/1019.htm
 [X]: https://admissions.bjut.edu.cn/__local/E/1D/AC/45BBBC67A5B47880356ABE9412C_5E69634F_2E7D22.pdf?e=.pdf#page=13
+[Y]: https://www.archiposition.com/items/20220329102746
+[Z]: https://zjw.beijing.gov.cn/bjjs/kjcxytg/jzyxjsyysfgc/ysgs/743807707/index.shtml

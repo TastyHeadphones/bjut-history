@@ -18,6 +18,11 @@ public sealed class Model
     readonly List<Color32> colors = new();
     readonly List<Vector2> data = new();
     readonly List<int> foliage=new();
+    readonly List<(int first,int columns,int floor,bool glazed)> panels=new();
+    public void Panel(Vector3 a,Vector3 b,float height,int columns,int floor,int mat,int color) {
+        panels.Add((verts.Count,columns,floor,mat==30));
+        Quad(a,b,b+Vector3.up*height,a+Vector3.up*height,color,mat,.91f);
+    }
     readonly List<int> indices = new(), panes = new(), col = new();
     public readonly GameObject root;
     readonly Material paint, glass;
@@ -161,10 +166,19 @@ public sealed class Model
             if(verts.Count>=65535)mesh.indexFormat=IndexFormat.UInt32;
             mesh.SetVertices(verts);mesh.SetNormals(normals);
             mesh.SetColors(colors);mesh.SetUVs(0,data);
-            if(foliage.Count!=0) {
+            if(foliage.Count!=0||panels.Count!=0) {
                 var uv=new Vector2[verts.Count];
                 foreach(int i in foliage) {
                     uv[i]=Vector2.left;uv[i+1]=Vector2.down;uv[i+2]=Vector2.right;uv[i+3]=Vector2.up;
+                }
+                foreach(var (i,n,f,glazed) in panels) {
+                    float rows=glazed?2:1;
+                    // Positive x distinguishes the measured grid from legacy
+                    // skyline boxes, which retain world-space UVs.
+                    uv[i]=new Vector2(1,f*rows);
+                    uv[i+1]=new Vector2(1+n,f*rows);
+                    uv[i+2]=new Vector2(1+n,(f+1)*rows);
+                    uv[i+3]=new Vector2(1,(f+1)*rows);
                 }
                 mesh.uv2=uv;
             }

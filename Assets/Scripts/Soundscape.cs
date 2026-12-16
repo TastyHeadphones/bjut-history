@@ -12,7 +12,7 @@ public sealed class Soundscape
     AudioClip[] direct,returns;
     readonly AudioClip[] past,oldEcho,today,newEcho;
     Present modern;
-    readonly AudioClip ending;
+    readonly AudioClip ending,arrival,sliding;
     enum Ground { Plank, Gravel, Grass, Tile, Stair }
     readonly AudioClip[,] steps=new AudioClip[5,4];
     readonly System.Random random=new(410);
@@ -52,6 +52,8 @@ public sealed class Soundscape
         birds.clip=Load("Sparrows");
         room=Channel(ear);feet=Channel(ear);cranes=Channel(ear);
         avenue=Loop("Avenue");
+        arrival=Sound("Arrival",1.47f,t=>.128f*Tone(t,784)+.142f*Tone(t-.212f,622.25f));
+        sliding=Sound("Sliding doors",.63f,t=>Sin(PI*t/.63f)*(.034f*Sin(571*t)+.018f*Sin(1213*t+3*Sin(t*39))));
         direct=past=new AudioClip[lines.Length];returns=oldEcho=new AudioClip[lines.Length];
         today=new AudioClip[second.Length];newEcho=new AudioClip[second.Length];
         for(int i=0;i<second.Length;i++){
@@ -199,7 +201,7 @@ public sealed class Soundscape
             var b=modern.RoomAt(p);
             if(b!=null){
                 var u=p-b.Origin;
-                surface=b.Core(u.x,u.z,0)&&b.Local(u).z>b.Start?Ground.Stair:Ground.Tile;
+                surface=b.Stairs&&!b.ServiceSpace(u.x,u.z,0)&&b.Core(u.x,u.z,0)&&b.Local(u).z>b.Start?Ground.Stair:Ground.Tile;
             }else surface=modern.Paved(p)?Ground.Gravel:Ground.Grass;
         }
         else if(covered>.44f || Gallery(p,year)){
@@ -214,6 +216,8 @@ public sealed class Soundscape
         float gain=Between(.64f,.79f)*(run?1.15f:1)*(playing>=0?.74f:1);
         feet.PlayOneShot(steps[(int)surface,take],gain);
     }
+    public void Arrive(){feet.PlayOneShot(arrival);feet.PlayOneShot(sliding);}
+    public void DoorSlide()=>feet.PlayOneShot(sliding);
     public void Note(int i)=>cranes.PlayOneShot(notes[i]);
     public void Bell(){
         horn.Stop();echo.Stop();bell.Stop();

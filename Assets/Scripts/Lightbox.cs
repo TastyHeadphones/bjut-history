@@ -151,6 +151,14 @@ public sealed class Lightbox : MonoBehaviour
                 indoors=Mathf.SmoothStep(0,1,(lot.Edge(p)+.68f)*.84f);
                 Shader.SetGlobalVector("_Plan",new Vector4(lot.Origin.x,lot.Origin.z,lot.X,lot.Z));
                 Shader.SetGlobalVector("_Section",new Vector4(level+.074f,high,3.29f,lot.Turn?1:0));
+                // Same dimensions as Windows. The projection remains in compass
+                // axes for a south-facing residence, even with a reversed corridor.
+                int front=lot.Turn||lot.Wing?0:f==0?1:lot.Reverse?2:
+                    lot.kind=="library"||lot.kind=="humanities"?3:4;
+                Shader.SetGlobalVector("_Bays",new Vector4(front,Present.Curtain(lot),
+                    lot.Reverse?-lot.RightRoom:0,lot.Reverse?lot.BayWidth:0));
+                Shader.SetGlobalVector("_Court",new Vector4(lot.kind=="library"?1:0,lot.Roof,
+                    lot.kind=="library"||lot.kind=="business"?1:0,lot.Reverse?-lot.LeftRoom:0));
             }else indoors=0;
         }
         else if(Within(-48,-40,47.25f,9,18.3f))Room(-48,-40,47.25f,9,Buildings.Storey,2.13f);

@@ -6,15 +6,15 @@ public sealed partial class Present {
     // Rooms repeat along a daylit gallery. Keep each doorway and its central
     // aisle clear, including in the narrower end bays of the residence halls.
     static void Upper(Model m,Lot b,int f) {
-        float x=b.X,z=b.Z,front=3.11f-z,left=-x+(b.Stairs?4.28f:.29f),right=x-.32f;
+        float x=b.X,z=b.Z,front=3.11f-z,left=b.LeftRoom,right=b.RightRoom;
         int ink=Hue(b,f);
         bool beds=b.kind=="dorm"||b.kind=="hotel";
         if(b.kind=="library"){Reading(m,b,f,left,front);return;}
         if(b.kind=="tower"&&f==b.n-1){LastLesson(m,b,left,front);return;}
-        int count=Max(1,FloorToInt((right-left)/(beds?5.18f:b.kind=="class"?9.41f:7.58f)));
-        float span=(right-left)/count,back=z-.43f;
+        int count=b.Bays;
+        float span=b.BayWidth,back=z-.43f;
         for(int j=0;j<count;j++) {
-            float c=left+(j+.5f)*span;
+            float c=b.RoomCentre(j);
             bool laundry=b.kind=="dorm"&&j==count-1&&f%2==1;
             if(j>0||b.Stairs&&z>5.6f) {
                 m.Block(c-span/2,1.69f,(front+back)/2,.158f,3.21f,back-front,0xf6e4c9);
@@ -26,9 +26,9 @@ public sealed partial class Present {
             if(span>6.8f&&j%2==0)Fern(m,c-span*.415f,front-.73f);
             float edge=span*.5f-.27f;
             if(laundry) {
-                Washers(m,c,back-.68f,true);
-                Drying(m,c,back-1.42f);
-                for(float u=front+1.85f;u<back-2.56f;u+=2.85f)Washers(m,c,u,true);
+                var machines=m.Child("Laundry",V(c-edge+.67f,0,back-1.66f),90);
+                Washers(machines,0,0,true);machines.Finish();
+                Drying(m,c+1.16f,front+2.4f);
                 continue;
             }
             if(beds) {
@@ -43,8 +43,8 @@ public sealed partial class Present {
                     m.Box(u,2.131f,front+.68f,.729f,.37f,.48f,cloth);
                 }
                 m.Box(c,.09f,back-1.34f,1.53f,.016f,1.26f,ClothMat(f),Check);
-                if(j%2==0)Drying(m,c,back-.42f);
-                if(j%3==1)Fern(m,c+.53f,back-.49f);
+                if(j%2==0&&!b.Reverse)Drying(m,c,back-.42f);
+                if(j%3==1)Fern(m,c+.91f,back-.49f);
                 continue;
             }
             if(b.kind=="studio") {

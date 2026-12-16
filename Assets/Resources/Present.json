@@ -1,7 +1,7 @@
 {
   "lots":[
     {"name":"科学楼","kind":"tower","x":671,"y":1149,"w":80,"d":106,"n":14,"wings":[{"x":625,"y":1184,"w":12,"d":32},{"x":717,"y":1184,"w":12,"d":32}],"jp":"科学楼","en":"Science Building"},
-    {"name":"逸夫图书馆","kind":"library","x":674,"y":835,"w":106,"d":187,"n":4,"wings":[],"jp":"逸夫図書館","en":"Yifu Library"},
+    {"name":"逸夫图书馆","kind":"library","x":674,"y":835,"w":106,"d":187,"n":5,"wings":[],"jp":"逸夫図書館","en":"Yifu Library"},
     {"name":"第一教学楼","kind":"class","x":560,"y":358,"w":175,"d":26,"n":5,"wings":[{"x":479,"y":317.75,"w":27,"d":54.5},{"x":641,"y":317.75,"w":27,"d":54.5}],"jp":"第一教学楼","en":"Teaching Building 1"},
     {"name":"学生综合服务楼","kind":"dining","x":752,"y":174,"w":116,"d":104,"n":5,"wings":[],"jp":"学生サービス棟","en":"Student Service Center"},
     {"name":"艺术楼","kind":"studio","x":1386,"y":882,"w":79,"d":66,"n":7,"wings":[],"jp":"芸術棟","en":"Art and Design"},

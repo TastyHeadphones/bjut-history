@@ -15,26 +15,19 @@ public sealed partial class Present
         int wall=Wall(lot);
         bool fins=lot.kind=="library", red=lot.kind=="humanities", studio=lot.kind=="studio";
         m.Block(0,.018f,0,w,.115f,d,lot.kind=="studio"?0xd8ad81:0xd7e2dc,Tile);
-        if(!lot.Stairs)m.Box(0,h-.06f,0,w,.18f,d,0xeff7ea);
-        if(!lot.annex) {
-            var exterior=m.Child("Upper facade",Vector3.zero);
-            exterior.Box(0,(h+top)*.5f,0,w,top-h,d,wall,fins?Mirror:Facade);
-            Elevation(exterior,lot);
-            lot.skin=exterior.Finish();
-        }
+        if(lot.annex)m.Box(0,h-.06f,0,w,.18f,d,0xeff7ea);
+        if(!lot.annex)Outside(m,lot);
+        Windows(m,lot,0,false);
+        if(fins) Skylight(m,lot);
+        else {
         m.Box(0,top+.15f,0,w+.58f,.36f,d+.58f,Concrete);
         m.Box(0,top+.39f,0,w-.7f,.28f,d-.65f,0x6d787c);
         m.Box(-x*.45f,top+1.18f,z*.44f,w*.235f,1.5f,d*.24f,Stone);
+        }
         for(int k=-1;k<=1;k+=2) {
             m.Box(0,h+.19f,k*(z+.06f),w+.33f,.43f,.207f,Steel);
             m.Box(k*(x+.06f),h+.19f,0,.207f,.43f,d,Steel);
-            m.Block(k*(x-.1f),h/2,0,.21f,h,d,0xc8d5d7);
-            m.Box(k*x,h/2,0,.24f,h,d-.06f,wall,Facade);
-            for(float b=-z+1;b<z;b+=3.4f)
-                m.Box(k*(x-.2f),h*.5f,b,.45f,h,.31f,Stone);
         }
-        m.Block(0,h*.5f,z-.09f,w,h,.18f,0xe1e4dc);
-        m.Box(0,h*.5f,z+.04f,w,h,.1f,wall,Facade);
         // The entrance is a walkable gap between two glazed frames.
         float opening=Opening(lot);
         for(int k=-1;k<=1;k+=2) {
@@ -57,7 +50,6 @@ public sealed partial class Present
         if(fins||red||studio||lot.kind=="tower"||lot.kind=="theatre"||lot.kind=="hotel") {
             float half=x*(red?.72f:fins?.84f:studio?.49f:.47f);
             float high=top-h-(fins?2:.22f);
-            m.Box(0,h+high/2,-z-.08f,half*2,high,.29f,0x5095aa,Mirror);
             for(float a=-half;a<=half+.05f;a+=fins?1.07f:1.69f) {
                 m.Box(a,h+high/2,-z-.59f,fins?.19f:.108f,high,fins?1.13f:.52f,fins?White:Steel);
                 if(red)m.Box(a,top-1,-z-1,.15f,2.12f,2.3f,wall);
@@ -65,7 +57,10 @@ public sealed partial class Present
             if(fins||red)for(int k=-1;k<=1;k+=2) {
                 m.Box(k*(x+half)/2,top/2,-z-.68f,x-half,top,1.45f,wall);
                 m.Box(k*(half-1),h/2,-z-1.1f,.77f,h,.77f,White);
-                m.Box(k*x,top/2,0,.81f,top,d,wall);
+                // Only the corners return around the flank. The intervening
+                // side bays light the reading rooms and classrooms.
+                for(int j=-1;j<=1;j+=2)m.Box(k*x,top/2,j*(z-.43f),.62f,top,.86f,wall);
+                m.Box(k*(x+half)/2,h/2,-z+.15f,x-half,h,.15f,0xe3e1d9);
             }
             m.Box(0,top-.22f,-z-1.04f,w+.65f,.93f,3.4f,wall);
             if(lot.kind=="tower") {
@@ -74,9 +69,9 @@ public sealed partial class Present
                 for(int i=-10;i<=10;i++)m.Beam(V(i*1.49f,top,-z),V(i*1.49f,top+2.71f,-z+3),.14f,Steel);
                 m.Sign("北京工业大学",0,top-2.42f,-z-1.47f,2.51f,0xff4e2c);
             }else if(fins) {
-                m.Box(0,top-1.81f,-z-.6f,w,2.65f,1.73f,White);
+                m.Box(0,top-1.61f,-z-.72f,17,2.04f,1.61f,White);
                 m.Sign("逸 夫 图 书 馆",0,top-1.7f,-z-1.56f,1.47f,Steel);
-                for(float a=-z;a<z;a+=1.95f)for(int k=-1;k<=1;k+=2)m.Box(k*x,top/2,a,1.4f,top,.2f,White);
+                for(float a=-z;a<z;a+=1.95f)for(int k=-1;k<=1;k+=2)m.Box(k*(x+.43f),top/2,a,1.06f,top,.2f,White);
             }else if(studio) {
                 for(float y=5;y<top;y+=.52f)m.Box(-.19f*x,y,-z-1,x*1.12f,.167f,1.62f,Steel);
                 m.Box(-4,top-.6f,-z-1.52f,9,2.9f,1.34f,White);
@@ -86,7 +81,7 @@ public sealed partial class Present
             for(int k=-1;k<=1;k+=2)m.Box(k*(x-.5f),top*.5f,-z-.08f,.92f,top,.34f,wall,Masonry);
             if(w>22) {
                 for(int k=-1;k<=1;k+=2)m.Box(k*3.52f,h*.5f,-z-1.68f,.58f,h,.63f,Stone);
-                m.Box(0,(h+top)/2,-z-.18f,5.6f,top-h,.57f,0x467887,Mirror);
+                m.Box(0,h+.43f,-z-.18f,5.6f,.14f,.57f,Steel);
             }
         }
         InsideRoom(room,lot);
@@ -95,12 +90,25 @@ public sealed partial class Present
     static void Arena(Model m,Model room,Lot lot) {
         float x=lot.Width/2,z=lot.Depth/2;
         Vector3 Rim(float angle,float scale,float y)=>V(Sin(angle)*x*scale,y,-Cos(angle)*z*scale);
+        var veil=m.Child("Arena reflections",Vector3.zero);
+        // The municipal project record describes five cable rings with
+        // 56 radial ties. Adapt that pattern to the game's elliptical roof.
+        for(int j=0;j<56;j++) {
+            float a=j*PI/28,b=(j+1)*PI/28;
+            Vector3 Joint(float angle,int i)=>Rim(angle,.19f+i*.16f,17.49f-.696f*i);
+            for(int i=0;i<5;i++) {
+                room.Beam(Joint(a,i),Joint(b,i),.078f,Steel);
+                room.Beam(Joint(a,i),Joint(a,i+1),.052f,Steel);
+                room.Beam(Joint(a,i),Joint(a,i)+Vector3.up*.58f,.054f,White);
+            }
+        }
         for(int i=-40;i<40;i++) {
             float a=i*PI/40,b=(i+1)*PI/40;
             bool gate=i==-1||i==0||i==-40||i==39;
             float low=gate?4.18f:0;
             var u=Rim(a,1,low);var v=Rim(b,1,low);
-            m.Quad(u,v,Rim(b,1.05f,14),Rim(a,1.05f,14),0x3e7182,Mirror);
+            veil.Quad(u,v,Rim(b,1.05f,14),Rim(a,1.05f,14),0x3e7182,Mirror);
+            m.Quad(Rim(a,.998f,low),Rim(b,.998f,low),Rim(b,1.048f,14),Rim(a,1.048f,14),0x8fb2bf,Glass);
             if(!gate)m.Collision(u,v,v+Vector3.up*14,u+Vector3.up*14);
             if(!gate)m.Collision(v,u,u+Vector3.up*14,v+Vector3.up*14);
             m.Beam(Rim(a,1,0),Rim(a,1.05f,14),.16f,0xdad7cb);
@@ -135,6 +143,7 @@ public sealed partial class Present
                 m.Beam(Rim(a,1,14),Rim(a,.43f,16.2f),.16f,0xffeeac,Lit);
             }
         }
+        lot.skin=veil.Finish();
         for(int k=-1;k<=1;k+=2) {
             m.Box(k*8.69f,1.86f,-z-1.27f,.45f,3.73f,.65f,Steel);
             m.Box(k*8.69f,1.86f,-z-1.62f,.103f,3.73f,.069f,Ice,Lit);

@@ -14,12 +14,13 @@ public sealed partial class Lot {
     public bool Turn=>!annex&&Depth>Width*1.22f&&(Wing||kind!="tower")&&kind!="library";
     public float X=>(Turn?Depth:Width)/2;
     public float Z=>(Turn?Width:Depth)/2;
-    public float Bearing=>Turn?90:0;
+    public float Bearing=>Turn?90:Reverse?180:0;
     public bool Stairs=>!annex&&!Wing&&Clear<8;
     public float Run=>kind=="library"?4.34f:3.44f;
     public float Start=>2.68f-Z;
     public float CoreX=>2.27f-X;
     public bool Core(float x,float z,float pad) {
+        if(ServiceSpace(x,z,pad))return true;
         if(!Stairs)return false;
         Vector3 p=Local(V(x,0,z));
         return Abs(p.x-CoreX)<1.83f+pad && p.z<Start+Run+1.55f+pad;
@@ -37,8 +38,8 @@ public sealed partial class Lot {
             if(eyeY>=Level(i)+.32f)return i;
         return 0;
     }
-    public Vector3 Local(Vector3 delta)=>Turn?V(-delta.z,delta.y,delta.x):delta;
-    public Vector3 World(float x,float y,float z)=>Origin+(Turn?V(z,y,-x):V(x,y,z));
+    public Vector3 Local(Vector3 delta)=>Turn?V(-delta.z,delta.y,delta.x):Reverse?V(-delta.x,delta.y,-delta.z):delta;
+    public Vector3 World(float x,float y,float z)=>Origin+(Turn?V(z,y,-x):Reverse?V(-x,y,-z):V(x,y,z));
     public Vector3 Landing(int f,out float yaw) {
         yaw=Bearing+87;
         float y=Level(f)+.16f;
@@ -47,7 +48,7 @@ public sealed partial class Lot {
         if(f>0&&kind=="tower"&&!Wing&&f==n-1){yaw=0;return World(0,y,-5.09f);}
         if(f>0&&kind=="library"){yaw=0;return World(0,y,-26.31f);}
         if(f==0&&!Wing) {yaw=0;return Origin+V(0,y,-Depth/2+1.26f);}
-        if(Wing) return World(1-X,y,-Z+Min(Z,1.42f));
+        if(Wing) return World(1-X,y,-Z+Min(Z*.43f,1.42f));
         return World(-X+(Stairs?3.12f:1.67f),y,-Z+1.5f);
     }
 }
@@ -83,8 +84,12 @@ public sealed partial class Present {
         int f=lot==null?-1:lot.Floor(eye.y);
         if(lot!=null&&lot.skin&&lot.skin.activeSelf==inside)lot.skin.SetActive(!inside);
         if(loaded==lot&&current==f)return;
+        if(loaded!=lot) {
+            car?.Dispose();
+            car=lot!=null&&lot.HasCar?new Elevator(interior,lot,f):null;
+        }
         if(loaded!=null&&loaded!=lot&&loaded.skin)loaded.skin.SetActive(true);
-        bool gallery=lot!=null&&(lot.kind=="arena"||lot.kind=="business");
+        bool gallery=lot!=null&&(lot.kind=="arena"||lot.kind=="business"||lot.kind=="library");
         int lo=gallery?0:Max(0,f-1), hi=gallery?lot.n-1:lot==null?-1:Min(lot.n-1,f+1);
         for(int i=0;i<(loaded?.n??0);i++) {
             if(loaded==lot&&i>=lo&&i<=hi)continue;
@@ -99,7 +104,10 @@ public sealed partial class Present {
             var m=interior.Child(lot.main.name+" "+lot.part+" / "+(i+1)+"F",lot.World(0,lot.Level(i),0),lot.Bearing);
             if(i==0&&!lot.Wing) {
                 if(lot.annex)Annex(m,lot);
-                else Foyer(m,lot);
+                else {
+                    Foyer(m,lot);
+                    if(!lot.Stairs&&lot.kind!="arena")Slab(m,lot,lot.Clear,false,true);
+                }
             } else if(lot.kind=="arena")Balcony(m,lot,i);
             else if(lot.kind=="business"&&i<4)Atrium(m,lot,i);
             else {
@@ -108,6 +116,7 @@ public sealed partial class Present {
                 else Upper(m,lot,i);
             }
             if(lot.Stairs)Stair(m,lot,i);
+            if(i==0&&lot.kind=="library")LibraryLobby(m,lot);
             storeys.Add(i,m.Finish());
         }
         Random.state=state;
@@ -117,6 +126,14 @@ public sealed partial class Present {
     static void Slab(Model m,Lot b,float y,bool opening,bool ceiling) {
         float x=b.X,z=b.Z,front=b.Start,back=front+b.Run+1.56f,right=b.CoreX+1.8f;
         void Part(float l,float r,float a,float c) {
+            var patch=Rect.MinMaxRect(l,a,r,c);
+            Split(patch,b.Well,span=>{
+                if(b.kind=="library")Split(span,Lightwell,Place);
+                else Place(span);
+            });
+        }
+        void Place(Rect area) {
+            float l=area.xMin,r=area.xMax,a=area.yMin,c=area.yMax;
             if(r-l<.01f||c-a<.01f)return;
             if(ceiling)m.Box((l+r)/2,y-.164f,(a+c)/2,r-l,.048f,c-a,0xe2e6d9);
             else m.Block((l+r)/2,y-.034f,(a+c)/2,r-l,.216f,c-a,0xd3ddd3,Tile);
@@ -125,6 +142,15 @@ public sealed partial class Present {
         Part(right,x,-z,z);
         Part(-x,right,-z,front);
         Part(-x,right,back,z);
+    }
+    static void Split(Rect slab,Rect hole,System.Action<Rect> emit) {
+        if(!slab.Overlaps(hole)){emit(slab);return;}
+        float l=Max(slab.xMin,hole.xMin),r=Min(slab.xMax,hole.xMax);
+        float a=Max(slab.yMin,hole.yMin),b=Min(slab.yMax,hole.yMax);
+        if(l>slab.xMin)emit(Rect.MinMaxRect(slab.xMin,slab.yMin,l,slab.yMax));
+        if(r<slab.xMax)emit(Rect.MinMaxRect(r,slab.yMin,slab.xMax,slab.yMax));
+        if(a>slab.yMin)emit(Rect.MinMaxRect(l,slab.yMin,r,a));
+        if(b<slab.yMax)emit(Rect.MinMaxRect(l,b,r,slab.yMax));
     }
     static void Stair(Model m,Lot b,int f) {
         float x=b.CoreX,a=b.Start,d=b.Run,t=a+d,high=b.Level(f+1)-b.Level(f),mid=high/2;

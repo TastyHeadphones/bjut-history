@@ -19,8 +19,11 @@ public sealed partial class Present {
         }
         // The connecting wings are smaller than the public halls. A clear
         // path runs their whole length on the window side.
-        int count=Max(1,FloorToInt((2*x-.82f)/3.49f));
-        float step=(2*x-.82f)/count;
+        // Distribute the bays over the usable frontage, leaving the last
+        // 4.8 m clear for the car, the landing and a straight approach.
+        float run=2*x-.82f-(b.Wing?4.8f:0);
+        int count=Max(1,FloorToInt(run/3.49f));
+        float step=run/count;
         string use=b.Wing?b.kind switch {
             "class" or "office"=>f%2==1?"study":"books",
             "dorm"=>f%2==1?"wash":"parcel","hotel"=>"tea","clinic"=>"clinic",

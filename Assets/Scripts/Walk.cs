@@ -22,7 +22,7 @@ using static Model;
 [RequireComponent(typeof(Campus))]
 public partial class Walk : MonoBehaviour
 {
-    enum ScreenMode { Title, Walk, Map, Leaf, End, Guide, Board, Lift }
+    enum ScreenMode { Title, Walk, Map, Leaf, End, Guide, Board, Lift, Car }
     ScreenMode page, previous;
     const int Count=8;
     const float TitlePitch=-14.6f,ModernPitch=-20.2f,ModernYaw=-22.3f;
@@ -289,6 +289,7 @@ public partial class Walk : MonoBehaviour
             else if(confirm)Begin();
             else if(Input.GetKeyDown(KeyCode.G))HelpSheet();
         }else if(page==ScreenMode.Map&&directory)BrowseLots();
+        else if(page==ScreenMode.Car)RideUpdate(Min(.12f,Time.deltaTime),back,confirm);
         else if(page==ScreenMode.Lift)LiftKeys(back,confirm);
         else if(back)Close();
         else if(page==ScreenMode.Walk) {
@@ -302,6 +303,8 @@ public partial class Walk : MonoBehaviour
             else if(Input.GetKeyDown(KeyCode.G))HelpSheet();
             else if(Input.GetKeyDown(KeyCode.I))OpenBoard();
             else if(confirm&&near>=0)Read(near);
+            else if(modern&&(Input.GetKeyDown(KeyCode.K)||(confirm&&AtElevator(campus.now.RoomAt(eye.transform.position)))))
+                CallCar(campus.now.RoomAt(eye.transform.position));
             else if(confirm&&Receiver())Tune();
             else Control(dt);
         }else if(page==ScreenMode.Map) {
@@ -320,6 +323,7 @@ public partial class Walk : MonoBehaviour
             else if(previous!=ScreenMode.Title&&Input.GetKeyDown(KeyCode.R))NextBroadcast();
         }else if(confirm)Close();
         if(t>nextCull){nextCull=t+.27f;campus.Cull(eye.transform.position);}
+        if(modern&&page==ScreenMode.Walk)campus.now.car?.Approach(eye.transform.position,Time.deltaTime);
         audioGuide.Listen(eye.transform.position,film.indoors,year,page==ScreenMode.Walk,Total);
         Atmosphere(t);
     }

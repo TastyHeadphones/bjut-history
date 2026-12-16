@@ -48,8 +48,10 @@ public sealed partial class Present
                 m.Box(j*w*.091f,b.Clear*.5f,-z-1.53f,.57f,b.Clear,.81f,White,Cladding);
                 m.Box(j*w*.091f,b.Clear*.5f,-z-1.96f,.09f,b.Clear,.044f,0xd7fffc,Lit);
             }
-            m.Box(0,top+.63f,0,w+2.79f,.289f,d+2.79f,White);
-            m.Box(0,top+.78f,0,w+1.81f,.28f,d+1.81f,Steel);
+            if(b.kind=="theatre") {
+                m.Box(0,top+.63f,0,w+2.79f,.289f,d+2.79f,White);
+                m.Box(0,top+.78f,0,w+1.81f,.28f,d+1.81f,Steel);
+            }
         }
         // Extract vents, shade slats and aerials break up the roof line.
         m.Box(x*.49f,top+1.3f,z*.47f,3.53f,1.8f,2.57f,Steel);
@@ -65,9 +67,16 @@ public sealed partial class Present
         float z=-b.Depth/2;
         for(int f=1;f<b.n;f++){
             float y=b.Level(f);
-            for(float u=3.46f-b.Width/2;u<b.Width/2-2;u+=6.28f) {
-                if(Abs(u)<4)continue;
-                m.Box(u,y,z-.567f,4.058f,.196f,1.162f,White);
+            for(int jBay=0;jBay<b.Bays;jBay++) {
+                if(!b.HasDeck(jBay))continue;
+                float u=-b.RoomCentre(jBay);
+                m.Block(u,y,z-.567f,4.058f,.196f,1.162f,White);
+                m.Barrier(u,y+1.16f,z-1.109f,4.06f,2.32f,.12f);
+                for(int k=-1;k<=1;k+=2) {
+                    m.Barrier(u+1.975f*k,y+1.13f,z-.533f,.098f,2.26f,1.12f);
+                    m.Box(u+1.975f*k,y+.54f,z-.533f,.058f,.96f,1.07f,0x488d9b,Glass);
+                    m.Box(u+1.975f*k,y+1.083f,z-.533f,.079f,.074f,1.08f,Steel);
+                }
                 m.Box(u,y+.586f,z-1.072f,4.02f,.906f,.093f,0x488d9b,Glass);
                 m.Box(u,y+1.083f,z-1.08f,4.04f,.072f,.094f,Steel);
                 for(int j=-1;j<=1;j++)m.Box(u+j*1.96f,y+.57f,z-1.08f,.066f,1.072f,.075f,Steel);
@@ -77,7 +86,7 @@ public sealed partial class Present
                 if(seed%3!=0)continue;
                 m.Box(u,y+2.232f,z-.95f,3.809f,.044f,.042f,Steel);
                 for(int j=0;j<3;j++){
-                    float x=u-.91f+j*.773f;
+                    float x=u-1.733f+j*.631f;
                     var down=V(0,-1.31f+(j%2)*.37f,-.18f);
                     var p=V(x,y+2.228f,z-.969f);var q=p+V(.582f,0,0);
                     m.Quad(p+down,q+down,q,p,((seed+j)%4) switch{0=>White,1=>0x5e98ad,2=>0xe79986,_=>0x788e84},Linen,.38f,1);
