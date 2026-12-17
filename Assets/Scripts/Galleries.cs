@@ -67,7 +67,8 @@ public sealed partial class Present {
     static void Offices(Model m,Lot b) {
         for(int k=-1;k<=1;k+=2) {
             float x=k*(b.X-2.06f);
-            for(int j=-1;j<=1;j++) {
+            int count=FloorToInt((b.Z-7.4f)/4.926f);
+            for(int j=-count;j<=count;j++) {
                 float z=j*4.926f+(k==1?1.35f:0);
                 m.Block(x,1.65f,z+1.998f,.158f,3.24f,.915f,White);
                 m.Box(x,2.979f,z-.454f,.163f,.593f,4.029f,White);
@@ -84,8 +85,8 @@ public sealed partial class Present {
                 m.Box(x-k*.8f,3.088f,z,.267f,.093f,2.62f,Paper,Lit);
                 m.Block(k*(b.X-1.053f),.516f,z,1.23f,.854f,2.58f,Oak,Wood);
             }
-            m.Block(k*(b.X-1.04f),1.641f,7.404f+(k==1?1.35f:0),2,3.21f,.12f,White);
-            if(k<0)m.Block(k*(b.X-1.04f),1.641f,-7.404f,2,3.21f,.12f,White);
+            m.Block(k*(b.X-1.04f),1.641f,(count+.5f)*4.926f+(k==1?1.35f:0),2,3.21f,.12f,White);
+            m.Block(k*(b.X-1.04f),1.641f,-(count+.5f)*4.926f+(k==1?1.35f:0),2,3.21f,.12f,White);
         }
     }
     static void Atrium(Model m,Lot b,int f) {
@@ -110,7 +111,8 @@ public sealed partial class Present {
             }
             m.Box(0,-.11f,c-k*.052f,2*x-8,.419f,.136f,White);
             m.Box(a-k*.052f,-.11f,0,.136f,.419f,2*z-8,White);
-            for(int j=-2;j<=2;j++){
+            int spans=FloorToInt((x-7.2f)/4.67f);
+            for(int j=-spans;j<=spans;j++){
                 float u=j*4.67f;
                 if(k==1&&j%2==0)Desk(m,u,z-1.221f,3);
                 m.Box(u,1.702f,k*(z-.41f),.321f,3.32f,.27f,White);
@@ -122,15 +124,22 @@ public sealed partial class Present {
         }
     }
     static void Balcony(Model m,Lot b,int f) {
-        float inner=.723f+.017f*f,outer=.934f;
+        float inner=.723f+.017f*f,outer=b.kind=="arena"?.934f:.962f;
         Vector3 Edge(int j,float r,float y=0)=>V(Sin(j*PI/40)*b.X*r,y,-Cos(j*PI/40)*b.Z*r);
         for(int j=0;j<80;j++) {
             // Align two radial joints to the sides of the lift. Split the
             // intervening wedge into an outer landing and an inner sill.
             Vector3 Joint(int i,float radius) {
+                if(i>=3&&i<=5&&b.kind!="arena") {
+                    // The short radius of the practice hall needs an
+                    // extra clear stretch behind the full-size lift.
+                    float rx=b.Well.xMax+(i-2)*(radius==inner?.38f:1.1f);
+                    float rr=radius==inner?.66f:outer;
+                    return V(rx,.074f,-b.Z*Sqrt(rr*rr-rx*rx/(b.X*b.X)));
+                }
                 if(i!=1&&i!=2)return Edge(i,radius,.074f);
                 float x=i==1?b.Well.xMin:b.Well.xMax;
-                float r=Min(radius,radius==inner?.738f:outer);
+                float r=radius==inner?Min(radius,b.kind=="arena"?.738f:.651f):outer;
                 return V(x,.074f,-b.Z*Sqrt(r*r-x*x/(b.X*b.X)));
             }
             void Deck(Vector3 l,Vector3 r,Vector3 near,Vector3 far) {
@@ -149,15 +158,15 @@ public sealed partial class Present {
             m.Quad(a,c,c+V(0,1.08f,0),a+V(0,1.08f,0),0x6298a6,Glass);
             m.Collision(c,a,a+V(0,1.26f,0),c+V(0,1.26f,0));
             m.Collision(p,q,q+V(0,3.5f,0),p+V(0,3.5f,0));
-            var l=Edge(j,.9f,.52f);
+            var l=Edge(j,outer-.03f,.52f);
             m.Beam(p+V(0,.996f,0),q+V(0,.996f,0),.074f,Steel);
             if(j%5==0) {
                 m.Beam(p+V(0,2.91f,0),q+V(0,2.91f,0),.117f,Ice,Lit);
                 continue;
             }
-            if(j==1||j==2)continue;
+            if(j==1||j==2||j==3)continue;
             m.Box(l.x,.345f,l.z,.593f,.526f,.598f,(j+f)%4==0?Amber:Screen);
-            var back=Edge(j,.912f);
+            var back=Edge(j,outer-.018f);
             m.Box(back.x,.76f,back.z,.494f,.642f,.467f,Teal);
         }
     }

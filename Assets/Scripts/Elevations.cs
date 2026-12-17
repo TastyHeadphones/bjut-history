@@ -7,7 +7,7 @@ public sealed partial class Present
     // Upper detail travels with the opaque shell. The streamed floors take
     // over at the threshold, including windows seen from the inside.
     static void Elevation(Model m,Lot b) {
-        float w=b.Width,d=b.Depth,x=w/2,z=d/2,top=b.Roof;
+        float w=b.Width,d=b.Depth,x=w/2,z=d/2,top=b.Cornice;
         bool tower=b.kind=="tower",housing=b.kind=="dorm",school=b.kind=="class";
         int trim=housing?0xf1dfbe:school?0xeee0c5:0xb6b9b5;
         int color=Wall(b);
@@ -17,7 +17,7 @@ public sealed partial class Present
             m.Box(side*x,top+.39f,0,.19f,.51f,d,trim);
             for(int f=1;f<b.n;f++) {
                 float y=b.Level(f);
-                if(y<low)continue;
+                if(y<low||y>=top)continue;
                 m.Box(0,y+.027f,side*(z+.114f),w+.46f,housing?.21f:.146f,.37f,trim);
                 m.Box(side*(x+.114f),y+.027f,0,.375f,.145f,d+.39f,trim);
                 if(tower||school)
@@ -42,17 +42,16 @@ public sealed partial class Present
         }
         if(b.Wing)return;
         if(housing)Balconies(m,b);
-        if(b.kind=="library"||b.kind=="theatre") {
+        if(b.kind=="theatre") {
             for(int j=-4;j<=4;j++) {
-                if(j==0||Abs(j*w*.091f)<3.34f)continue;
+                if(j==0||Abs(j*w*.091f)<3.34f||!b.HasDoor(0))continue;
                 m.Box(j*w*.091f,b.Clear*.5f,-z-1.53f,.57f,b.Clear,.81f,White,Cladding);
                 m.Box(j*w*.091f,b.Clear*.5f,-z-1.96f,.09f,b.Clear,.044f,0xd7fffc,Lit);
             }
-            if(b.kind=="theatre") {
-                m.Box(0,top+.63f,0,w+2.79f,.289f,d+2.79f,White);
-                m.Box(0,top+.78f,0,w+1.81f,.28f,d+1.81f,Steel);
-            }
+            m.Box(0,top+.63f,0,w+2.79f,.289f,d+2.79f,White);
+            m.Box(0,top+.78f,0,w+1.81f,.28f,d+1.81f,Steel);
         }
+        if(b.kind=="library"||b.kind=="tower"||b.Third)return;
         // Extract vents, shade slats and aerials break up the roof line.
         m.Box(x*.49f,top+1.3f,z*.47f,3.53f,1.8f,2.57f,Steel);
         for(int j=0;j<6;j++)m.Box(x*.49f,top+.55f+.29f*j,z*.47f-1.34f,3.68f,.123f,.176f,Stone);
@@ -99,21 +98,25 @@ public sealed partial class Present
         // A curved shade flies above the red lettering on the Science Building.
         Vector3 Edge(int j,float offset) {
             float t=j/12f;
-            return V(t*x*.626f,top+.88f+1.64f*(1-t*t),-z-2.32f+offset);
+            return V(t*x*.804f,top+1.69f+3.01f*(1-t*t),-z-2.32f+offset);
         }
         for(int j=-12;j<12;j++) {
             var a=Edge(j,0);var b=Edge(j+1,0);
-            m.Quad(a,b,Edge(j+1,5.34f),Edge(j,5.34f),0x495a64);
+            for(int l=0;l<6;l++) {
+                float t=l/6f;
+                m.Beam(Vector3.Lerp(a,b,t),Vector3.Lerp(Edge(j,5.34f),Edge(j+1,5.34f),t),.071f,0x69767a);
+            }
+            m.Beam(Edge(j,2.89f),Edge(j+1,2.89f),.19f,Steel);
             m.Beam(a,b,.144f,White);
             m.Beam(a,Edge(j,5.34f),.142f,Steel);
             m.Beam(a,V(a.x,top,-z-.83f),.101f,Steel);
         }
-        for(int j=0;j<12;j++){
-            float h=4.35f+j*3.46f;
+        for(int j=0;j<13;j++){
+            float h=5.8f+j*4;
             m.Box(0,h,-z-.888f,x*.99f,.219f,.43f,0x324455);
             if(j%3==0)m.Box(0,h+.137f,-z-.95f,x*.96f,.061f,.174f,0xffcf83,Lit);
         }
-        m.Box(0,top-2.39f,-z-1.241f,15.46f,2.85f,.215f,0x283c44);
+        m.Box(0,top-2.39f,-z-1.241f,26.56f,3.64f,.215f,0x283c44);
         for(int k=-1;k<=1;k+=2){
             m.Box(k*6.34f,2.32f,-z-1.96f,.513f,4.64f,1.25f,0xb3553e,Cladding);
             m.Box(k*6.34f,2.32f,-z-2.61f,.087f,4.64f,.07f,Amber,Lit);
@@ -127,14 +130,15 @@ public sealed partial class Present
     sealed class SlidingDoor {
         public Vector3 centre;
         public float width,travel;
+        public Quaternion local;
         public Transform left,right;
     }
     readonly System.Collections.Generic.List<SlidingDoor> doors=new();
     public GameObject glazing { get; private set; }
     public void SlideDoors(Vector3 eye,float dt) {
         foreach(var door in doors) {
-            Vector3 r=eye-door.centre;
-            bool near=r.y<3.18f && Abs(r.x)<door.width+.64f && Abs(r.z)<3.75f;
+            Vector3 r=door.local*(eye-door.centre);
+            bool near=r.y>0&&r.y<3.18f && Abs(r.x)<door.width+.64f && Abs(r.z)<3.75f;
             if(!near && door.travel==0)continue;
             float t=MoveTowards(door.travel,near?1:0,dt*(near?1.85f:1.09f));
             // Cover sprinting, side approaches and landing in a doorway.
@@ -146,24 +150,25 @@ public sealed partial class Present
             door.right.localPosition=offset;
         }
     }
-    static float Opening(Lot b)=>Min(b.Width*.23f,2.64f);
+    static float Opening(Lot b)=>b.kind=="library"?3.42f:Min(Min(b.Width,b.Depth)*.23f,2.64f);
     void GlazeEntrances(Model site) {
         var group=site.Child("Realistic • vestibules",Vector3.zero);
         glazing=group.root;
-        foreach(var b in places) {
-            bool arena=b.kind=="arena";
+        foreach(var b in places)foreach(char entry in b.Entrances) {
+            bool arena=b.Round;
+            int face=Lot.Face(entry);
             float w=arena?Sin(PI/40)*b.Width*.5f:Opening(b);
             float top=arena?3.54f:3.36f,h=b.annex?2.41f:2.57f;
-            var centre=b.Origin-Vector3.forward*(b.Depth*.5f-.21f);
-            var m=group.Child(b.name+" • entrance",centre);
-            var door=new SlidingDoor{centre=centre,width=w};
+            var centre=b.Door(face)+Lot.Into(face)*.21f;
+            var m=group.Child(b.name+" • entrance "+entry,centre,Lot.Heading(face));
+            var door=new SlidingDoor{centre=centre,width=w,local=Quaternion.Euler(0,-Lot.Heading(face),0)};
             const int alloy=0x9fa7a7,seal=0x273134;
             int stripe=b.kind switch {
                 "dorm"=>0x285d54,"shop" or "dining"=>0x96372c,_=>0x204762
             };
             m.Box(0,(top+h)*.5f,0,2*w,top-h,.04f,0x718e9b,Glass);
             for(int j=-2;j<=2;j++)m.Box(j*.5f*w,(top+h)*.5f,0,.062f,top-h,.127f,alloy,Enamel);
-            float lintel=arena?4.18f:b.Clear;
+            float lintel=arena?4.18f:b.Raised(face)?b.Typical:b.Clear;
             m.Box(0,(lintel+top)*.5f,0,2*w,lintel-top,.056f,0x759eb2,Glass);
             for(int j=-2;j<=2;j++)
                 m.Box(j*.5f*w,(lintel+top)*.5f,0,.062f,lintel-top,.127f,Steel);
@@ -195,8 +200,8 @@ public sealed partial class Present
         }
     }
 
-    static void Entrance(Model m,Lot b,float door) {
-        float z=-b.Depth/2,x=b.Width/2;
+    static void Entrance(Model m,Lot b,float door,float x) {
+        float z=0;
         bool small=b.annex;
         int tone=b.kind switch {
             "dining" or "market" or "tea"=>0xba4733,"library" or "class" or "study"=>0x17596c,

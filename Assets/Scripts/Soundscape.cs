@@ -164,7 +164,7 @@ public sealed class Soundscape
         duck=MoveTowards(duck,level,dt*1.52f);
         float outside=1-inside;
         float bank=1-SmoothStep(0,1,(Abs(p.z-Garden.CanalZ)-5)/19);
-        if(modern!=null)bank=1-SmoothStep(0,1,(Vector3.Distance(p,Present.Lake)-13)/22);
+        if(modern!=null)bank=1-SmoothStep(0,1,(Vector3.Distance(p,Present.Lake)-23)/22);
         float late=SmoothStep(0,1,(collected-2)/6f);
         avenue.volume=modern!=null?duck*(.051f+outside*.47f):0;
         wind.volume=duck*(.13f+.77f*outside);

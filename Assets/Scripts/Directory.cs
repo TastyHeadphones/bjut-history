@@ -29,7 +29,7 @@ public partial class Walk
     void VisitBuilding() {
         if(matches.Count==0)return;
         var lot=campus.now.places[matches[cursor]];
-        MoveTo(lot.Origin+V(0,.12f,-lot.Depth/2-2.38f),0,-12);
+        MoveTo(lot.Arrival,Lot.Heading(lot.Primary),lot.Raised(lot.Primary)?-17:-12);
         SetDirectory(false);
         page=ScreenMode.Walk;hidden=false;flash=.64f;
         FindNear();

@@ -2,7 +2,7 @@
 
 [**Play Realistic**](https://tastyheadphones.github.io/bjut-history/?era=2024&style=realistic) · [Play Dreamcore](https://tastyheadphones.github.io/bjut-history/?era=2024&style=dreamcore) · [1960](https://tastyheadphones.github.io/bjut-history/?era=1960) · [1961](https://tastyheadphones.github.io/bjut-history/?era=1961) · [Listen to a 35-second walk](Documentation/Pingleyuan.mp3) · [中文](Documentation/zh-Hans.md) · [日本語](Documentation/ja.md) · [Sources and reconstruction notes](Documentation/History.md) · [Deployment](https://github.com/TastyHeadphones/bjut-history/actions/workflows/pages.yml)
 
-![Afternoon sunlight through the trees on Ginkgo Avenue in Realistic style](Documentation/Views/realistic-avenue.jpg)
+![Ginkgo Avenue in Realistic style](Documentation/Views/realistic-avenue.jpg)
 
 Walk through Beijing University of Technology in its founding autumn and again six decades later. In 1960 a paper crane floats above a shared desk. In 2024 the clock still says 4:10 and a voice on the campus radio is asking about a lost notebook. Each walk has eight cranes to find and a bell to hear. Two more pages wait in 1961.
 
@@ -18,27 +18,27 @@ Press **C** to change the view where you stand. On a phone, choose a style on th
 
 | Realistic · Rixin Square | Dreamcore · the same camera |
 |---|---|
-| ![Pale clouds reflected in the glass façade of the Science Building](Documentation/Views/realistic-square.jpg) | ![The same square under an oversized sun with swallow kites above the roofs](Documentation/Views/dreamcore-square.jpg) |
+| ![The flags and central glazing of the Science Building](Documentation/Views/realistic-square.jpg) | ![The same square under an oversized sun with swallow kites above the roofs](Documentation/Views/dreamcore-square.jpg) |
 | Realistic selected | Dreamcore selected |
 | ![The 2024 title with Realistic selected beside the sound control](Documentation/Views/realistic-title.jpg) | ![The Science Building rises behind the cranes on the Dreamcore title screen](Documentation/Views/modern-title.jpg) |
 
 The 2020s start in Realistic. The two earlier years start in Dreamcore. Choosing a style saves it for all three eras in this browser. A link containing `style=realistic` or `style=dreamcore` overrides that preference for the visit.
 
-Try **M → Buildings → 02**. Step back to see the library's stone fins and reflections. Walk towards the entrance and the two glass doors slide apart. The multimedia desks flank a broad stair to 2F. Look up through the skylight, then turn right for the service desk.
+Try **M → Buildings → 02**. Step back to see the library’s deep stone fins. Walk up the exterior stair to the second floor. The glass doors slide apart at the landing, just beside the book return. For the multimedia desks and the foot of the interior stair, choose **M → Field notes → 02**.
 
 | Yifu Library from the forecourt | Through the open doors |
 |---|---|
-| ![Stone fins over the closed glass entrance of Yifu Library](Documentation/Views/realistic-closed.jpg) | ![The sliding doors have opened to reveal rows of study desks and bookshelves](Documentation/Views/realistic-open.jpg) |
+| ![Stone fins above the library stairs](Documentation/Views/realistic-closed.jpg) | ![View through the sliding doors on the second floor](Documentation/Views/realistic-open.jpg) |
 | Library multimedia hall | Classroom |
 | ![Computers flanking the stair in the Yifu Library atrium](Documentation/Views/realistic-library.jpg) | ![Light across notebooks and floor tiles below a projection screen](Documentation/Views/realistic-classroom.jpg) |
 | Student Dorm 05 | Ginkgo Bookshop |
-| ![Dormitory balconies over the glazed lobby and its metal door tracks](Documentation/Views/realistic-dorm.jpg) | ![Ginkgo leaves above the bookshop and striped awning](Documentation/Views/realistic-shop.jpg) |
+| ![Dormitory balconies over the glazed lobby and its metal door tracks](Documentation/Views/realistic-dorm.jpg) | ![Ginkgo Bookshop entrance and shop number](Documentation/Views/realistic-shop.jpg) |
 
 Follow the eight cranes to see the light change. The sun, tree shadows and reflected sky move together. Compare Moon Lake before the first crane and after the bell, then return to the square to see which rooms are still lit.
 
 | Moon Lake in the afternoon | Moon Lake after the bell |
 |---|---|
-| ![A flock above the willows and the pavilion reflected in Moon Lake](Documentation/Views/realistic-lake.jpg) | ![The same waterfront with the last light in the sky and lit windows across the water](Documentation/Views/realistic-nightlake.jpg) |
+| ![Willows and the reflection of the eastern buildings in Moon Lake](Documentation/Views/realistic-lake.jpg) | ![The same waterfront with the last light in the sky and lit windows across the water](Documentation/Views/realistic-nightlake.jpg) |
 | Olympic Gymnasium at dusk | Science Building after the bell |
 | ![Illuminated rooms behind the curved glass of the Olympic Gymnasium](Documentation/Views/realistic-venue.jpg) | ![Rows of warm and cool office lights above the clock in Rixin Square](Documentation/Views/realistic-night.jpg) |
 | [1960 · the bridge](https://tastyheadphones.github.io/bjut-history/?era=1960&style=realistic) | [1961 · the dormitory](https://tastyheadphones.github.io/bjut-history/?era=1961&style=realistic) |
@@ -48,13 +48,27 @@ The [visual sources](Documentation/History.md#realistic-style) describe the phot
 
 ## The 2020s walk
 
-Select **2020s** on the title screen or open the map with **M**. This walk takes place in an imagined autumn of 2024. The [university plan][Q], [2024 map listing][V] and [admissions photographs][R] guided the layout. The plan is undated and its online version may change. The **75 places** in the directory include 58 main destinations and 17 smaller buildings. Open the floor guide for upper rooms and 43 attached wings. See the [reconstruction notes](Documentation/History.md#the-2020s-campus) for the evidence and the limits of the reconstruction.
+Select **2020s** on the title screen or open the map with **M**. This walk takes place in an imagined autumn of 2024. The [university plan][Q], [2024 map listing][V] and [admissions photographs][R] guided the layout. The plan is undated and its online version may change. The **75 places** in the directory include 58 main destinations and 17 smaller buildings. Open the floor guide for upper rooms and 49 attached wings. See the [reconstruction notes](Documentation/History.md#the-2020s-campus) for the evidence and the limits of the reconstruction.
 
 | Follow the eight cranes | Find a building |
 |---|---|
-| ![The new fold-out campus map with eight numbered stops and running tracks](Documentation/Views/modern-map.jpg) | ![Building directory with search, pages and highlighted destination](Documentation/Views/modern-index.jpg) |
+| ![The fold-out campus map with eight numbered stops and both tracks](Documentation/Views/modern-map.jpg) | ![Building directory with search, pages and highlighted destination](Documentation/Views/modern-index.jpg) |
 
 Choose **Buildings** at the bottom of the modern map. Search by name in Chinese, Japanese or English, type a two-digit number, select a footprint or browse with the arrows. **Go to entrance** puts you outside the front door. **Floors** opens the interior guide. **Field notes** returns to the crane route.
+
+### From the street to Rixin Square
+
+![South Gate from the crossing, with the Science Building behind the stone name wall](Documentation/Views/modern-gate.jpg)
+
+Take either path beside the name wall. The flags, dark central glazing and raised roof of the Science Building line up with the gate. Compare the view from the crossing with [N509FZ’s photograph of 22 October 2024](https://commons.wikimedia.org/wiki/File%3ASouth_gate_of_Beijing_University_of_Technology_%2820241022154233%29.jpg) and the [closer view](https://commons.wikimedia.org/wiki/File%3ASouth_gate_of_Beijing_University_of_Technology_%2820241022154248%29.jpg).
+
+The [BJUT plan][Q], [campus photographs][R] and [satellite view](https://www.arcgis.com/apps/mapviewer/index.html?basemap=World_Imagery&center=116.476,39.874&level=17) guided the two playing fields, the dormitory courts, the approach to the library and the curve around Moon Lake. The map now marks entrances with small triangles. The [exterior notes](Documentation/History.md#checking-the-exteriors) distinguish published measurements from estimates of building shapes and door positions.
+
+| 02 · Yifu Library from across the road | 06 · Olympic Gymnasium |
+|---|---|
+| ![Stone fins and the elevated south entrance seen across the trees](Documentation/Views/modern-library-front.jpg) | ![Glazing and steel supports under the curved roof](Documentation/Views/modern-glass.jpg) |
+| 08 · Humanities | 31 · Teaching Building 4 |
+| ![Recessed glass and stone behind the red frame](Documentation/Views/modern-humanities.jpg) | ![The west end bays above the ground-level entrance](Documentation/Views/modern-west-end.jpg) |
 
 ### Four ten, after the rain
 
@@ -62,13 +76,11 @@ Choose **Buildings** at the bottom of the modern map. Search by name in Chinese,
 
 Select **Dreamcore** and start in **Rixin Square**. The clock reads 4:10. Look for the swallows trailing ribbons above the roofs. Come back after the eighth crane and the lights in the Science Building have come on, but the hands of the clock still point to 4:10. Press **H** to put the interface away, then drag to look around.
 
-| Outside South Gate | The same square in afternoon light |
+| Afternoon on the square | The library in Dreamcore |
 |---|---|
-| ![Stone gate sign and rows of lanterns framing the entrance to campus](Documentation/Views/modern-gate.jpg) | ![The red tower and its glass curtain wall in the afternoon sun](Documentation/Views/modern-afternoon.jpg) |
-| 02 · Yifu Library | 08 · Humanities |
-| ![White fins and tall entrance columns behind the library forecourt](Documentation/Views/modern-library-front.jpg) | ![A red portal and the sky reflected in the glass of the Humanities Building](Documentation/Views/modern-humanities.jpg) |
+| ![View of the stepped tower past the planted approaches](Documentation/Views/modern-afternoon.jpg) | ![Lanterns and warm lights at the top of the library steps](Documentation/Views/modern-library-dusk.jpg) |
 | 49 · Student Dorm 05 | 73 · Ginkgo Bookshop |
-| ![Balconies with laundry, air conditioners and a line of bollard lights leading to the dorm](Documentation/Views/modern-dorm.jpg) | ![A view of the book stacks through the lantern-lit doorway under the ginkgos](Documentation/Views/modern-bookshop.jpg) |
+| ![Balconies with laundry, air conditioners and a line of bollard lights leading to the dorm](Documentation/Views/modern-dorm.jpg) | ![The lit bookshop entrance beside the ginkgos](Documentation/Views/modern-bookshop.jpg) |
 
 To find these façades, open **M → Buildings**, type the number, choose **Go to entrance** and walk back a few steps. The [campus photographs][R] guided the landmark silhouettes. The window lights, balconies, banners and kites are part of the imagined walk. The [reconstruction notes](Documentation/History.md#the-2020s-campus) explain where the photographs leave room for interpretation.
 
@@ -76,17 +88,17 @@ To find these façades, open **M → Buildings**, type the number, choose **Go t
 
 ![Daylight through the library skylight over the broad stair and the book wall](Documentation/Views/interior-atrium.jpg)
 
-**Start at Yifu Library, building 02.** Walk through the glass doors and up the broad stair. Turn at the book wall to see the galleries around the atrium. The [library plans][W], [room photographs](https://lib.bjut.edu.cn/tsggk/bgjs/bgfm.htm) and [WAU’s design account][Y] guided the reconstruction.
+**Start at notebook stop 02, Yifu Library.** Walk up the broad indoor stair and turn at the book wall to see the galleries around the atrium. The street entrance on the south side leads directly to 2F. The north door opens onto 1F. [BJUT’s reopening notice](https://lib.bjut.edu.cn/info/1240/1346.htm) describes the two entrances and the south book return. The [library plans][W], [room photographs](https://lib.bjut.edu.cn/tsggk/bgjs/bgfm.htm) and [WAU’s design account][Y] guided the reconstruction.
 
 #### Ride an elevator
 
 Press **K** inside a multistorey building to reach the elevator on your floor. The doors also open when you walk up. Press **E** to board, choose a floor with **↑ ↓** and press **E** to ride. Wait for the chime and walk out with **W**. On touch screens, tap **Elevator**, **Board elevator**, the floor and **Go to**. Use **Esc** at the floor selector to leave without travelling.
 
-| The elevator beside the library entrance | Selecting the fifth-floor stacks |
+| The library elevator | Selecting the fifth-floor stacks |
 |---|---|
 | ![Open lift doors, handrails and BJUT nameplate](Documentation/Views/interior-elevator.jpg) | ![Cabin controls and a view through the façade from 1F](Documentation/Views/interior-cabin.jpg) |
 
-The game has **101 elevators serving 567 stops**, one car in each multistorey main building and wing. These are playable routes. The [reconstruction notes](Documentation/History.md#the-2020s-campus) explain where shaft positions, room layouts and furniture were estimated. The 17 single-storey annexes have no elevator.
+The game has **107 elevators serving 609 stops**, one car in each multistorey main building and wing. These are playable routes. The [reconstruction notes](Documentation/History.md#the-2020s-campus) explain where shaft positions, room layouts and furniture were estimated. The 17 single-storey annexes have no elevator.
 
 #### Up to the last classroom
 
@@ -156,7 +168,7 @@ The [Science Building][R] faces Rixin Square. Head north to [Yifu Library][S], w
 
 | Rixin Square | The first print |
 |---|---|
-| ![The Science Building and digital bulletin at the first crane](Documentation/Views/modern-square.jpg) | ![The red tower in the Chinese notebook](Documentation/Views/modern-first.jpg) |
+| ![The Science Building and flags at the first crane](Documentation/Views/modern-square.jpg) | ![The red tower in the Chinese notebook](Documentation/Views/modern-first.jpg) |
 | Yifu Library | Campus radio |
 | ![Multimedia desks beside tall library windows in Dreamcore](Documentation/Views/modern-library.jpg) | ![A reminder to silence phones, captioned in Japanese](Documentation/Views/modern-radio.jpg) |
 
@@ -182,15 +194,15 @@ The [university tree][T] gives this east–west avenue its name. Listen for a bi
 | Art and Design | The afternoon bulletin |
 | ![Computers facing a projection screen](Documentation/Views/modern-studio.jpg) | ![Two illustrated articles with sources](Documentation/Views/modern-boards.jpg) |
 
-| The north track | On the pitch |
+| The south track | Looking back towards Teaching Building 4 |
 |---|---|
-| ![Late afternoon sun over the stands and the red running lanes](Documentation/Views/modern-track.jpg) | ![Floodlights frame the scoreboard, still showing 16:10](Documentation/Views/modern-scoreboard.jpg) |
+| ![Late afternoon sun over the stands and the red running lanes](Documentation/Views/modern-track.jpg) | ![The teaching block and open end bays across the pitch](Documentation/Views/modern-scoreboard.jpg) |
 
 ### Two skies at Moon Lake
 
 ![Daylight on the water, with reeds and kites reflected beneath the willows](Documentation/Views/modern-lake-day.jpg)
 
-Go to **07 · The other sky** and follow the curved stone bank. The [university gallery][R] shows the buildings and trees reflected across the water. In the game a second clock hangs on the pavilion, just above a flotilla of paper lanterns. Revisit the same stop at dusk to see both skies turn violet.
+Go to **07 · The other sky** and follow the curved stone bank. The [university gallery][R] shows the buildings and trees reflected across the water. In Dreamcore a second clock hangs on the pavilion, just above a flotilla of paper lanterns. Revisit the same stop at dusk to see both skies turn violet.
 
 ![Evening reflections of the eastern buildings and floating lights at Moon Lake](Documentation/Views/modern-lake.jpg)
 
@@ -434,7 +446,7 @@ python3 Tools/release.py --record
 python3 Tools/release.py
 ```
 
-[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It checks the 75 directory entries, 43 wings, 584 floor destinations, 101 elevators and their 567 stops, 18 notes, 43 interface graphics, 26 references, 10 caption sets, 53 sound assets, 11 photographic sky and surface textures, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It checks the 148 road and path segments, 83 doors, 75 directory entries, 49 wings, 626 floor destinations, 107 elevators and their 609 stops, 18 notes, 43 interface graphics, 26 references, 10 caption sets, 53 sound assets, 11 photographic sky and surface textures, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ### Development
 
@@ -481,7 +493,7 @@ NODE_PATH=/tmp/pingleyuan-ink/node_modules node Tools/ink.cjs /path/to/MaShanZhe
 NODE_PATH=/tmp/pingleyuan-ink/node_modules node Tools/present.cjs
 ```
 
-The 1960 and 1961 map prints use 2.65 units per world metre with the origin at (324, 303) on the 720 × 476 sheet. Keep [the map overlay](Assets/Scripts/Atlas.cs) and the plan in the generator aligned when changing the grounds. Plates 0–9 follow the earlier archive. Plates 10–17 follow the modern entries. [The modern generator](Tools/present.cjs) shares its geometry with the scene through Present.json. For a point (x, y) on the reference plan the world coordinates are X = 0.4 × (x − 1000) and Z = 0.4 × (765 − y). The modern sheet centres the origin at (360, 238) and uses 0.85 units per world metre.
+The 1960 and 1961 map prints use 2.65 units per world metre with the origin at (324, 303) on the 720 × 476 sheet. Keep [the map overlay](Assets/Scripts/Atlas.cs) and the plan in the generator aligned when changing the grounds. Plates 0–9 follow the earlier archive. Plates 10–17 follow the modern entries. [The modern generator](Tools/present.cjs) shares its geometry with the scene through Present.json. For a point (x, y) on the reference plan the world coordinates are X = 0.64 × (x − 1000) and Z = 0.64 × (765 − y). The modern sheet centres the origin at (360, 238) and uses 0.53125 units per world metre. Run `node Tools/present.cjs --map-only` to redraw the modern plan without touching the notebook plates.
 
 ### Working with the sounds
 

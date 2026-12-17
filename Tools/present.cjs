@@ -19,11 +19,15 @@ function save(name,s,w=420,h=272){
 }
 const X=x=>360+(x-1000)*.34, Y=y=>238+(y-765)*.34
 let map=box(0,0,720,476,light)+box(0,0,720,476,'url(#p)')+
- path('M42 12H420L535 208H684L623 458H146V202H42Z','#c1cf9e')
+ path('M39 9H410L516 166L562 197L653 205Q658 388 532 441L528 464H153V210H39Z','#c1cf9e')
+for(let [u,v,n,m] of [[510,393,6,5],[471,687,5,4],[1721,737,4,12],[1377,1010,7,5],[585,1311,2,4],[737,1311,2,4]])
+ for(let i=0;i<n;i++)for(let j=0;j<m;j++)map+=dot(X(u+23*i),Y(v+24*j),3.8,'#90b080')
+map+=group(X(674),Y(1302),1,path("M-29 0 A29 29 0 1 1 29 0Z",light)+oval(0,0,15.4,12,'#ab896f')+oval(0,0,13,10,pale)+box(-6,11,12,23,pale))
 for(const r of roads)map+=stroke('M'+X(r.x)+' '+Y(r.y)+'L'+X(r.a)+' '+Y(r.b),light,r.w*.34)
 for(const [i,a] of [...lots,...aux].entries()){
- if(a.kind==='arena'){
-   map+=oval(X(a.x),Y(a.y),34,24,ink)+oval(X(a.x),Y(a.y)-2,33,23,orange)+oval(X(a.x),Y(a.y)-3,23,18,light)
+ if(a.kind==='arena'||i===6){
+   let rx=a.w*.17,ry=a.d*.17
+   map+=oval(X(a.x),Y(a.y),rx,ry,ink)+oval(X(a.x),Y(a.y)-1,rx*.96,ry*.95,orange)+oval(X(a.x),Y(a.y)-2,rx*.78,ry*.78,light)+oval(X(a.x),Y(a.y)-2,rx*.26,ry*.26,aqua)
    continue
  }
  for(const u of [a,...(a.wings||[])]){
@@ -32,14 +36,35 @@ for(const [i,a] of [...lots,...aux].entries()){
   for(let k=1;k<w-1;k+=3)map+=box(l+k,t+h,.95,1.34,light)
  }
 }
-for(let [x,y] of [[1097,501],[1152,897]]){
- let s=box(-22,-21,44,42,red)+dot(0,21,22,red)+dot(0,-21,22,red)+box(-16,-20,32,40,'#709869')+box(-16,0,32,1,pale)
- for(let j=0;j<4;j++)s+=stroke('M-'+(18+j)+' 21v-42a'+(18+j)+' '+(18+j)+' 0 0 1 '+(36+j*2)+' 0v42',pale,.35)
+for(let a of [...lots,...aux])for(let face of a.doors||'S'){
+ const dx=face==='E'?1:face==='W'?-1:0,dy=face==='S'?1:face==='N'?-1:0
+ const x=X(a.x+dx*a.w/2),y=Y(a.y+dy*a.d/2)
+ map+=rot(x,y,Math.atan2(-dx,dy)*180/Math.PI,group(x,y,1,path('M0 -1L-2 3H2Z',ink)))
+}
+for(let [x,y] of [[1097,498],[1152,921]]){
+ const track=(r,c)=>box(-r,-22.3,2*r,44.6,c)+dot(0,-22.3,r,c)+dot(0,22.3,r,c)
+ let s=track(24.75,red)+track(19.4,'#709869')
+ for(let j=0;j<4;j++){
+  let r=20.4+j*1.23
+  s+=stroke('M-'+r+' 22.3v-44.6a'+r+' '+r+' 0 0 1 '+(2*r)+' 0v44.6a'+r+' '+r+' 0 0 1 -'+(2*r)+' 0Z',pale,.35)
+ }
+ s+=stroke('M-18 0H18V28H-18V-28H18V0',pale,.57)+dot(0,0,5,pale)+dot(0,0,4.5,'#709869')
  map+=group(X(x),Y(y),1,s)
 }
-map+=dot(X(1468),Y(1054),14,teal)+dot(X(1468),Y(1054),12,sky)
-for(let i=0;i<46;i++)for(let k of [-1,1])map+=dot(179+i*7.2,Y(657)+6*k,2.35,ink)+dot(179+i*7.2,Y(657)+6*k-.87,2.14,gold)
-for(let i=0;i<9;i++)map+=box(374+i*6,210,4,10,teal)+box(376+i*10,357,7,13,teal)
+map+=dot(X(1461),Y(1067),14.6,light)+dot(X(1461),Y(1067),12.7,teal)+dot(X(1461),Y(1067),11,sky)
+for(let i=0;i<84;i++)for(let k of [-1,1]){
+ const u=408+i*13.71,v=657+Math.max(0,u-1197)*9/423+k*16.91
+ if([460,672,1014,1197].some(x=>Math.abs(x-u)<14))continue
+ map+=dot(X(u),Y(v),1.98,ink)+dot(X(u),Y(v)-.68,1.9,gold)
+}
+function courts(u,v,n,step=27){
+ for(let j=0;j<n;j++)map+=box(X(u+j*step)-3.5,Y(v)-6.7,7,13.4,teal)+box(X(u+j*step)-3.2,Y(v)-.2,6.4,.4,pale)
+}
+for(let v of [699,745])courts(1048,v,6,23)
+for(let v of [1137,1186])courts(1049,v,3)
+for(let v of [893,939,985])courts(1248,v,1)
+courts(1187,1139,6)
+courts(1241,1090,4)
 save('Campus24',map,720,476)
 const sun=(x,y)=>rep(38,i=>rot(x,y,i*360/38,path('M'+x+' '+y+'l-4 -209h11Z',mint)))+dot(x,y,43,orange)+dot(x,y,43,'url(#p)')
 const tree=(x,y,s,c)=>group(x,y,s,box(-3,-78,6,78,ink)+oval(0,-87,26,45,c)+oval(0,-87,26,45,'url(#p)')+stroke('M0 -27V-104M0 -54L-16 -83M0 -75L14 -96',ink,3))
@@ -76,4 +101,4 @@ function scene(i){
  if(i===7)s+=oval(217,172,190,51,ink)+box(27,111,380,66,deep)+rep(43,j=>box(32+j*8.7,111,4.1,70,j%3?teal:gold))+oval(217,103,193,57,light)+oval(217,97,166,44,aqua)+oval(217,90,78,19,teal)+box(147,162,127,46,ink)+box(149,164,123,7,gold)
  return s+tree(43,226,1.11,teal)+tree(382,234,1.17,ink)+tree(344,229,.86,orange)+tree(4,237,1.54,ink)+crane(248,182,1.48)
 }
-for(let i=0;i<8;i++)save('Plate'+(10+i),scene(i)+box(0,0,420,272,'url(#p)')+stroke('M3 3H417V269H3Z',light,3))
+if(!process.argv.includes('--map-only'))for(let i=0;i<8;i++)save('Plate'+(10+i),scene(i)+box(0,0,420,272,'url(#p)')+stroke('M3 3H417V269H3Z',light,3))

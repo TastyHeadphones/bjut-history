@@ -27,10 +27,10 @@ public sealed partial class Lot {
     }
     public float Level(int f) {
         if(f==0)return 0;
-        if(kind=="arena")return 4.42f+(f-1)*3.46f;
+        if(Round)return 4.42f+(f-1)*3.46f;
         if(kind=="business"&&f<4)return f*3.36f;
         if(kind=="business")return Clear+(f-4)*3.46f;
-        return Clear+(f-1)*3.46f;
+        return Clear+(f-1)*Typical;
     }
     public float Roof=>Level(n);
     public int Floor(float eyeY) {
@@ -43,11 +43,15 @@ public sealed partial class Lot {
     public Vector3 Landing(int f,out float yaw) {
         yaw=Bearing+87;
         float y=Level(f)+.16f;
-        if(kind=="arena"&&f>0) {yaw=0;return World(0,y,-Z*.835f);}
+        if(Round&&f>0) {yaw=0;return World(0,y,-Z*.835f);}
         if(kind=="business"&&f>0&&f<4) {yaw=0;return World(0,y,-Z+2);}
-        if(f>0&&kind=="tower"&&!Wing&&f==n-1){yaw=0;return World(0,y,-5.09f);}
+        if(f>0&&kind=="tower"&&!Wing&&f==n-1){yaw=90;return World(-5.09f,y,0);}
         if(f>0&&kind=="library"){yaw=0;return World(0,y,-26.31f);}
-        if(f==0&&!Wing) {yaw=0;return Origin+V(0,y,-Depth/2+1.26f);}
+        if(f==0&&!Wing) {
+            int face=kind=="library"?1:Primary;
+            yaw=Heading(face);
+            return Door(face)+Into(face)*1.26f+Vector3.up*y;
+        }
         if(Wing) return World(1-X,y,-Z+Min(Z*.43f,1.42f));
         return World(-X+(Stairs?3.12f:1.67f),y,-Z+1.5f);
     }
@@ -71,13 +75,13 @@ public sealed partial class Present {
         bool inside=lot!=null;
         // Stage the room while approaching the doorway. Keep the outdoor
         // facade visible until the camera actually crosses the threshold.
-        if(!inside&&eye.y<3.2f) {
+        if(!inside&&eye.y<9.2f) {
             float best=19*19;
-            foreach(var b in places) {
-                var approach=eye-b.Origin;
-                float distance=-approach.z-b.Depth*.5f;
-                if(distance<0)continue;
-                float d=distance*distance+approach.x*approach.x;
+            foreach(var b in places)foreach(char entrance in b.Entrances) {
+                int face=Lot.Face(entrance);
+                var approach=eye-b.Door(face);
+                if(Vector3.Dot(approach,Lot.Into(face))>.1f)continue;
+                float d=approach.sqrMagnitude;
                 if(d<best&&(b.annex||d<12*12)){lot=b;best=d;}
             }
         }
@@ -89,7 +93,7 @@ public sealed partial class Present {
             car=lot!=null&&lot.HasCar?new Elevator(interior,lot,f):null;
         }
         if(loaded!=null&&loaded!=lot&&loaded.skin)loaded.skin.SetActive(true);
-        bool gallery=lot!=null&&(lot.kind=="arena"||lot.kind=="business"||lot.kind=="library");
+        bool gallery=lot!=null&&(lot.Round||lot.kind=="business"||lot.kind=="library");
         int lo=gallery?0:Max(0,f-1), hi=gallery?lot.n-1:lot==null?-1:Min(lot.n-1,f+1);
         for(int i=0;i<(loaded?.n??0);i++) {
             if(loaded==lot&&i>=lo&&i<=hi)continue;
@@ -106,9 +110,9 @@ public sealed partial class Present {
                 if(lot.annex)Annex(m,lot);
                 else {
                     Foyer(m,lot);
-                    if(!lot.Stairs&&lot.kind!="arena")Slab(m,lot,lot.Clear,false,true);
+                    if(!lot.Stairs&&!lot.Round)Slab(m,lot,lot.Clear,false,true);
                 }
-            } else if(lot.kind=="arena")Balcony(m,lot,i);
+            } else if(lot.Round)Balcony(m,lot,i);
             else if(lot.kind=="business"&&i<4)Atrium(m,lot,i);
             else {
                 Envelope(m,lot,i);

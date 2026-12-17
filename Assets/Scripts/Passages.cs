@@ -13,7 +13,10 @@ public sealed partial class Present {
         float x=b.X,z=b.Z,h=b.Level(f+1)-b.Level(f);
         int ink=Hue(b,f);
         Slab(m,b,0,b.Stairs,false);
-        Slab(m,b,h,b.Stairs&&f<b.n-1,true);
+        if(b.Tower&&f==b.n-1) {
+            x*=.674f;
+            m.Box(0,h-.16f,0,2*x,.048f,2*z,White);
+        } else Slab(m,b,h,b.Stairs&&f<b.n-1,true);
         var windows=m.Child("Window bays",Vector3.zero,-b.Bearing);
         Windows(windows,b,f,false);
         windows.Finish();
@@ -90,7 +93,7 @@ public sealed partial class Present {
         m.Sign(f%2==0?"通 知 栏":"寻 物 启 事",x,y+.667f,z-.071f,.216f,Vermilion);
     }
     static void Foyer(Model m,Lot b) {
-        if(b.kind=="arena"||b.kind=="library")return;
+        if(b.Round||b.kind=="library")return;
         if(b.Reverse) {
             m.Box(0,2.97f,b.Z-2.92f,4.6f,.49f,.13f,Teal);
             m.Sign("←   电梯    /    楼梯   →",0,2.97f,b.Z-2.84f,.243f,Paper,180);

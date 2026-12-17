@@ -41,10 +41,10 @@ public partial class Walk
                 Label(631,121,T("三舍","三号寮","Dorm 3"));Label(631,215,T("四舍","四号寮","Dorm 4"));
             }
         }else Art("Compass",x+644,top+27,59,78);
-        float unit=modern?.85f:2.65f;
+        float unit=modern?Present.MapScale:2.65f;
         float x0=x+(modern?360:324),z0=top+(modern?238:303);
-        float ux=x0+Clamp(walker.position.x,modern?-388:-115,modern?388:141)*unit;
-        float uy=z0-Clamp(walker.position.z,modern?-258:-57,modern?258:106)*unit;
+        float ux=x0+Clamp(walker.position.x,modern?-Present.ExtentX:-115,modern?Present.ExtentX:141)*unit;
+        float uy=z0-Clamp(walker.position.z,modern?-Present.ExtentZ:-57,modern?Present.ExtentZ:106)*unit;
         if(!directory)for(int j=0;j<(year?10:8);j++){
             var entry=Entries[j];
             float a=x0+entry.x*unit,b=z0-entry.z*unit;

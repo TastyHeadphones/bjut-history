@@ -20,6 +20,7 @@ public partial class Walk
             "dining"=>T("小吃","軽食","Snack bar"),
             _=>i%2==0?T("仪器室","機器室","Instruments"):T("机房","情報室","Computers")
         };
+        if(b.Round&&i>0)return T("环形看台","観覧席","Viewing ring");
         if(i==0)return b.kind switch {
             "dining"=>T("食堂","食堂","Canteen"),
             "library"=>T("报告厅与多媒体","講堂・メディア","Hall / multimedia"),
@@ -41,7 +42,6 @@ public partial class Walk
             "business" when i<4=>T("中庭回廊","回廊","Atrium gallery"),
             "studio"=>T("画室","アトリエ","Painting studio"),
             "class" or "humanities" or "tower"=>T("教室与自习室","教室・自習室","Classrooms"),
-            "arena"=>T("环形看台","観覧席","Viewing ring"),
             "court" or "theatre" or "swim"=>T("放映室","上映室","Screening room"),
             "clinic"=>T("候诊室","待合室","Waiting room"),
             _=>T("办公室","事務室","Offices")

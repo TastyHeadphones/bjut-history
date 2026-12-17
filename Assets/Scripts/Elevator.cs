@@ -6,8 +6,8 @@ using static Model;
 // moving car and the player's route. Local +Z goes into the car.
 public sealed partial class Lot {
     public bool HasCar=>n>1;
-    public float CarX=>Wing?X-2.76f:kind=="arena"?4.6f:kind=="library"?X-5.86f:Turn?5.88f-X:X-1.97f;
-    public float CarZ=>Wing?0:kind=="arena"?-Z*.833f:3.11f-Z;
+    public float CarX=>Wing?X-2.76f:Round?4.6f:kind=="library"?X-5.86f:Turn?5.88f-X:X-1.97f;
+    public float CarZ=>Wing?0:Round?-Z*(kind=="arena"?.833f:.788f):3.11f-Z;
     public float CarYaw=>Bearing+(Wing?90:0);
     public Rect Well=>Wing?new Rect(CarX,CarZ-1.36f,2.29f,2.72f):
         new Rect(CarX-1.36f,CarZ,2.72f,2.29f);

@@ -35,7 +35,35 @@ public sealed partial class Present {
             m.Beam(p,p+h,.042f,Graphite);
         }
     }
+    // Keep reading bays against the window grid, with a clear north/south
+    // route from the two thresholds through the original atrium.
+    static void ReadingBays(Model m,Lot b,int f) {
+        float ceiling=f==0?b.Clear:b.Typical;
+        for(int k=-1;k<=1;k+=2) {
+            for(int i=0;i<=12;i++) {
+                float z=(i-6)*9.24f;
+                for(int j=0;j<4;j++) {
+                    float x=k*(b.X-3.39f-4.43f*j);
+                    if(b.Core(x,z,2))continue;
+                    Strip(m,x,ceiling-.34f,z,3.42f,Paper);
+                    if(j==1||j==3&&i%2==0)continue;
+                    Desk(m,x,z,f==0?0:3);
+                    if(j==0&&i%3==1)Fern(m,x,z+2.53f);
+                }
+                if(i%2==0)m.Block(21.34f*k,ceiling/2,z,.62f,ceiling,.62f,Alabaster);
+            }
+            for(int i=0;i<4;i++)for(int j=0;j<3;j++) {
+                float x=k*(4.94f+j*6.05f),z=39.8f+i*6.41f;
+                for(int side=-1;side<=1;side+=2) {
+                    Strip(m,x,ceiling-.34f,z*side,4.32f,Paper);
+                    if(i==1&&j==2&&f>0)Stacks(m,x,z*side);
+                    else Desk(m,x,z*side,f==0?2:3);
+                }
+            }
+        }
+    }
     static void LibraryLobby(Model m,Lot b) {
+        ReadingBays(m,b,0);
         // The south entrance opens under a low soffit into the tall daylight court.
         m.Box(0,.085f,0,b.Width-.54f,.014f,b.Depth-.54f,0x777570,Tile);
         Split(new Rect(-15.5f,-36.94f,31,11.48f),b.Well,r=>
@@ -113,6 +141,7 @@ public sealed partial class Present {
         }
     }
     static void LibraryGallery(Model m,Lot b,int f,string label) {
+        ReadingBays(m,b,f);
         for(int k=-1;k<=1;k+=2) {
             Rail(m,V(k*6.4f,.103f,-12.8f),V(k*6.4f,.103f,8.8f));
             Rail(m,V(k*6.4f,.103f,8.8f),V(k*(f==1?3.4f:0),.103f,8.8f));
@@ -126,12 +155,12 @@ public sealed partial class Present {
                     Stacks(m,x,z);Desk(m,x,z-3.55f,f==3?2:3);
                     m.Box(x,2.64f,z-3.61f,2.86f,.116f,.216f,Graphite);
                     m.Box(x,2.561f,z-3.61f,2.72f,.059f,.19f,Paper,Lit);
-                    for(int arm=-1;arm<=1;arm+=2)m.Box(x+arm,2.985f,z-3.61f,.024f,.65f,.024f,Graphite);
+                    for(int arm=-1;arm<=1;arm+=2)m.Box(x+arm,3.456f,z-3.61f,.024f,1.59f,.024f,Graphite);
                 }
                 for(int i=0;i<2;i++) {
                     float a=z+i*3.14f;
                     Desk(m,k*18.12f,a,3);
-                    m.Box(k*18.12f,2.92f,a,.026f,.768f,.026f,Steel);
+                    m.Box(k*18.12f,3.44f,a,.026f,1.804f,.026f,Steel);
                     m.Tube(V(k*18.12f,2.58f,a),V(k*18.12f,2.38f,a),.28f,.28f,Graphite,0,12);
                     m.Tube(V(k*18.12f,2.39f,a),V(k*18.12f,2.371f,a),.246f,.246f,Paper,Lit,12);
                 }
@@ -145,7 +174,7 @@ public sealed partial class Present {
         m.Box(0,2.613f,-14.2f,4.11f,.592f,.14f,0x357892);
         m.Sign((f+1)+" F    /    "+label,0,2.62f,-14.29f,.336f,White);
         for(int k=-1;k<=1;k+=2) {
-            m.Box(k*1.82f,3.08f,-14.2f,.023f,.43f,.023f,Steel);
+            m.Box(k*1.82f,3.572f,-14.2f,.023f,1.414f,.023f,Steel);
             Strip(m,k*3.88f,3.024f,-18.26f,4.23f,Paper);
         }
     }

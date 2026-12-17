@@ -3,6 +3,7 @@ from pathlib import Path
 import gzip
 import hashlib
 import json
+import math
 import re
 import sys
 
@@ -24,12 +25,12 @@ for lot in places:
 assert all(b["n"] == 1 for b in diagram["aux"])
 assert next(b for b in places if b["kind"] == "library")["n"] == 5
 wings = [(b, w) for b in diagram["lots"] for w in b["wings"]]
-assert len(wings) == 43
+assert len(wings) == 49
 assert all(min(w["w"], w["d"]) >= 9 for _, w in wings)
 levels = [b["n"] for b in places] + [7 if b["kind"] == "tower" else b["n"] for b, _ in wings]
 floors = sum(levels)
 cars = [n for n in levels if n > 1]
-assert floors == 584 and len(cars) == 101 and sum(cars) == 567
+assert floors == 626 and len(cars) == 107 and sum(cars) == 609
 assert max(cars) <= 15  # Five rows of three controls in the cabin
 assert next(b for b in places if b["kind"] == "arena")["n"] == 4
 for name in ("Elevator", "Ride", "Windows", "Yifu"):
@@ -41,9 +42,30 @@ for i, a in enumerate(areas):
         assert any(2 * abs(a[axis]-b[axis]) >= a[span]+b[span]
                    for axis, span in (("x", "w"), ("y", "d"))), (a, b)
 for entry in data["recent"]:
-    assert abs(entry["x"]) < 388 and abs(entry["z"]) < 277
+    assert abs(entry["x"]) < 970 * .64 and abs(entry["z"]) < 700 * .64
     assert (entry["px"]-entry["x"])**2 + (entry["pz"]-entry["z"])**2 < 7.5**2
-assert len(diagram["roads"]) >= 60
+doors = [p.get("doors", "S") for p in places]
+assert sum(map(len, doors)) == 83
+assert all(row and set(row) <= set("SNWE") and len(set(row)) == len(row) for row in doors)
+assert doors[1] == "SN" and places[21]["n"] == 5
+# Test the full width, including the diagonals and the bends around Moon Lake.
+# Coordinates are in plan units. The two glass halls are elliptical.
+assert len(diagram["roads"]) == 148
+for lane in diagram["roads"]:
+    x, y = lane["x"], lane["y"]
+    vx, vy = lane["a"]-x, lane["b"]-y
+    radius = lane["w"]/2
+    n = math.ceil(math.hypot(vx, vy))
+    assert n and radius > 0
+    for i, lot in enumerate(areas):
+        w, d = lot["w"]/2, lot["d"]/2
+        dx, dy = lot["x"]-x, lot["y"]-y
+        if abs(dx-.5*vx) > w+radius+.5*abs(vx) or abs(dy-.5*vy) > d+radius+.5*abs(vy):
+            continue
+        for j in range(n+1):
+            u, v = abs(dx-j*vx/n), abs(dy-j*vy/n)
+            edge = (math.hypot(u/w, v/d)-1)*d if i in (5, 6) else max(u-w, v-d)
+            assert edge >= radius-.15, (lane, lot)
 assert list(sources) == list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 for item in sources.values():
     assert item["url"].startswith("https://") and len(item["title"]) == 3
@@ -118,4 +140,4 @@ else:
         if now[part] != value:
             sys.exit(f"{part} changed. Rebuild the player, then run Tools/release.py --record")
     assert now == json.loads(manifest.read_text())
-print(f"Checked WebGL files, project fingerprints, {len(places)} building entries, {len(wings)} wings, {floors} floor destinations, {len(cars)} elevators with {sum(cars)} stops, 18 illustrated trilingual notes, 10 broadcasts, {len(clips)} sounds, {len(bindings)} daylight textures and {len(sources)} references.")
+print(f"Checked WebGL files, project fingerprints, {len(diagram['roads'])} road segments, {sum(map(len, doors))} entrances, {len(places)} building entries, {len(wings)} wings, {floors} floor destinations, {len(cars)} elevators with {sum(cars)} stops, 18 illustrated trilingual notes, 10 broadcasts, {len(clips)} sounds, {len(bindings)} daylight textures and {len(sources)} references.")

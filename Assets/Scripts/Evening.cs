@@ -52,7 +52,7 @@ public sealed partial class Present
     }
 
     static void LightString(Model m,Vector3 centre) {
-        Vector3 Knot(int i)=>centre+V(0,6.08f+.073f*i*i,i*1.28f);
+        Vector3 Knot(int i)=>centre+V(0,6.08f+.073f*i*i,i*1.77f);
         for(int k=-1;k<=1;k+=2) {
             var a=Knot(5*k);
             m.Tube(V(a.x,0,a.z),a,.114f,.052f,Steel);
@@ -72,12 +72,12 @@ public sealed partial class Present
         var m=site.Child("Four ten",Vector3.zero);
         var dream=festival.Child("校庆",Vector3.zero);
         for(int k=-1;k<=1;k+=2) {
-            for(int j=0;j<4;j++)Standard(j==0||j==3?m:dream,At(671+k*23,1228+43*j),-k,
+            for(int j=0;j<4;j++)Standard(dream,At(674+k*23,1243+43*j),-k,
                 j%2==1?(k==1?"工\n大":"日\n新"):(k==1?"之\n秋":"金\n色"));
-            Standard(dream,At(674+k*22,948),-k,k==1?"树\n人":"读\n书");
-            Standard(m,At(1208+k*43,1390),-k,k==1?"工\n大":"北\n京");
+            Standard(dream,At(677+k*22,996),-k,k==1?"树\n人":"读\n书");
+            Standard(dream,At(1209+k*43,1404),-k,k==1?"工\n大":"北\n京");
             for(int j=0;j<3;j++){
-                var p=At(1208+k*(49+j*18),1381);
+                var p=At(1209+k*(49+j*18),1393);
                 m.Tube(p,p+Vector3.up*10.6f,.102f,.039f,Stone);
                 var u=p+Vector3.up*10.49f;var v=u+Vector3.right*2.48f;
                 m.Quad(u-Vector3.up*1.57f,v-Vector3.up*1.57f,v,u,j==1?0xff6634:j==0?0x128995:0xffbc39,Veil,.1f,1);
@@ -90,7 +90,7 @@ public sealed partial class Present
         m.Box(plinth.x,4.159f,plinth.z-.15f,2.7f,.68f,.109f,Jade);
         m.Sign("日 新 广 场",plinth.x,4.169f,plinth.z-.253f,.373f,White);
         foreach(float x in new[]{521,577,631,708,777,841,889,965,1074,1146,1261,1336})
-            LightString(dream,At(x,657));
+            LightString(dream,At(x,AvenueY(x)));
         KiteFlight(dream,At(552,1226)+Vector3.up*18);
         KiteFlight(dream,At(1430,1009)+Vector3.up*12);
         KiteFlight(dream,At(1136,783)+Vector3.up*17);

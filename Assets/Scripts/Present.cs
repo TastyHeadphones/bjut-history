@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using static UnityEngine.Mathf;
 using static Model;
 
-// Each diagram point is shared with the illustrated inset in Tools/present.cjs.
-// This is a walking scale, not a claim about a surveyed distance.
+// The illustrated plan and the site use the same north-up grid. Its nominal
+// scale comes from fitting the track, plazas and street junctions to imagery.
 [System.Serializable] public class Footprint {
     public float x,y,w,d;
     public Vector3 Origin=>Present.At(x,y);
@@ -15,13 +15,20 @@ using static Model;
     public string kind,name,jp,en;
     public int n;
     public Footprint[] wings;
+    public string doors="S";
+    public bool Round=>kind=="arena"||index==6;
+    public bool Tower=>!Wing&&kind=="tower";
+    public float Cornice=>Tower?Level(n-1):Roof;
+    public bool Third=>index==21;
+    public float Typical=>Third?4.43f:kind=="library"?4.45f:kind=="tower"?4:
+        kind=="class"||kind=="lab"||kind=="humanities"||kind=="studio"?3.83f:3.46f;
     public float Clear=>kind switch {
-        "library"=>6.75f, "arena"=>15, "business"=>13.6f, "theatre" or "swim" or "court"=>8.4f, _=>4.35f
+        "library"=>5.5f, "tower"=>5.8f, "arena"=>15, "class" when Third=>5.62f, "business"=>13.6f, "theatre" or "swim" or "court"=>8.4f, _=>4.35f
     };
     public float Edge(Vector3 p) {
         var r=p-Origin;
         float u=Abs(r.x)*2/Width,v=Abs(r.z)*2/Depth;
-        return kind=="arena"?(1-Sqrt(u*u+v*v))*Depth*.5f:Min((1-u)*Width,(1-v)*Depth)*.5f;
+        return Round?(1-Sqrt(u*u+v*v))*Depth*.5f:Min((1-u)*Width,(1-v)*Depth)*.5f;
     }
 }
 [System.Serializable] public sealed class Lane {
@@ -30,7 +37,8 @@ using static Model;
     public Vector3 End=>Present.At(a,b);
 }
 [System.Serializable] public sealed partial class Present {
-    public const float Unit=.4f;
+    public const float Unit=.64f,MapScale=.34f/Unit;
+    public const float ExtentX=970*Unit,ExtentZ=700*Unit;
     const int White=0xece9da,Stone=0xacaeaa,Steel=0x354451,Jade=0x248990,Scarlet=0xbc3936,
         Amber=0xffd889,Ice=0xc2f6ff,Screen=0x276891,Concrete=0xccc9c4,Patio=0xc5b8a6,Facade=29,Mirror=30;
     public Lot[] lots;
@@ -39,9 +47,9 @@ using static Model;
     public Lot[] places {get;private set;}
     readonly List<Lot> sections=new();
     public static Vector3 At(float x,float y)=>V((x-1000)*Unit,0,(765-y)*Unit);
-    public static readonly Vector3 Lake=At(1468,1054);
-    public static readonly Vector3[] Boards={At(686,1261),At(717,934),At(808,640),At(565,382),
-        At(766,237),At(1375,926),At(1502,1086),At(1217,1389)};
+    public static readonly Vector3 Lake=At(1461,1067);
+    public static readonly Vector3[] Boards={At(695,1324),At(720,995),At(798,636),At(580,381),
+        At(766,249),At(1380,953),At(1502,1086),At(1235,1416)};
     readonly List<GameObject> rooms=new();
     // Detail is switched on the same cadence as indoor streaming. Keep
     // colliders live and use a few canopy silhouettes beyond walking range.
@@ -72,25 +80,28 @@ using static Model;
         p.y=0;
         foreach(var road in roads)if(LaneEdge(road,p)<1.38f)return true;
         foreach(var path in walks)if(path.Contains(new Vector2(p.x,p.z)))return true;
-        return (p-Lake).magnitude<18;
+        return (p-Lake).magnitude<28;
     }
     public void Build(Model parent) {
         var old=Random.state;Random.InitState(202410);
         var site=parent.Child("Pingleyuan • 2020s",Vector3.zero);
         root=site.root;
         var m=site.Child("Autumn campus",Vector3.zero);
-        m.Box(0,-.22f,0,855,.44f,610,0x809758,Dirt);
-        for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)
-            m.Barrier(i*284,-.22f,j*203,284,.44f,203);
+        m.Box(0,-.22f,0,2*ExtentX+88,.44f,2*ExtentZ+88,0x809758,Dirt);
+        // Keep every collision triangle under PhysX's 500 m edge limit,
+        // including the surface diagonals and both long perimeter walls.
+        float tileX=ExtentX/2,tileZ=ExtentZ/2;
+        for(int i=-3;i<=3;i+=2)for(int j=-3;j<=3;j+=2)
+            m.Barrier(i*tileX/2,-.22f,j*tileZ/2,tileX,.44f,tileZ);
         for(int k=-1;k<=1;k+=2) {
-            for(int j=-1;j<=1;j+=2){
-                m.Barrier(388*k,4,140*j,1,8,280);
-                m.Barrier(197*j,4,280*k,394,8,1);
+            for(int j=-3;j<=3;j+=2){
+                m.Barrier(ExtentX*k,4,tileZ*j/2,1,8,tileZ);
+                m.Barrier(tileX*j/2,4,ExtentZ*k,tileX,8,1);
             }
-            for(int j=0;j<43;j++) {
-                float height=R(19,69),a=-415+20*j;
-                m.Box(a,height/2,k*R(292,333),R(13,23),height,19,0xc4bdb6,Facade);
-                m.Box(k*R(399,430),height/2,a,22,height,R(13,21),0xc5c3c1,Facade);
+            for(int j=0;j<59;j++) {
+                float height=R(19,69),a=-665+23*j;
+                m.Box(a,height/2,k*R(466,528),R(13,23),height,19,0xc4bdb6,Facade);
+                m.Box(k*R(633,686),height/2,a,22,height,R(13,21),0xc5c3c1,Facade);
             }
         }
         void Plaza(float x,float y,float w,float d,int dye) {
@@ -98,17 +109,21 @@ using static Model;
             walks.Add(new Rect(p.x-w*Unit/2,p.z-d*Unit/2,w*Unit,d*Unit));
             m.Box(p.x,.01f,p.z,w*Unit,.014f,d*Unit,dye,Granite);
         }
-        Plaza(673,1333,183,266,Patio);
-        Plaza(674,999,190,104,Concrete);
-        Plaza(676,712,139,61,Concrete);
-        Plaza(754,451,128,100,Patio);
-        Plaza(1375,941,123,56,Patio);
-        Plaza(751,240,117,28,Concrete);
-        Plaza(1208,1390,288,151,Concrete);
-        Plaza(521,455,268,98,Concrete);
-        Plaza(979,87,133,54,Patio);
-        Plaza(734,635,25,7,Concrete);
+        Plaza(674,1019,128,90,Concrete);
+        Plaza(673,729,104,54,Concrete);
+        Plaza(740,449,110,96,Patio);
+        Plaza(1395,960,102,41,Patio);
+        Plaza(749,252,110,21,Concrete);
+        Plaza(1209,1389,182,62,Concrete);
+        Plaza(1363,1350,118,131,Concrete);
+        Plaza(982,97,84,37,Patio);
+        Plaza(529,1024,124,77,Concrete);
+        Plaza(676,1360,74,106,Patio);
+        Plaza(676,1431,72,65,Concrete);
+        Plaza(903,1409,142,29,Patio);
+        Plaza(905,1299,128,18,Patio);
         Streets(site);
+        Rixin(site);
         interior=site;
         places=new Lot[lots.Length+aux.Length];
         lots.CopyTo(places,0);aux.CopyTo(places,lots.Length);
@@ -119,7 +134,7 @@ using static Model;
             lot.parts.Add(lot);
             var building=site.Child(lot.name,lot.Origin);
             var room=building.Child(lot.name+" · interior",Vector3.zero);
-            if(lot.kind=="arena")Arena(building,room,lot);
+            if(lot.Round)Arena(building,room,lot);
             else Shell(building,room,lot);
             if(!lot.annex)foreach(var area in lot.wings) {
                 var wing=new Lot{x=area.x,y=area.y,w=area.w,d=area.d,main=lot,
@@ -127,6 +142,7 @@ using static Model;
                 lot.parts.Add(wing);sections.Add(wing);
                 var outside=site.Child(lot.name+" "+wing.part,wing.Origin);
                 float h=wing.Roof;
+                outside.Box(0,0,0,wing.Width,.12f,wing.Depth,Stone);
                 outside.Box(0,h,0,wing.Width+.17f,.25f,wing.Depth+.17f,Stone);
                 Outside(outside,wing);
                 outside.Finish();

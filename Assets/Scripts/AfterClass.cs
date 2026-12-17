@@ -10,7 +10,10 @@ public sealed partial class Present {
         int ink=Hue(b,f);
         bool beds=b.kind=="dorm"||b.kind=="hotel";
         if(b.kind=="library"){Reading(m,b,f,left,front);return;}
-        if(b.kind=="tower"&&f==b.n-1){LastLesson(m,b,left,front);return;}
+        if(b.kind=="tower"&&f==b.n-1){
+            var lesson=m.Child("Last lesson",Vector3.zero,90);
+            LastLesson(lesson,b,left,front);lesson.Finish();return;
+        }
         int count=b.Bays;
         float span=b.BayWidth,back=z-.43f;
         for(int j=0;j<count;j++) {
@@ -21,6 +24,7 @@ public sealed partial class Present {
                 m.Box(c-span/2,.64f,(front+back)/2,.205f,1.12f,back-front,0xa1c4af);
                 m.Box(c-span/2,1.27f,(front+back)/2,.213f,.06f,back-front,ink);
             }
+            if(b.Typical>3.5f)m.Box(c,(3.28f+b.Typical)/2,front,span,b.Typical-3.26f,.17f,White);
             Portal(m,c,front,span,ink,((f+1)*100+j+1).ToString(),laundry?"洗衣房":null);
             if(j%2==0)Poster(m,c+span*.31f,front-.131f,j+f);
             if(span>6.8f&&j%2==0)Fern(m,c-span*.415f,front-.73f);

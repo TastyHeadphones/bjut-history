@@ -17,33 +17,35 @@ public sealed partial class Present
     // These patches also drive footstep sounds and the planting exclusion.
     void Doorsteps(Model site) {
         var m=site.Child("Entrance walks",Vector3.zero);
-        foreach(var b in places){
-            var door=b.Origin-Vector3.forward*b.Depth*.5f;
-            float width=Min(b.Width*.65f,b.annex?4.4f:5.98f);
-            float span=.31f;
-            for(;span<18;span+=.33f){
-                var p=door-Vector3.forward*span;
-                if(span>3.4f && Paved(p)) {
-                    // Meet the actual road edge, including its narrow verge.
-                    span+=1.4f;
-                    break;
-                }
-                if(RoomAt(p)!=null||(p-Lake).magnitude<17)break;
+        foreach(var b in places)foreach(char entry in b.Entrances) {
+            int face=Lot.Face(entry);
+            var door=b.Door(face);
+            door.y=0;
+            float width=Min((face<2?b.Width:b.Depth)*.65f,b.annex?4.4f:b.Raised(face)?24:6.88f);
+            float span=b.Approach(face)+1.02f;
+            var dir=Lot.Into(face);
+            for(;span<33;span+=.37f) {
+                var q=door-dir*span;
+                if(RoomAt(q)!=null||(q-Lake).magnitude<27)break;
+                if(Paved(q)){span+=.71f;break;}
             }
-            var path=new Rect(door.x-width/2,door.z-span,width,span);
+            var mid=door-dir*span*.5f;
+            var size=face<2?new Vector2(width,span):new Vector2(span,width);
+            var path=new Rect(new Vector2(mid.x,mid.z)-size/2,size);
             approaches.Add(path);
             walks.Add(path);
-            m.Box(door.x,.007f,door.z-span/2,width,.01f,span,0xbcb2a4,Granite);
+            m.Box(mid.x,.007f,mid.z,size.x,.01f,size.y,0xbcb2a4,Granite);
             if(span>5.4f)for(int k=-1;k<=1;k+=2) {
-                float x=door.x+k*(width/2-.081f);
-                m.Box(x,.012f,door.z-span/2,.132f,.004f,span,0x626665);
-                for(float z=4;z<span-1;z+=6){
-                    float u=door.x+k*(width/2+.299f);
-                    if(!Free(V(u,0,door.z-z),.47f))continue;
-                    m.Box(u,.285f,door.z-z,.194f,.56f,.194f,Steel);
-                    m.Box(u,.61f,door.z-z,.164f,.184f,.164f,Amber,Lit);
-                    m.Box(u,.73f,door.z-z,.221f,.059f,.221f,Steel);
-                    m.Glow(V(u,.61f,door.z-z),.756f);
+                var side=Vector3.Cross(Vector3.up,dir)*k;
+                m.Beam(door+side*(width/2-.12f)+V(0,.012f,0),
+                    door+side*(width/2-.12f)-dir*span+V(0,.012f,0),.094f,0x626665,0,.008f);
+                for(float z=b.Raised(face)?20:4;z<span-1;z+=6){
+                    var p=door+side*(width/2+.29f)-dir*z;
+                    if(!Free(p,.47f))continue;
+                    m.Box(p.x,.285f,p.z,.194f,.56f,.194f,Steel);
+                    m.Box(p.x,.61f,p.z,.164f,.184f,.164f,Amber,Lit);
+                    m.Box(p.x,.73f,p.z,.221f,.059f,.221f,Steel);
+                    m.Glow(p+Vector3.up*.61f,.756f);
                 }
             }
         }
@@ -64,10 +66,18 @@ public sealed partial class Present
             var axis=road.End-road.Start;
             var dir=axis.normalized;
             float length=axis.magnitude,w=road.w*Unit,r=w*.5f;
-            bool main=w>=6, bikes=w>=9;
+            bool main=road.w>=11,bikes=road.w>=22&&road.w<32;
+            bool boulevard=road.w>=32;
             var m=site.Child("Lane "+(++number),road.Start,Atan2(dir.x,dir.z)*Rad2Deg);
             float y=.021f+.00012f*number;
-            m.Box(0,y,length/2,w,.012f,length+w*.46f,main?0x505464:0xb7aa94,main?Asphalt:Granite);
+            m.Box(0,y,length/2,w,.012f,length+w*.25f,main?0x56595b:0xb7aa94,main?Asphalt:Granite);
+            if(boulevard) {
+                for(int k=-1;k<=1;k+=2) {
+                    for(int lane=1;lane<4;lane++)for(float z=0;z<length-4;z+=10)
+                        m.Box(k*lane*w/8,.054f,z+2,.12f,.01f,4,White);
+                    m.Box(k*.16f,.054f,length*.5f,.1f,.01f,length,0xe9b960);
+                }
+            }
             float left=0;
             for(float z=0;z<length+.4f;z+=.4f) {
                 bool cut=z>=length;
@@ -77,14 +87,14 @@ public sealed partial class Present
                 }
                 if(!cut)continue;
                 float right=Min(length,z-.2f);
-                if(right-left>1.3f)Stretch(m,left,right,r,main,bikes);
+                if(right-left>1.3f)Stretch(m,left,right,r,main,bikes,boulevard);
                 left=z+.2f;
             }
             m.Finish(false);
         }
     }
 
-    static void Stretch(Model m,float a,float b,float r,bool main,bool bikes) {
+    static void Stretch(Model m,float a,float b,float r,bool main,bool bikes,bool boulevard) {
         float mid=(a+b)/2,span=b-a;
         void Stripe(float x,float z,float w,float d,int dye=0xf4e7c7,float y=.046f,int mat=0) {
             m.Quad(V(x-w/2,y,z-d/2),V(x-w/2,y,z+d/2),V(x+w/2,y,z+d/2),V(x+w/2,y,z-d/2),dye,mat);
@@ -103,7 +113,7 @@ public sealed partial class Present
         }
         if(crossing)Zebra(a+1.41f,1);
         if(span>52)Zebra(b-1.41f,-1);
-        for(float z=start;z<end-.55f;z+=5.4f)Stripe(0,z+1.06f,.116f,Min(2.18f,end-z),0xffbc47);
+        if(!boulevard&&!bikes&&r>4.5f)for(float z=start;z<end-.55f;z+=5.4f)Stripe(0,z+1.06f,.116f,Min(2.18f,end-z),0xffbc47);
         for(int k=-1;k<=1;k+=2) {
             m.Box(k*(r+.065f),.051f,mid,.255f,.11f,span,0xafafa6,Cladding);
             m.Box(k*(r+.802f),.036f,mid,1.33f,.067f,span,0xaba198,Granite);
@@ -111,7 +121,7 @@ public sealed partial class Present
             Stripe(k*(r-.24f),(start+end)*.5f,.098f,end-start);
             if(bikes){
                 float x=k*(r-1.03f);
-                Stripe(x,(start+end)*.5f,1.36f,end-start,0x994843,.039f,Asphalt);
+                Stripe(x,(start+end)*.5f,1.36f,end-start,0x775858,.043f,Asphalt);
                 Stripe(k*(r-1.78f),(start+end)*.5f,.094f,end-start);
                 for(float z=start+6;z<end-2;z+=26)BikePaint(m,x,z,k);
             }

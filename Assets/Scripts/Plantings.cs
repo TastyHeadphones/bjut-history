@@ -17,7 +17,8 @@ public sealed partial class Present
         foreach(var b in sections) {
             if(b.Edge(p)>-margin)return false;
             var r=p-b.Origin;
-            if(Abs(r.x)<3.37f && Abs(r.z+b.Depth/2)<margin+3)return false;
+            if(Abs(r.x)<3.53f && Abs(r.z)<b.Depth/2+margin+4)return false;
+            if(Abs(r.z)<3.53f && Abs(r.x)<b.Width/2+margin+4)return false;
         }
         foreach(var board in Boards)if((board-p).sqrMagnitude<3.8f)return false;
         return true;
@@ -31,8 +32,22 @@ public sealed partial class Present
         silhouettes=null;
     }
 
+    bool KerbClear(Vector3 p,float padding) {
+        foreach(var road in roads)if(LaneEdge(road,p)<padding)return false;
+        return true;
+    }
+
+    bool TreeSite(Vector3 p) {
+        if(!Free(p,.88f)||DoorPath(p,.95f)||!KerbClear(p,1.53f))return false;
+        // Keep both playing fields, their stands and the outdoor courts clear.
+        float u=1000+p.x/Unit,v=765-p.z/Unit;
+        return !(u>1020&&u<1180&&v>351&&v<650
+            ||u>1020&&u<1269&&v>674&&v<1063
+            ||u>1020&&u<1340&&v>=1063&&v<1212);
+    }
+
     void Tree(Model m,Vector3 p,float h,bool gold,bool willow=false,bool fruit=false) {
-        if(!Free(p,.83f)||DoorPath(p,.37f))return;
+        if(!TreeSite(p))return;
         float west=-40,east=40,south=-40,north=40;
         foreach(var b in sections) {
             var r=b.Origin-p;
@@ -141,9 +156,9 @@ public sealed partial class Present
         // A low wall and rough ranks of trees stop the distant, imagined
         // city blocks from growing directly out of the edge of the lawn.
         for(int j=0;j<4;j++) {
-            int count=j%2==0?77:55;
+            int count=j%2==0?124:89;
             var m=site.Child("Edge of the grounds",j switch{
-                0=>V(0,0,280),1=>V(388,0,0),2=>V(0,0,-280),_=>V(-388,0,0)
+                0=>V(0,0,ExtentZ),1=>V(ExtentX,0,0),2=>V(0,0,-ExtentZ),_=>V(-ExtentX,0,0)
             },90*j);
             m.Box(0,.394f,0,count*10,.78f,.42f,0x834132,Masonry);
             m.Box(0,.816f,0,count*10,.11f,.51f,Concrete);
@@ -174,10 +189,10 @@ public sealed partial class Present
         // The three crabapple walks follow the planting guide [T].
         var apples=site.Child("海棠",Vector3.zero);
         for(int i=0;i<6;i++){
-            for(int k=-1;k<=1;k+=2)Tree(apples,At(752+k*68,135+i*16),R(4.9f,6.7f),false,false,true);
+            for(int k=-1;k<=1;k+=2)Tree(apples,At(749+k*69,129+i*19),R(4.9f,6.7f),false,false,true);
             Tree(apples,At(502+i*23,579),R(4.78f,6.6f),false,false,true);
         }
-        for(int i=0;i<11;i++)Tree(apples,At(793+i*18,696),R(4.42f,6.2f),false,false,true);
+        for(int i=0;i<11;i++)Tree(apples,At(793+i*18,698),R(4.42f,6.2f),false,false,true);
         foreach(var q in new[]{At(684,229),At(819,228),At(843,698),At(556,580)}) {
             apples.Box(q.x,.62f,q.z,.094f,1.26f,.093f,Steel);
             apples.Box(q.x,1.21f,q.z,1.76f,.694f,.093f,0x1d5547);
@@ -219,14 +234,16 @@ public sealed partial class Present
             var court=site.Child("Library beds",Vector3.zero);
             var studio=site.Child("Studio beds",Vector3.zero);
             for(int j=0;j<5;j++){
-                var p=At(671+k*28,1232+j*28);
+                var p=At(674+k*37,1243+j*31);
                 FlowerBox(m,p,2.94f,7.34f);
-                FlowerBox(m,At(671+k*58,1232+j*28),2.27f,6.91f);
-                FlowerBox(east,At(1208+k*(35+j*18),1385),5.22f,2.61f);
+                FlowerBox(m,At(674+k*68,1243+j*31),2.27f,6.91f);
+                var bed=At(1209+k*(35+j*18),1385);
+                if(Free(bed,3))FlowerBox(east,bed,5.22f,2.61f);
             }
             for(int j=0;j<3;j++) {
-                FlowerBox(court,At(674+k*36,944+j*22),2.19f,5.22f);
-                FlowerBox(studio,At(1386+k*(22+j*17),945),5.68f,1.86f);
+                FlowerBox(court,At(677+k*38,985+j*24),2.19f,5.22f);
+                var bed=At(1395+k*(22+j*17),951);
+                if(Free(bed,3)&&KerbClear(bed,2.84f))FlowerBox(studio,bed,5.68f,1.86f);
             }
             foreach(var patch in new[]{m,east,court,studio})
                 Detail(patch.Finish().GetComponent<MeshRenderer>(),101);
@@ -258,7 +275,7 @@ public sealed partial class Present
             float t=i*PI/66;
             if(i>55&&i<77||i%24<8)continue;
             var radial=V(Sin(t),0,Cos(t));
-            var p=Lake+radial*R(12.67f,13.61f);
+            var p=Lake+radial*R(22.32f,23.57f);
             Tuft(m,p,R(.89f,1.37f),false);
             var stalk=p+V(.12f,R(.82f,1.36f),.16f);
             m.Beam(p,stalk,.018f,0x928342);
@@ -267,7 +284,7 @@ public sealed partial class Present
         var floaters=festival.Child("Lake lanterns",Vector3.zero);
         for(int j=0;j<25;j++) {
             float t=j*2.4f;
-            var p=Lake+V(Sin(t),0,Cos(t))*R(3.62f,12.76f);
+            var p=Lake+V(Sin(t),0,Cos(t))*R(6.25f,22.11f);
             int color=j%4==0?0xff763c:0xffd374;
             floaters.Tube(p+Vector3.up*.09f,p+Vector3.up*.194f,.214f,.344f,0xa13122,0,6);
             floaters.Tube(p+Vector3.up*.197f,p+Vector3.up*.536f,.161f,.186f,color,Lit,6);
@@ -278,7 +295,9 @@ public sealed partial class Present
             }
         }
         floaters.Finish();
-        var q=Lake+V(0,0,15.82f);
+        // Imagined pavilion belongs to the festival treatment.
+        m=festival.Child("Moon Lake pavilion",Vector3.zero);
+        var q=Lake+V(0,0,26.1f);
         m.Box(q.x,.231f,q.z,8,.357f,4.32f,0x7e4230,Wood);
         for(int k=-1;k<=1;k+=2) {
             m.Box(q.x,3.13f,q.z+k*1.83f,8.73f,.211f,.262f,Vermilion);
@@ -291,5 +310,6 @@ public sealed partial class Present
         }
         m.Box(q.x,4.36f,q.z,9.62f,.241f,.281f,0x253e44);
         Clock(m,q.x,3.56f,q.z-2.429f,.611f);
+        m.Finish(false);
     }
 }

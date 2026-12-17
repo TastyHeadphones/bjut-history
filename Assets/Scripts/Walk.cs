@@ -25,7 +25,7 @@ public partial class Walk : MonoBehaviour
     enum ScreenMode { Title, Walk, Map, Leaf, End, Guide, Board, Lift, Car }
     ScreenMode page, previous;
     const int Count=8;
-    const float TitlePitch=-14.6f,ModernPitch=-20.2f,ModernYaw=-22.3f;
+    const float TitlePitch=-14.6f,ModernPitch=-14.7f,ModernYaw=-5.4f;
     Archive book;
     Camera eye;
     Lightbox film;
@@ -181,7 +181,7 @@ public partial class Walk : MonoBehaviour
     void Title() {
         page=ScreenMode.Title;
         audioGuide.Tune(false,false);audioGuide.Stop();
-        if(modern)MoveTo(Present.At(679,1397)+Vector3.up*.16f,ModernYaw,ModernPitch);
+        if(modern)MoveTo(Present.At(689,1398)+Vector3.up*.16f,ModernYaw,ModernPitch);
         else if(year)MoveTo(V(120,.19f,-3),333,TitlePitch);
         else MoveTo(V(-51.2f,.17f,1.7f),156,TitlePitch);
         eye.fieldOfView=modern?56:53;

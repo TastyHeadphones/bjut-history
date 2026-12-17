@@ -30,6 +30,7 @@ public sealed partial class Lot {
 public sealed partial class Present {
     public static float Curtain(Lot b) {
         if(b.Wing||b.Reverse)return 0;
+        if(b.index>=34&&b.index<=36)return b.Width*.496f;
         float x=b.Width*.5f;
         return b.kind switch {
             "library"=>.84f*x,"humanities"=>.72f*x,"studio"=>.49f*x,
@@ -53,9 +54,13 @@ public sealed partial class Present {
         float x=b.Width/2,z=b.Depth/2;
         bool ground=f==0&&!b.Wing;
         float h=ground?b.Clear:b.Level(f+1)-b.Level(f),y=outside?b.Level(f):0;
+        if(b.Tower&&f==b.n-1) {
+            Penthouse(m,b,y,h,outside);
+            return;
+        }
         int color=Wall(b);
         // Geometry here uses the compass axes even when the corridor turns.
-        for(int face=ground?1:0;face<4;face++) {
+        for(int face=0;face<4;face++) {
             bool end=face>1;
             float sign=face%2==0?-1:1,half=end?z:x,extent=end?x:z;
             Vector3 P(float u,float v,float inset=0)=>end?V(sign*(extent-inset),y+v,u):V(u,y+v,sign*(extent-inset));
@@ -75,6 +80,7 @@ public sealed partial class Present {
             void Span(float l,float r,bool glass) {
                 if(r-l<.08f)return;
                 int n=Max(1,RoundToInt((r-l)/(glass?1.56f:3.14f)));
+                if(b.Tower&&face==0&&!glass)n=10;
                 if(outside) {
                     var a=P(l,0);var d=P(r,0);
                     if(face==0||face==3)(a,d)=(d,a);
@@ -102,6 +108,15 @@ public sealed partial class Present {
                         Piece(u+pitch/2,head-.399f,pitch*.683f,.029f,.04f,Steel,0,.202f);
                     }
                 }
+            }
+            bool opening=b.HasDoor(face)&&f==(b.Raised(face)?1:0);
+            if(opening) {
+                float gap=Opening(b);
+                float glazed=b.kind=="library"&&face==0?.84f*half:half;
+                Barrier(-half,-gap);Barrier(gap,half);
+                Span(-glazed,-gap,true);Span(gap,glazed,true);
+                if(glazed<half){Solid(-half,-glazed);Solid(glazed,half);}
+                continue;
             }
             if(!ground&&face==0&&b.Reverse) {
                 Solid(-x,-b.RightRoom);Solid(-b.LeftRoom,x);
@@ -132,7 +147,7 @@ public sealed partial class Present {
                 continue;
             }
             Barrier(-half,half);
-            float centre=face==0?Curtain(b):0;
+            float centre=face==0&&!ground?Curtain(b):0;
             if(centre>0) {
                 Span(-centre,centre,true);
                 if(b.kind=="library"||b.kind=="humanities"){
