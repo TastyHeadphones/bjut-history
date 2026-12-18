@@ -14,7 +14,7 @@ Walk through Beijing University of Technology in its founding autumn and again s
 
 [**Walk in daylight**](https://tastyheadphones.github.io/bjut-history/?era=2024&style=realistic) · [**Walk in Dreamcore**](https://tastyheadphones.github.io/bjut-history/?era=2024&style=dreamcore)
 
-Walk towards the Science Building and watch the tree line move across its windows. Turn back towards the square to see the long shadows of the ginkgos. The [rendering notes](Documentation/Daylight.md) show how the game draws the leaves and reflects the campus in WebGL.
+Walk towards the Science Building and watch the tree line move across its windows. For a walk under the ginkgos, press **M**, select **03 · A road of gold** and choose **Go here**. The [rendering notes](Documentation/Daylight.md) show how the game draws the leaves and reflects the campus in WebGL.
 
 Press **C** to change the view where you stand. On a phone, choose a style on the title screen or open **?** while walking. Both styles share your position, notebook, radio and progress.
 
@@ -344,7 +344,7 @@ On touch screens, use landscape orientation. Drag on the left to move and on the
 
 ## A walk in pictures
 
-All 135 screenshots come from the game. The interface and most 2020s views were captured in Chrome at 1440 × 900. The updated outdoor views in the Realistic gallery use the Unity game camera at 1920 × 1080 with the interface and collectibles hidden. The 35 earlier scenery views also use the game camera, including elevated angles for comparing 1960 and 1961.
+All 138 screenshots come from the game. The interface and most 2020s views were captured in Chrome at 1440 × 900. The updated outdoor views in the Realistic gallery use the Unity game camera at 1920 × 1080 with the interface and collectibles hidden. The earlier scenery views also use the game camera, including elevated angles for comparing 1960 and 1961.
 
 ### From the fields into school
 
