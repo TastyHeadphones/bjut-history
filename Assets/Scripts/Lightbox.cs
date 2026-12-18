@@ -7,17 +7,27 @@ public sealed class Lightbox : MonoBehaviour
     Material lens;
     Camera eye, reflection;
     RenderTexture canal;
-    Texture2D sprays;
+    Texture2D sprays, ginkgo;
     Light sun;
     float lastDusk=-1;
     bool lastEra,real;
     public void Style(bool daylight) {
         real=daylight;
         if(real&&!sprays)sprays=Daylight.Load();
+        if(real && campus.modern && !ginkgo) {
+            ginkgo=Resources.Load<Texture2D>("Daylight/Ginkgo");
+            Shader.SetGlobalTexture("_CampusHorizon",Resources.Load<Texture2D>("Daylight/CampusHorizon"));
+        }
+        // Swap the cutout for both geometry and shadow passes in one binding.
+        if(real)Shader.SetGlobalTexture("_Twigs",campus.modern?ginkgo:sprays);
         Shader.SetGlobalFloat("_Real",real?1:0);
         lastDusk=-1;
-        sun.shadowStrength=real?.84f:.95f;
-        sun.shadowNormalBias=real?.15f:.26f;
+        bool autumn=real&&campus.modern;
+        sun.shadowStrength=autumn?.96f:real?.84f:.95f;
+        sun.shadowBias=autumn?.021f:.033f;
+        QualitySettings.shadowDistance=autumn?115:90;
+        QualitySettings.shadowCascade2Split=autumn?.285f:.26f;
+        sun.shadowNormalBias=autumn?.085f:real?.15f:.26f;
         eye.depthTextureMode=real?DepthTextureMode.Depth:DepthTextureMode.None;
     }
     Vector3 lastEye;
@@ -123,8 +133,8 @@ public sealed class Lightbox : MonoBehaviour
             if(lastEra)direction=V(-.79f,.508f-.30f*dusk,.533f+.065f*dusk).normalized;
             if(real) {
                 float t=Mathf.InverseLerp(.18f,1,dusk);
-                float angle=Mathf.Lerp(34f,2.1f,t)*Mathf.Deg2Rad;
-                float west=Mathf.Lerp(.73f,1.25f,t);
+                float angle=Mathf.Lerp(lastEra?32f:34f,2.1f,t)*Mathf.Deg2Rad;
+                float west=Mathf.Lerp(lastEra?.795f:.73f,lastEra?1.54f:1.25f,t);
                 direction=V(-Mathf.Sin(west)*Mathf.Cos(angle),Mathf.Sin(angle),-Mathf.Cos(west)*Mathf.Cos(angle));
             }
             sun.transform.rotation=Quaternion.LookRotation(-direction);

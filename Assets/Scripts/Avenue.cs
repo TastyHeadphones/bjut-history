@@ -46,6 +46,17 @@ public sealed partial class Present
                     var bed=p+V(3.46f,0,-k*1.71f);
                     bool rack=k<0 && x>712 && x<747;
                     if(j%2==0 && !rack && KerbClear(bed,1.38f) && Free(bed,2.26f) && !DoorPath(bed,2.36f))FlowerBox(m,bed,4.3f,1.12f);
+                    // Loose fans collect just inside the kerb and in the bike lane.
+                    // Keep the established random sequence for the rest of the site.
+                    var state=Random.state;
+                    float drift=R(-1.8f,2.4f);
+                    for(int n=0;n<48;n++){
+                        float inset=R(.32f,1)*R(.24f,1)*4.27f;
+                        float offset=n%4==0?R(-4,4):drift+R(-1.8f,1.8f);
+                        var leaf=At(x,AvenueY(x)+k*11.5f)+V(offset,.057f,-k*inset);
+                        Fan(m,leaf,R(.061f,.134f));
+                    }
+                    Random.state=state;
                     for(int n=0;n<97;n++){
                         float z=R(-1,1)*R(0,1)*5.91f;
                         var u=p+V(R(-4,4),Abs(z)<1.63f?.104f:.068f,z);

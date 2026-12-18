@@ -61,18 +61,25 @@ public sealed partial class Present
         }
         Vector3 Trim(Vector3 v)=>V(p.x+Clamp(v.x-p.x,west,east),v.y,p.z+Clamp(v.z-p.z,south,north));
         bool pine=!gold&&!fruit&&!willow&&R(0,1)<.19f;
+        // A shared tree seed controls stature, autumn colour and crown habit
+        // without consuming additional samples from the site layout sequence.
+        float form=PerlinNoise(p.x*.191f+180,p.z*.233f+102);
+        if(gold)h*=.89f+.224f*form;
         var axis=Vector3.up*h;
         var lean=V(R(-.54f,.54f),0,R(-.52f,.52f));
         int light=gold?Pick(0xffcc27,0xffb82a,0xffdc49):pine?0x407860:willow?0x9ab33e:fruit?0xefa533:
             Pick(0xd55523,0xd79730,0x869d39,0x629340,0x75a660);
-        int dark=gold?0xdb7916:pine?0x18433e:willow?0x427449:fruit?0x992f26:light>0xb00000?0x883223:0x395d41;
+        if(gold)light=form<.33f?0xf6a129:form>.62f?0xf6da66:light;
+        int dark=gold?0xb07621:pine?0x18433e:willow?0x427449:fruit?0x992f26:light>0xb00000?0x883223:0x395d41;
         Vector3 Core(float t)=>p+axis*t+lean*t*t;
         float rad=Clamp(.0186f*h,.112f,.279f);
         m.Tube(p,Core(.51f),rad,rad*.611f,0x614c43,Bark,7,false);
         m.Tube(Core(.51f),Core(.92f),rad*.63f,.028f,0x554238,Bark,6,false);
+        m.Tube(p,Core(.37f/h),rad*1.47f,rad*1.045f,0xbbb49f,Cladding,8,false);
         m.Tube(p,Core(1.17f/h),rad*1.08f,rad,0xe6e2d3,Cladding,8,false);
         m.Barrier(p.x,.98f,p.z,rad*1.79f,2,rad*1.79f);
         m.Shade(p.x,.099f,p.z,4.6f,3.74f,.45f);
+        if(gold)m.Shade(p.x,.109f,p.z,1.57f,1.62f,.83f);
         silhouettes??=m.Child("Canopy",Vector3.zero);
         var top=Core(.718f);
         float spread=(pine?.136f:gold?.332f:.254f)*h;
@@ -85,28 +92,52 @@ public sealed partial class Present
         int forks=gold?16:pine?13:10;
         for(int i=0;i<forks;i++){
             float a=i*2.4f+R(-.217f,.217f),t=.37f+.55f*i/forks+R(-.041f,.053f);
+            if(gold)a+=(form-.5f)*3.72f;
             var dir=V(Sin(a),0,Cos(a));var side=V(-dir.z,0,dir.x);
-            float reach=h*(pine?.18f:willow?.414f:gold?.388f:.291f);
+            float reach=h*(pine?.18f:willow?.414f:gold?.427f:.307f);
             float len=reach*(pine?1.23f-t:1-Pow(t-.54f,2)*4.59f)*R(.68f,1.1f);
-            if(gold && i<5)dir=Vector3.Slerp(dir,Vector3.forward*Sign(At(0,657).z-p.z),.53f).normalized;
+            if(gold && i<6) {
+                dir=Vector3.Slerp(dir,Vector3.forward*Sign(At(0,657).z-p.z),.42f).normalized;
+                len*=1.19f;
+                side=V(-dir.z,0,dir.x);
+            }
             var joint=Trim(Core(t)+dir*len*.57f);
-            m.Tube(Core(t-(pine?.021f:.14f)),joint,rad*.37f,.028f,0x5b4236,Bark,4,false);
+            var root=Core(t-(pine?.021f:.14f));
+            // Two tapering lengths with alternating elbows avoid ruler-straight spokes.
+            var elbow=Trim(Vector3.Lerp(root,joint,.46f)+side*(Sin(a*3.71f)*len*.059f)+axis*(pine?0:.021f));
+            float baseWidth=rad*(gold?.52f:.38f)*(1.23f-t*.78f);
+            m.Tube(root,elbow,baseWidth,baseWidth*.73f,0x604638,Bark,4,false);
+            m.Tube(elbow,joint,baseWidth*.76f,.031f,0x705142,Bark,4,false);
             for(int k=-1;k<=1;k+=2){
                 var tip=Trim(joint+(dir*.397f+side*(.31f*k))*len+axis*(pine?-.058f:R(.05f,.147f)));
                 m.Tube(joint,tip,.032f,.012f,0x74513a,Wood,3,false);
-                float cap=h*(gold?.112f:pine?.082f:.13f);
+                float cap=h*(gold?.106f:pine?.078f:.118f);
+                if(gold) {
+                    var fork=Vector3.Lerp(joint,tip,.48f);
+                    var shoot=Trim(elbow+dir*len*.18f+side*len*k*.115f+axis*.077f);
+                    m.Tube(elbow,shoot,.032f,.009f,0x6b4a37,Bark,3,false);
+                    var twig=dir*cap*.41f;
+                    var tuft=(Vector3.up+side*k*.81f)*cap*.41f;
+                    m.Quad(Trim(shoot-twig),Trim(shoot-tuft),Trim(shoot+twig),Trim(shoot+tuft),dark,Crown,.58f,.94f);
+                    m.Tube(fork,Trim(fork+axis*.109f+side*(len*k*.182f)),.023f,.008f,0x72503c,Bark,3,false);
+                }
                 int leaves=gold?6:pine?3:4;
                 for(int j=0;j<leaves;j++){
-                    var b=tip+Random.insideUnitSphere*cap*.74f;
-                    float size=R(.72f,1.28f)*cap;
+                    var b=tip+Random.insideUnitSphere*cap*.882f;
+                    float size=R(.54f,1.061f)*cap;
+                    if(gold)size*=.956f+.138f*Sin(i*3.27f+j*1.74f+p.x);
+                    // Inner shoots bridge the open forks. Retain windows of sky at the tips.
+                    if(j==1)b=Vector3.Lerp(b,joint,.55f);
+                    if(j==2)b=Vector3.Lerp(b,elbow,.32f);
                     float turn=a+j*2.06f;
-                    var u=V(Sin(turn),R(-.33f,.33f),Cos(turn))*size;
+                    var u=V(Sin(turn),R(-.427f,.426f),Cos(turn))*size;
                     var v=V(Cos(turn),pine?.56f:R(.56f,1.421f),-Sin(turn))*size;
                     int dye=(j+i)%3==0&&t<.76f?dark:light;
+                    if(gold && (j+i)%5==0)dye=t<.57f?0xcda438:0xffe164;
                     m.Quad(Trim(b-u),Trim(b-v),Trim(b+u),Trim(b+v),dye,Crown,.52f,1);
                     if(gold||fruit){
                         var sprig=b+u*.73f;
-                        var width=side*(cap*.272f);
+                        var width=side*(cap*.386f);
                         var stem=v*.44f+dir*.24f;
                         m.Quad(Trim(sprig-width),Trim(sprig-stem),Trim(sprig+width),Trim(sprig+stem),
                             gold?0xffdf58:0xe48236,Leaf,.68f,1);

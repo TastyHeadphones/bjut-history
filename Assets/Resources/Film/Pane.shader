@@ -27,7 +27,7 @@ Shader "Pingleyuan/Pane" {
     }
     return o;
   }
-  float _Inside, _Dusk;
+  float _Inside, _Dusk, _Modern;
   #include "Exposure.cginc"
   sampler2D _NoiseTex;
   fixed4 frag(v2f i):SV_Target {
@@ -65,6 +65,10 @@ Shader "Pingleyuan/Pane" {
       float3 outside=skyLight(r,2.24)*float3(.693,.821,.926);
       float3 lower=lerp(float3(.105,.169,.179),float3(.32,.374,.349),stain);
       float3 color=lerp(lower,outside,smoothstep(-.037,.24,r.y));
+      if(_Modern>.5) {
+          float3 glass=campusReflection(r,i.p,skyLight(r,1.65),.64);
+          color=lerp(glass*float3(.636,.766,.851),color,_Inside);
+      }
       float alpha=lerp(.528,.113,_Inside)+fresnel*.31+.142*stain;
       color+=float3(1,.902,.704)*.32*pow(saturate(dot(r,_Sol.xyz)),112);
       return half4(color,alpha);

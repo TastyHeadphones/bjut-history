@@ -128,7 +128,7 @@ The same [layout and sources](#the-2020s-campus) apply in both styles. For the e
 
 The game aligns the sun in two photographic panoramas with its directional light. As you collect cranes, the light drops towards the horizon and reflected clouds move across windows and water. The camera adapts as it crosses a doorway. Sun angles, weather, the colour of the paving and which windows are lit are simulated. The modern sliding doors, glazing bars, entry mats and motion sensors are imagined details at all 83 entrances. They make approaching a building easier to read. The game retains the paper cranes and the clock at 16:10 in both styles.
 
-The [textures bundled in the player](../Assets/Resources/Daylight) come from [Poly Haven under CC0](https://polyhaven.com/license). These photographs provide generic skies and surface details. The campus itself is modelled in Unity. The [leaf silhouettes](../Assets/Scripts/Daylight.cs) are drawn at runtime.
+The eleven photographic skies and surface maps listed below come from [Poly Haven under CC0](https://polyhaven.com/license). The campus itself is modelled in Unity. The earlier years use [leaf silhouettes drawn at runtime](../Assets/Scripts/Daylight.cs). Two [additional textures for the 2024 walk](Daylight.md) supply generated foliage and reflections captured from the Unity campus. The autumn colour, branches, projected sills, roof equipment, blinds and room lights are artistic approximations.
 
 | Use | Original asset | Artists |
 |---|---|---|

@@ -69,7 +69,9 @@ public sealed partial class Present
             bool main=road.w>=11,bikes=road.w>=22&&road.w<32;
             bool boulevard=road.w>=32;
             var m=site.Child("Lane "+(++number),road.Start,Atan2(dir.x,dir.z)*Rad2Deg);
-            float y=.021f+.00012f*number;
+            // Asphalt continues across junctions even when a smaller footpath
+            // was listed after it. Both layers remain below the white markings.
+            float y=(main?.028f:.014f)+.000049f*number;
             m.Box(0,y,length/2,w,.012f,length+w*.25f,main?0x56595b:0xb7aa94,main?Asphalt:Granite);
             if(boulevard) {
                 for(int k=-1;k<=1;k+=2) {

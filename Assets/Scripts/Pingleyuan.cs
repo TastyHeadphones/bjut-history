@@ -77,7 +77,8 @@ public sealed partial class Present {
             // Dark central screen, red stepped shoulders and the high plant room.
             m.Box(0,top+2.05f,.6f,x*1.12f,4.1f,z*1.41f,0x854236,Cladding);
             for(int i=-10;i<=10;i++) {
-                float u=i*x*.0458f;
+                // Align the projecting pressure caps to the 1.56 m curtain bays.
+                float u=i*Curtain(b)/10;
                 float lower=Abs(i)<3?h-.99f:0;
                 m.Box(u,(top+lower)*.5f,-z-.45f,.259f,top-lower,.94f,0x37414c);
                 m.Box(u,(top+lower)*.5f,-z-.94f,.056f,top-lower,.051f,0xaaa5a3);
@@ -100,7 +101,20 @@ public sealed partial class Present {
             }
             m.Box(0,h*.79f,-z-2.953f,36.4f,.216f,4.67f,0x48616b,Glass);
             m.Box(0,h*.79f,-z-5.295f,36.64f,.196f,.129f,Steel);
-            m.Sign("北 京 工 业 大 学",0,top-2.36f,-z-1.595f,3.38f,0xea3925);
+            for(int k=-1;k<=1;k+=2){
+                // Ventilated screens, flashing and aerials on the two roof shoulders.
+                float rx=k*x*.895f;
+                m.Box(rx,b.Cornice+1.46f,1,4.88f,2.91f,9,0x354048,Enamel);
+                for(int l=0;l<11;l++)m.Box(rx,b.Cornice+.88f+l*.189f,-3.57f,4.95f,.066f,.203f,0x89939b,Enamel);
+                m.Tube(V(rx,b.Cornice+2,0),V(rx,b.Cornice+5.19f,0),.073f,.037f,Steel,Enamel,5);
+                m.Tube(V(21.6f*k,top,-z),V(21.6f*k,top+5.15f,-z),.072f,.034f,0xaab0b2,Enamel,5);
+            }
+            // The exposed rails below the glass canopy are visible on approach.
+            for(int i=-8;i<=8;i++) {
+                m.Box(i*2.14f,h*.79f-.124f,-z-2.93f,.068f,.139f,4.64f,Steel,Enamel);
+                if(i%2==0)m.Box(i*2.14f,h*.79f-.222f,-z-4.74f,.307f,.061f,.143f,0xffefbd,Lit);
+            }
+            m.Sign("北 京 工 业 大 学",0,top-2.36f,-z-1.595f,3.38f,0xff3720);
             return;
         }
         if(b.kind=="library") {

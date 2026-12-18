@@ -20,6 +20,11 @@ public sealed partial class Present {
             var p=V(R(-5.24f,5.24f),R(.298f,.381f),R(-1.21f,-.66f));
             g.Quad(p-V(.107f,0,0),p-V(0,.128f,0),p+V(.107f,0,0),p+V(0,.086f,0),Pick(0xa52114,0x821d26,0xc5231c),AutumnLeaf);
         }
+        // Plant behind the stone lip in small staggered groups.
+        for(int i=0;i<105;i++) {
+            var p=V(-5.14f+i*.098f,.268f,R(-1.14f,-.761f));
+            Tuft(g,p,R(.164f,.289f),true);
+        }
         // Yellow box junction, crossing, white rails, blue awnings.
         for(int k=-1;k<=1;k+=2) {
             g.Box(0,.089f,-6.13f+k*4.35f,10.84f,.019f,.105f,0xe5a337);
@@ -71,7 +76,7 @@ public sealed partial class Present {
             flags.Tube(V(x,.39f,0),V(x,1.29f,0),.279f,.176f,Steel,Enamel);
             Vector3 Hem(int i,float y)=>V(x+.23f*i,h+y-.21f*Sin(i*.24f),.34f*Sin(i*.692f));
             for(int i=0;i<12;i++)
-                flags.Quad(Hem(i,0),Hem(i+1,0),Hem(i+1,-1.82f),Hem(i,-1.82f),k==0?0xe52317:k<0?0xefefea:0x2b73c0,Linen);
+                flags.Quad(Hem(i,0),Hem(i+1,0),Hem(i+1,-1.82f),Hem(i,-1.82f),k==0?0xe52317:k<0?0xefefea:0x2b73c0,Pennant);
             if(k!=0)continue;
             // Follow the folds in the red pennant with all five stars.
             Vector3 Cloth(float u,float v) {
@@ -84,7 +89,7 @@ public sealed partial class Present {
                     float a=angle+i*PI/5,rad=i%2==0?r:r*.382f;
                     return Cloth(u+rad*Sin(a)/.23f,v+rad*Cos(a));
                 }
-                for(int i=0;i<10;i++)flags.Triangle(centre,Point(i),Point(i+1),0xffde4a);
+                for(int i=0;i<10;i++)flags.Triangle(centre,Point(i),Point(i+1),0xffde4a,Pennant);
             }
             Star(2,-.455f,.273f,0);
             Star(4,-.182f,.091f,-2.11f);Star(4.8f,-.364f,.091f,-1.71f);
@@ -109,5 +114,21 @@ public sealed partial class Present {
             }
         }
         FinishGrove(bank);
+        // Trees on the flanks of the fan frame the open flag terrace.
+        // Keep the square's ceremonial axis and approaches free.
+        var verge=site.Child("Rixin • autumn edge",Vector3.zero);
+        var seed=Random.state;
+        for(int side=-1;side<=1;side+=2)for(int i=0;i<9;i++) {
+            var p=At(676+side*(i<4?60:52),1252+14.4f*i);
+            if(!TreeSite(p))continue;
+            Tree(verge,p,R(9.2f,13.6f),true);
+            verge.Box(p.x,.048f,p.z,1.58f,.08f,1.58f,0x564b38);
+            for(int j=-1;j<=1;j+=2) {
+                verge.Box(p.x+j*.76f,.087f,p.z,.12f,.11f,1.62f,Stone,Granite);
+                verge.Box(p.x,.087f,p.z+j*.76f,1.62f,.11f,.12f,Stone,Granite);
+            }
+        }
+        FinishGrove(verge);
+        Random.state=seed;
     }
 }

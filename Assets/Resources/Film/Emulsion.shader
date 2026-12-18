@@ -240,8 +240,8 @@ Shader "Pingleyuan/Emulsion" {
   #pragma multi_compile_shadowcaster
   #include "UnityCG.cginc"
   #include "Breeze.cginc"
+  float _Real, _Modern;
   #include "Sprays.cginc"
-  float _Real;
   struct v2f { V2F_SHADOW_CASTER; float3 leaf:TEXCOORD1; };
   v2f vert(appdata_full v) {
     v2f o;

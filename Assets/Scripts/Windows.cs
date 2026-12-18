@@ -61,6 +61,7 @@ public sealed partial class Present {
         int color=Wall(b);
         // Geometry here uses the compass axes even when the corridor turns.
         for(int face=0;face<4;face++) {
+            bool opening=b.HasDoor(face)&&f==(b.Raised(face)?1:0);
             bool end=face>1;
             float sign=face%2==0?-1:1,half=end?z:x,extent=end?x:z;
             Vector3 P(float u,float v,float inset=0)=>end?V(sign*(extent-inset),y+v,u):V(u,y+v,sign*(extent-inset));
@@ -80,11 +81,28 @@ public sealed partial class Present {
             void Span(float l,float r,bool glass) {
                 if(r-l<.08f)return;
                 int n=Max(1,RoundToInt((r-l)/(glass?1.56f:3.14f)));
-                if(b.Tower&&face==0&&!glass)n=10;
+                if(b.Tower&&face==0&&!opening)n=glass?20:10;
                 if(outside) {
                     var a=P(l,0);var d=P(r,0);
                     if(face==0||face==3)(a,d)=(d,a);
                     m.Panel(a,d,h,n,f,glass?Mirror:Facade,color);
+                    // Project the sill, head and drip edge beyond the brickwork.
+                    // The streamed wall uses these same bay and sill dimensions.
+                    if(!glass && !b.Wing && (face==b.Primary||b.Tower||b.kind=="class")){
+                        float step=(r-l)/n;
+                        float outerSill=h*.187f;
+                        for(int j=0;j<n;j++){
+                            float lo=l+(j+.125f)*step,hi=l+(j+.875f)*step;
+                            m.Quad(P(lo,outerSill),P(hi,outerSill),P(hi,outerSill-.023f,-.184f),P(lo,outerSill-.023f,-.184f),
+                                0xd4cfbc,Cladding);
+                            m.Quad(P(lo,outerSill-.023f,-.184f),P(hi,outerSill-.023f,-.184f),
+                                P(hi,outerSill-.103f,-.184f),P(lo,outerSill-.103f,-.184f),0xb5ac99,Cladding);
+                            m.Quad(P(lo,outerSill-.103f,-.184f),P(hi,outerSill-.103f,-.184f),
+                                P(hi,outerSill-.103f),P(lo,outerSill-.103f),0x6f6258);
+                            float outerHead=h*.813f;
+                            m.Quad(P(lo,outerHead),P(hi,outerHead),P(hi,outerHead,-.098f),P(lo,outerHead,-.098f),0x74544b);
+                        }
+                    }
                     return;
                 }
                 float pitch=(r-l)/n;
@@ -109,7 +127,6 @@ public sealed partial class Present {
                     }
                 }
             }
-            bool opening=b.HasDoor(face)&&f==(b.Raised(face)?1:0);
             if(opening) {
                 float gap=Opening(b);
                 float glazed=b.kind=="library"&&face==0?.84f*half:half;

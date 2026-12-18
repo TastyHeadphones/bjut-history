@@ -95,6 +95,19 @@ for uniform, name in bindings:
     with path.open("rb") as f:
         assert f.read(10).startswith(b"#?RADIANCE" if sky else b"\xff\xd8\xff"), name
     assert path.with_suffix(path.suffix + ".meta").is_file(), name
+# The modern canopy clips on alpha in both shadow and colour passes. Each
+# precinct of the reflection atlas must contain eight square views.
+modern_maps = {"Ginkgo", "CampusHorizon"}
+lightbox = (root / "Assets/Scripts/Lightbox.cs").read_text()
+assert set(re.findall(r'Resources.Load<Texture2D>\("Daylight/(\w+)"\)', lightbox)) == modern_maps
+for name in modern_maps:
+    path = daylight / (name + ".png")
+    with path.open("rb") as f:
+        header = f.read(26)
+    assert header.startswith(b"\x89PNG\r\n\x1a\n") and header[24:26] == b"\x08\x06", name
+    w, h = int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big")
+    assert (w == h and w >= 512) if name == "Ginkgo" else (w == h*2 and h % 4 == 0 and h >= 512), name
+    assert path.with_suffix(".png.meta").is_file(), name
 clips = {"Poplars", "Canal", "Lamps", "Crickets", "FourTen", "Sparrows", "Paper", "Bowls",
          "Slate", "Yard", "Recess", "Avenue", "Keyboard"}
 for surface in ("Plank", "Grass", "Gravel", "Tile", "Stair"):
@@ -140,4 +153,4 @@ else:
         if now[part] != value:
             sys.exit(f"{part} changed. Rebuild the player, then run Tools/release.py --record")
     assert now == json.loads(manifest.read_text())
-print(f"Checked WebGL files, project fingerprints, {len(diagram['roads'])} road segments, {sum(map(len, doors))} entrances, {len(places)} building entries, {len(wings)} wings, {floors} floor destinations, {len(cars)} elevators with {sum(cars)} stops, 18 illustrated trilingual notes, 10 broadcasts, {len(clips)} sounds, {len(bindings)} daylight textures and {len(sources)} references.")
+print(f"Checked WebGL files, project fingerprints, {len(diagram['roads'])} road segments, {sum(map(len, doors))} entrances, {len(places)} building entries, {len(wings)} wings, {floors} floor destinations, {len(cars)} elevators with {sum(cars)} stops, 18 illustrated trilingual notes, 10 broadcasts, {len(clips)} sounds, {len(bindings)+len(modern_maps)} daylight textures and {len(sources)} references.")

@@ -124,7 +124,16 @@ public sealed partial class Present
                     float y=(j+1)*.179f;
                     entry.Box(side*12.1f,y/2,-5.53f+j*.364f,9.5f,y,.37f,Stone,Granite);
                 }
-                for(int j=-2;j<=2;j++)entry.Beam(V(side*12.1f+j*2.36f,1,-5.6f),V(side*12.1f+j*2.36f,3.32f,-.88f),.103f,White);
+                for(int j=-2;j<=2;j++){
+                    float at=side*12.1f+j*2.36f;
+                    var start=V(at,1,-5.6f);var top=V(at,3.32f,-.88f);
+                    entry.Beam(start,top,.074f,0xcdcaca,Enamel);
+                    entry.Beam(start-Vector3.up*.46f,top-Vector3.up*.46f,.035f,Steel,Enamel);
+                    for(int post=0;post<5;post++){
+                        var q=Vector3.Lerp(start,top,.035f+.231f*post);
+                        entry.Tube(q-Vector3.up*1.01f,q,.036f,.036f,0x909598,Enamel,5,false);
+                    }
+                }
             }
             entry.Finish();
         }

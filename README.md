@@ -14,11 +14,13 @@ Walk through Beijing University of Technology in its founding autumn and again s
 
 [**Walk in daylight**](https://tastyheadphones.github.io/bjut-history/?era=2024&style=realistic) · [**Walk in Dreamcore**](https://tastyheadphones.github.io/bjut-history/?era=2024&style=dreamcore)
 
+Walk towards the Science Building and watch the tree line move across its windows. Turn back towards the square to see the long shadows of the ginkgos. The [rendering notes](Documentation/Daylight.md) show how the game draws the leaves and reflects the campus in WebGL.
+
 Press **C** to change the view where you stand. On a phone, choose a style on the title screen or open **?** while walking. Both styles share your position, notebook, radio and progress.
 
 | Realistic · Rixin Square | Dreamcore · the same camera |
 |---|---|
-| ![The flags and central glazing of the Science Building](Documentation/Views/realistic-square.jpg) | ![The same square under an oversized sun with swallow kites above the roofs](Documentation/Views/dreamcore-square.jpg) |
+| ![The flags and central glazing of the Science Building](Documentation/Views/realistic-square.jpg) | ![The same square in warm light with red banners and kites](Documentation/Views/dreamcore-square.jpg) |
 | Realistic selected | Dreamcore selected |
 | ![The 2024 title with Realistic selected beside the sound control](Documentation/Views/realistic-title.jpg) | ![The Science Building rises behind the cranes on the Dreamcore title screen](Documentation/Views/modern-title.jpg) |
 
@@ -342,7 +344,7 @@ On touch screens, use landscape orientation. Drag on the left to move and on the
 
 ## A walk in pictures
 
-All 135 screenshots come from the game. The interface and 2020s scenes were captured in Chrome at 1440 × 900. The 35 earlier scenery views use the Unity game camera with the interface and collectibles hidden, including elevated angles for comparing 1960 and 1961.
+All 135 screenshots come from the game. The interface and most 2020s views were captured in Chrome at 1440 × 900. The updated outdoor views in the Realistic gallery use the Unity game camera at 1920 × 1080 with the interface and collectibles hidden. The 35 earlier scenery views also use the game camera, including elevated angles for comparing 1960 and 1961.
 
 ### From the fields into school
 
@@ -426,7 +428,7 @@ Back at the bridge, the eight cranes are safely in the notebook. Press **H** to 
 
 ## Run locally
 
-The [Web player](Web/) is already built. The initial download is about 28 MiB and includes both styles. From the repository root, run the following and open [localhost](http://127.0.0.1:8196/).
+The [Web player](Web/) is already built. The initial download is about 30 MiB and includes both styles. From the repository root, run the following and open [localhost](http://127.0.0.1:8196/).
 
 ```sh
 python3 -m http.server 8196 --bind 127.0.0.1 --directory Web
@@ -446,7 +448,7 @@ python3 Tools/release.py --record
 python3 Tools/release.py
 ```
 
-[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It checks the 148 road and path segments, 83 doors, 75 directory entries, 49 wings, 626 floor destinations, 107 elevators and their 609 stops, 18 notes, 43 interface graphics, 26 references, 10 caption sets, 53 sound assets, 11 photographic sky and surface textures, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+[Publish Pingleyuan](.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It checks the 148 road and path segments, 83 doors, 75 directory entries, 49 wings, 626 floor destinations, 107 elevators and their 609 stops, 18 notes, 43 interface graphics, 26 references, 10 caption sets, 53 sound assets, 11 photographic sky and surface textures, the 2024 foliage and reflection textures, scene, project fingerprints, loader, compressed files and WebAssembly signature. The next job deploys only `Web/` to GitHub Pages. The Unity compilation step runs on the development machine. The hosted workflow needs no Unity credentials. For a fork, set **Settings → Pages → Source → GitHub Actions** and allow Pages deployments from the default branch. See [GitHub’s workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ### Development
 
@@ -510,7 +512,7 @@ uv run --python 3.12 --with numpy --with scipy --with soundfile --with sherpa-on
 
 ## Credits
 
-The [sky and material credits](Documentation/History.md#realistic-style) list the artists behind each [Poly Haven asset](Assets/Resources/Daylight) used in Realistic. These files are available under [CC0](https://polyhaven.com/license).
+The [sky and material credits](Documentation/History.md#realistic-style) list the artists behind each [Poly Haven asset](Assets/Resources/Daylight) used in Realistic. The eleven Poly Haven files are available under [CC0](https://polyhaven.com/license). See the [2024 lighting and foliage notes](Documentation/Daylight.md) for the origins of the two PNGs.
 
 The Mandarin announcements use [Kokoro 82M v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) through [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/kokoro.html), speaker 50 at 0.97 speed in the earlier years and 1.02 in the 2020s. All other sounds, music and effects were composed and synthesized for the game.
 

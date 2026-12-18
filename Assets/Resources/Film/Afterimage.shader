@@ -33,7 +33,10 @@ Shader "Pingleyuan/Afterimage" {
  half4 occlude(v2f_img i):SV_Target {
     float z=depthAt(i.uv);
     if(z>82)return half4(1,1,1,1);
-    float2 radius=_MainTex_TexelSize.xy*clamp(_ScreenParams.y*.224/z,2,27);
+    float outside=_Modern*(1-_Inside);
+    float2 radius=_MainTex_TexelSize.xy*clamp(_ScreenParams.y*(.224+.095*outside)/z,2,27);
+    // In the square, recesses and tree wells stay visible at street distance.
+    float reach=lerp(.89,.647,outside);
     float angle=frac(dot(floor(i.uv*_ScreenParams.xy*.5),float2(.57386,.27419)))*6.283;
     float2 u=float2(cos(angle),sin(angle));
     float contact=0;
@@ -41,11 +44,11 @@ Shader "Pingleyuan/Afterimage" {
     [unroll] for(int j=0;j<6;j++) {
         float2 span=u*radius*(.156+.19*j);
         float a=z-depthAt(i.uv+span),b=z-depthAt(i.uv-span);
-        float edge=saturate((a+b-.005*z)/(.096+z*.009));
-        contact+=edge*max(0,1-(abs(a)+abs(b))*.89);
+        float edge=saturate((a+b-lerp(.005,.0028,outside)*z)/(.096+z*.009));
+        contact+=edge*max(0,1-(abs(a)+abs(b))*reach);
         u=float2(.362*u.x-.932*u.y,.932*u.x+.362*u.y);
     }
-    float visibility=1-.106*contact*saturate(1.36-z*.017);
+    float visibility=1-(.106+.038*outside)*contact*saturate(1.36-z*.017);
     return half4(visibility,visibility,visibility,1);
  }
  half3 sampleCross(float2 uv, float span) {
@@ -74,6 +77,13 @@ Shader "Pingleyuan/Afterimage" {
       c=c*(1.067-.08*c)-.009;
       c+=blur*.093*(1-saturate(c));
       c*=1.023-.165*r;
+      if(_Modern>.5) {
+        // A small S-curve preserves both pale stone and detail under trees.
+        float3 mid=saturate(c);
+        c+=.174*(mid-mid*mid)*(2*mid-1)*(1-.72*_Inside);
+        float3 local=sampleCross(i.uv,.873);
+        c+=clamp((mid-local)*.113,-.019,.019)*(1-_Inside);
+      }
       c=lerp(c,dot(c,half3(.255,.632,.113)).xxx*half3(1.089,.94,.79),_Rewind*.79);
       return half4(c+_Pulse*half3(.31,.282,.242),1);
    }
